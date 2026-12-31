@@ -1,0 +1,46 @@
+id: index-wal
+title: index-wal
+desc: fos 帳：h6_index_wal.py 寫、omega_index 讀
+purpose: 回答索引何時被寫入了什麼變更；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/index-wal.jsonl'
+owner: persona:fos
+origin: package
+writer: h6_index_wal.py
+readers:
+- omega_index
+- h7_attention_inject
+- heartbeat_gate
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 30d, then: archive}
+status: active
+rotate:
+  max_bytes: 1MB
+legacy_path: '{state}/index-wal.jsonl*'
+legacy_format: jsonl
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- omega_index
+- h7_attention_inject
+- heartbeat_gate
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: size:1MB
+updated: '2026-11-12T16:24:32+08:00'

@@ -1,0 +1,5 @@
+{
+  "name": "core-hook",
+  "description": "hook 實體 CRUD 封裝（hook-* 7 件 + hooks-contract）",
+  "version": "0.1.17"
+}

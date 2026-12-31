@@ -1,0 +1,39 @@
+id: vitals
+title: 生命徵象
+desc: 人格精力與健康指標現值
+purpose: 回答人格現在的精力與健康指標；狀態帳，覆寫現值
+kind: state
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: pulse.py
+readers:
+- emotion_state
+- h7_attention_inject
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+retention: forever
+status: active
+limits:
+  budget_chars: null
+  max_items: 50
+core: true
+class_scope:
+- hub
+- fos
+legacy_path: self/VITALS.json
+note: 事件流另見 self-vitals-log
+iteration: converge
+updated: '2026-11-11T21:42:16+08:00'

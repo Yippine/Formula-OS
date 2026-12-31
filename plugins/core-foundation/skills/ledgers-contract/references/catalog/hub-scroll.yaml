@@ -1,0 +1,85 @@
+id: hub-scroll
+title: hub-scroll
+desc: 中心卷軸總帳：item 六類五屬性、ACS 分數與置頂、觀察次數、不顯示案例、首頁各 task item 看過沒
+purpose: 回答中心卷軸各 item「現在」已看／未看、分數、置頂、觀察次數與不顯示案例；狀態帳，覆寫現值（只算空間結構、不保留歷史版本）
+tags: [hub, scroll, item]
+kind: state
+shape: state
+format: json
+version: 2.2.0
+instance_of: session
+naming: sessions/{acs}/hub-scroll.json
+owner: persona:fos
+origin: package
+writer: hub_ledgers.py
+readers:
+- scroll_select
+- hub-scroll-ledger
+- card-priority-score
+- item-repeat-score
+- item-effort-score
+- hub_render
+- hub_feed
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+  day_boundary: 05:00
+fields:
+  type: object
+  required: [scope]
+  properties:
+    scope: {enum: [item, card, observe, task]}
+    node: {enum: [intake, render, select, select.seen, select.hide, select.repeat, select.limit, select.shape, select.idgate, select.want, score.card, score.repeat, score.effort, reply, bind, observe]}
+    fault: {enum: [design, impl, data, unknown]}
+    uid: {type: string, maxLength: 160}
+    acs: {type: string}
+    turn: {type: integer}
+    item: {type: string}
+    kind: {enum: [remind, notice, iterate, review, observe]}
+    title: {type: string, maxLength: 120}
+    seen: {type: boolean}
+    seen_via: {type: string}
+    expired: {type: string}
+    decision: {enum: [approved, rejected, none]}
+    hide: {type: boolean}
+    want: {type: boolean}
+    why: {type: string, maxLength: 200}
+    urgency: {type: integer, minimum: 0, maximum: 100}
+    importance: {type: integer, minimum: 0, maximum: 100}
+    total: {type: integer, minimum: 0, maximum: 100}
+    formula: {type: string}
+    pin: {type: boolean}
+    repeat: {type: integer, minimum: 0, maximum: 100}
+    repeat_of: {type: string}
+    effort: {type: integer, minimum: 0, maximum: 100}
+    effort_parts: {type: object}
+    task: {type: string}
+    key: {type: string, maxLength: 80}
+    n: {type: integer}
+    target: {enum: [iterate, review]}
+    shape_gap: {type: array, items: {type: string, maxLength: 40}}
+    restructure_sent: {type: string}
+    status: {type: string, maxLength: 40}
+    entered_ts: {type: string}
+    status_ts: {type: string}
+    seen_open_ts: {type: string}
+    seen_done_ts: {type: string}
+    shown_days: {type: integer, minimum: 0}
+    last_shown: {type: string}
+    baseline: {type: boolean}
+    asked: {type: string, maxLength: 12}
+    answered: {type: boolean}
+format_reason: 持鎖高頻寫的單一 JSON 現值檔（hub_ledgers.py 單一關口）；卷軸顯示層由 SCROLL.md 負責
+limits:
+  budget_chars: null
+  max_items: 5000
+retention: {keep: 30d, then: archive}
+status: active
+iteration: converge
+note: 261228 加 scope=task（i68 首頁新架構 A 段；uid＝{acs}#{task item id}，{acs}#*＝這張卡已建過帳；欄 status／entered_ts／status_ts／seen_open_ts／seen_done_ts／shown_days／last_shown／baseline／asked（你回過話當時的白話指紋）／answered（該卡之後改寫過，待你再看一次）；不過期，標題與白話不進帳）；261129 StateLaw 改型 event→state：實例 hub-scroll.json＝{item:{uid:現值}, card:{uid:現值}, observe:{key:{uids:{uid:{n,target,ts}}, since:[…]}}}，first_ts／last_ts／seen_ts／pin_ts 為現值欄；retention＝已看 item 逾 30 天於寫入時移出現值、舊值留進該次 CHANGELOG old_full（hide 案例與推導族 seen 不清；card／observe 不過期）；每次寫入 CHANGELOG 一列 op=upsert，old_full 只存改到的條目（>16000 字只記 uid）；fields 仍驗每筆寫入的變更列（scope＝寫到哪一段）；舊 hub-scroll.ndjson 由 hub_ledgers.py 首次存取惰性上鎖轉換、搬 sessions/{acs}/archived/（不刪）；使用者層型別未 deploy 前照舊追加 ndjson；261115 加 expired（來源事實讓它過期：已取代／已完成／進度，不是你看過）；261114 I49 S3 ShapeGate 移到 plain-write 寫入閘，select.shape 不再新寫（歷史列保留），shape_gap 只由 IdGate（node select.idgate）記；261113 WantLedger 加 want（你 show／展開要看的，看過即失效）＋node select.want；261113 ShapeGate 加 shape_gap（結構缺口）／restructure_sent（補件已投遞）＋node select.shape；261112 260101-demo-3d955a r01：只記狀態與案例、用來定位問題（node＝哪個流程節點寫的／出事的節點；fault＝案例屬設計、實作或資料問題，unknown 待分）；唯一一本卷軸帳（使用者叮囑：五屬性共用總帳、人格帳本不收卷軸屬性、存案例不存規則）；scope=item（uid＝來源 acs/turn/item；未看全存、已看保留 30 天；hide=true＝你不要顯示的案例）｜card（uid＝acs；緊急重要只取最新、pin 置頂 ≤ 3）｜observe（uid＝來源 item、key＝情境鍵、n＝第幾次）
+updated: '2026-12-28T12:00:00+08:00'

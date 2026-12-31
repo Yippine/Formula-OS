@@ -1,0 +1,175 @@
+/* note-to-pdf 講義版樣式（--template handout，舊名 pro）。獨立於 style-pocket.css；StyleLock：樣式 SSOT = style-pocket.css ∪ style-handout.css ∪ n2p_build.py
+   規格：A4 直式；標楷體；內文 12pt／表格 11pt／全文最小 11pt；標題 20/16/14/13；深藍灰主色、暗紅僅用於注意／警告、淡黃僅用於關鍵字（每段 ≤2）。
+   字距律：text-align 一律 left（禁 justify／text-justify／letter-spacing），否則 Chromium 會把 CJK 逐字撐開（「我 們 （ 中 台 ）」）。 */
+/* 拉丁字母／數字用襯線體（標楷體的西文為等寬字、字母間距過大）；CJK 與全形標點仍走標楷體 */
+:root { --navy: #1F3A5F; --slate: #2E4A6B; --ink: #1b1f27; --line: #8798B0; --soft: #E8EDF3; --warn: #9B1C1C; --kw: #FFF3B0; }
+@page { size: A4; margin: 22mm 22mm 26mm 22mm; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "DFKai-SB", "標楷體", "Noto Serif CJK TC", "Noto Sans CJK TC", serif; font-size: 12pt; line-height: 1.75; color: var(--ink); background: #fff;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact;
+       text-align: left; text-justify: none; letter-spacing: 0; word-spacing: 0; font-kerning: normal; line-break: strict; overflow-wrap: anywhere; word-break: normal; text-spacing-trim: space-all; }  /* 261020 PunctTrimLaw */
+p { margin: 0 0 .6em; text-align: left; }
+a { color: inherit; text-decoration: none; }
+
+/* 標題區（無封面頁） */
+.doc-head { border-bottom: 1.5pt solid var(--navy); padding-bottom: 8px; margin-bottom: 14px; }
+.c-sub { color: var(--slate); font-size: 12pt; letter-spacing: 0; }
+.doc-head h1 { font-size: 22pt; color: var(--navy); margin: .1em 0 .1em; line-height: 1.35; font-weight: 700; }
+.c-tags { font-size: 11pt; color: var(--slate); }
+.c-note, .legend, .toc { display: none; }
+
+/* 標題：20/16/14/13 */
+h2 { font-size: 20pt; color: var(--navy); border-bottom: 1pt solid var(--navy); padding-bottom: 2px; margin: 18px 0 10px; line-height: 1.4; break-after: avoid; font-weight: 700; }
+h3 { font-size: 16pt; color: var(--navy); margin: 16px 0 6px; line-height: 1.45; break-after: avoid; font-weight: 700; }
+h4 { font-size: 14pt; color: var(--slate); margin: 12px 0 4px; line-height: 1.5; break-after: avoid; font-weight: 700; }
+.round-h { font-size: 13pt; color: var(--navy); font-weight: 700; border-bottom: 1pt solid var(--line); margin: 14px 0 6px; break-after: avoid; }
+.round-h > span:first-child { color: var(--slate); margin-right: 8px; }
+.round-h, h2, h3, h4, .who { break-inside: avoid; }
+.who { font-size: 13pt; font-weight: 700; color: var(--slate); margin: 6px 0 2px; break-after: avoid; }
+.badge { font-size: 13pt; font-weight: 700; color: var(--slate); }
+.turn { margin-bottom: 8px; }
+.user .bubble { border-left: 2.5pt solid var(--line); padding-left: 10px; }
+.ai .card, .turn.doc .card { padding: 0; }
+.quote-q { border-left: 2pt solid var(--line); padding-left: 8px; color: var(--slate); margin: 2px 0 6px; }
+.quote-q::before { content: "回應：" ; }
+
+/* 條列 */
+.li { display: flex; gap: 6px; margin: 0 0 .4em; text-align: left; }
+.li .dot { color: var(--slate); }
+.li.num .no { color: var(--slate); font-weight: 700; min-width: 1.4em; }
+.li.d1 { margin-left: 1.2em; }
+.li.d2 { margin-left: 2.4em; }
+.li > div { flex: 1; }
+.lbl { color: var(--navy); font-weight: 700; }
+strong, .bd { font-weight: 700; color: var(--navy); }
+
+/* 關鍵字（淡黃，build 限每段 ≤2）；暗紅僅注意／警告 */
+.hl, .bd.kw { background: var(--kw); padding: 0 1px; }
+.k1, .k2, .k3, .k4 { font-weight: 700; color: var(--navy); }
+.time, .money { color: inherit; font-weight: 700; background: none; }
+.bd.warn, .warn strong { color: var(--warn); }
+.note.warn { border: 0.5pt solid var(--warn); border-left: 3pt solid var(--warn); color: var(--warn); padding: 4px 10px; margin: 8px 0; }
+
+/* 引用 */
+.bq { border-left: 2.5pt solid var(--slate); background: none; padding: 2px 0 2px 10px; margin: 8px 0; color: #333b47; }
+.bq p { margin: 2px 0; }
+.bq.warn { border-left-color: var(--warn); color: var(--warn); }
+.bq.warn strong { color: var(--warn); }
+
+/* 表格：細框 0.5pt 灰藍、表頭淡灰藍底、11pt */
+.tbl { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 11pt; line-height: 1.55; table-layout: auto; }
+.tbl th { background: var(--soft); color: var(--navy); font-weight: 700; text-align: left; padding: 4px 6px; border: 0.5pt solid var(--line); vertical-align: top; }
+.tbl th, .tbl td { overflow-wrap: break-word; }
+.tbl td code { overflow-wrap: anywhere; }  /* 261020 TableWrapLaw：break-word 不降 min-content，表內長檔名／`a.b.c` 無空白 code 撐爆 5 欄表 ⇒ 整份縮版（G4）；只放寬 code，一般英文字（Marketplace）不硬切 */
+.tbl th:first-child, .tbl td:first-child { width: 5.5em; }
+.tbl td { padding: 4px 6px; border: 0.5pt solid var(--line); vertical-align: top; text-align: left; }
+.tbl tr { break-inside: avoid; page-break-inside: avoid; }
+.tbl thead { display: table-header-group; }
+/* 分頁律（261008，Chromium 實測有效）：build 以 JS 量高後加 class——.fit＝一頁放得下→整張不拆；.long＝超過一頁→可拆、表頭重複，
+   但表頭與前 2 資料列不分離、末 2 列不孤立；.keep-next＝表前導語（p／條列／引用框）與表同頁（標題本就 break-after: avoid） */
+.tbl.fit { break-inside: avoid; page-break-inside: avoid; }
+.tbl.long { break-before: avoid; page-break-before: avoid; }
+.tbl.long thead tr, .tbl.long tbody tr:first-child, .tbl.long tbody tr:nth-last-child(2) { break-after: avoid; page-break-after: avoid; }
+.keep-next { break-after: avoid; page-break-after: avoid; }
+pre.code.fit, pre.ascii.fit { break-inside: avoid; page-break-inside: avoid; }  /* 程式碼框同表格律（261010）：一頁放得下→整塊移下頁；.long 才允許拆 */
+pre.code.long .ln:nth-child(-n+2) { break-after: avoid; } pre.code.long .ln:nth-last-child(-n+2) { break-before: avoid; }  /* 長框：前 2 行、末 2 行不孤立 */
+.table .thead, .tk { font-size: 11pt; color: var(--slate); font-weight: 700; }
+.tcard { border: 0.5pt solid var(--line); margin-bottom: 6px; break-inside: avoid; }
+.tt { background: var(--soft); font-weight: 700; color: var(--navy); padding: 3px 8px; }
+.tc { padding: 3px 8px; border-top: 0.5pt solid var(--line); }
+
+/* 圖 */
+.att { margin: 6px 0; }
+.att-t { font-size: 11pt; font-weight: 700; color: var(--slate); margin-bottom: 4px; }
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: start; }
+figure { margin: 0; break-inside: avoid; border: 0.5pt solid var(--line); }
+figure.wide { grid-column: 1 / -1; }
+figure img { width: 100%; display: block; max-height: 220mm; object-fit: contain; }  /* 圖不超出頁面內容框（249mm 扣圖說） */
+figure.tall img { max-height: 85mm; object-fit: contain; }
+figcaption { font-size: 11pt; text-align: center; color: var(--slate); padding: 1px 0 2px; }
+
+/* 連結、網址、引用編號 */
+a.lnk, a.url { color: var(--slate); text-decoration: underline; text-underline-offset: 2px; }
+.url { font-size: 11pt; line-height: 1.4; word-break: break-all; font-weight: 400; }
+a.imgref, .imgref { font-size: 11pt; color: var(--slate); border: 0.5pt solid var(--line); padding: 0 3px; white-space: nowrap; }
+sup.cite { font-size: 11pt; line-height: 0; vertical-align: super; }
+sup.cite a { color: var(--slate); }
+hr.rule { border: 0; border-top: 0.5pt solid var(--line); margin: 10px 0 8px; }
+.refs { margin: 8px 0; padding: 4px 8px; border: 0.5pt solid var(--line); break-inside: avoid; }
+.refs-t { font-size: 11pt; font-weight: 700; color: var(--navy); }
+.refs ol { list-style: none; margin: 0; padding: 0; }
+.refs li { margin: 2px 0; line-height: 1.4; }
+.refs a { display: block; color: var(--slate); }
+.refs .rn { display: inline-block; min-width: 1.6em; font-size: 11pt; font-weight: 700; margin-right: 4px; }
+.refs .rd { font-size: 11pt; text-decoration: underline; }
+.refs .rp { display: block; margin-left: 2em; font-size: 11pt; color: #55627a; word-break: break-all; }
+.src { margin: 8px 0; border: 0.5pt solid var(--line); padding: 4px 8px; break-inside: auto; }
+.src-t { font-size: 11pt; font-weight: 700; color: var(--slate); }
+.src-c { padding: 3px 0; border-top: 0.5pt solid var(--soft); }
+.src-site { font-size: 11pt; font-weight: 700; color: var(--navy); margin-right: 4px; }
+.src-bar { display: none; }
+.src-title { font-weight: 700; }
+.src-s { color: #4a5565; }
+.att-miss { border: 0.5pt dashed var(--line); color: #4a5565; padding: 3px 8px; margin: 0 0 6px; }
+.att-miss::before { content: "附件未擷取（分享頁不含原檔）"; display: block; font-size: 11pt; font-weight: 700; color: var(--slate); }
+
+/* 流程、樹、命盤、程式碼（素色框） */
+.flow { margin: 8px 0 10px; display: flex; flex-direction: column; align-items: center; break-inside: avoid; }
+.flow .fs { width: 90%; border: 0.5pt solid var(--slate); padding: 3px 8px; text-align: center; font-size: 11pt; line-height: 1.5; }
+.flow .fs:last-child { border-color: var(--navy); background: var(--soft); font-weight: 700; }
+.flow .fa { color: var(--slate); font-size: 12pt; line-height: 1.2; margin: 1px 0; }
+.tree, .chart, .guide { border: 0.5pt solid var(--line); padding: 4px 8px; margin: 4px 0 8px; line-height: 1.6; }
+.guide-t, .chart-t { font-size: 11pt; font-weight: 700; color: var(--slate); }
+.palace { border: 0.5pt solid var(--line); padding: 2px 6px; margin-bottom: 4px; break-inside: avoid; }
+.ph, .gh { font-weight: 700; color: var(--navy); }
+.crow { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 0.5pt solid var(--soft); }
+.tn.t0 { font-weight: 700; color: var(--navy); }
+.tn.t1 { margin-left: .9em; font-weight: 700; }
+.tn.t2 { margin-left: 1.9em; }
+.tn.t3, .tn.t4 { margin-left: 2.9em; }
+code.ic { font-family: "DFKai-SB", "標楷體", "Noto Serif CJK TC", serif; font-size: 11pt; background: var(--soft); padding: 0 3px; }
+pre.code, pre.ascii { font-family: "DFKai-SB", "標楷體", "Noto Serif CJK TC", serif; font-size: 11pt; line-height: 1.45; background: #F5F7FA; border: 0.5pt solid var(--line); padding: 5px 8px; margin: 4px 0 8px; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+pre.mermaid { border: 0.5pt solid var(--line); padding: 6px 4px; margin: 6px 0 10px; text-align: center; white-space: pre-wrap; break-inside: avoid; font-family: "DFKai-SB", "標楷體", "Noto Serif CJK TC", serif; font-size: 11pt; }
+pre.mermaid svg { max-width: 100%; max-height: 200mm; height: auto; }
+div.math-d { text-align: center; margin: 6px 0 10px; break-inside: avoid; overflow: hidden; }
+div.math-d svg { max-width: 100%; }
+
+/* 261009 CheckboxLaw：md 勾選項 `[x]`／`[ ]` → CSS 勾選框（無字元、無 emoji；view() 剝除符號，G1 不受影響） */
+.cb { display: inline-block; flex: none; width: .9em; height: .9em; border: 1.2px solid #1F3A5F; border-radius: 2px; background: #fff; position: relative; vertical-align: -.1em; margin-right: .4em; }
+.cb.on { background: #1F3A5F; }
+.cb.on::after { content: ""; position: absolute; left: .26em; top: .05em; width: .24em; height: .5em; border: solid #fff; border-width: 0 .13em .13em 0; transform: rotate(45deg); }
+.li .cb { margin: .42em 0 0; }
+.tbl td .cb, .tt .cb { margin-right: .45em; }
+
+/* 261010 CodeWrapLaw：長指令先在空白處折行（overflow-wrap: anywhere 只在單字放不下時才硬切）；續行縮排 1.5em，與下一行指令區分 */
+pre.code .ln { display: block; padding-left: 1.5em; text-indent: -1.5em; break-inside: avoid; }
+pre.code .ln:empty::before { content: "\00a0"; }
+
+.tbl th.nw, .tbl td.nw { white-space: nowrap; width: 1%; }  /* 261016 ShortColLaw：年份／編號欄不折行 */
+.astro { color: #0f766e; font-weight: 700; }  /* 261016 SenseLaw：曆法／天文時間詞，與紫微星名異色 */
+/* 261016 InlineMathLaw：行內 TeX（span.math-i）＝MathJax SVG，字級隨本文；式內不折行 */
+span.math-i { white-space: nowrap; }
+span.math-i mjx-container { margin: 0 .12em; }
+
+/* 261016 EventCardLaw（fate-analysis i31 增量）：事件卡（講義版：素色框線） */
+.evcs { margin: 4px 0 8px; }
+.evc { border: 0.5pt solid var(--line); border-left: 2.5pt solid #2E4A6B; padding: 3px 8px 4px; margin: 0 0 6px; break-inside: avoid; }
+.evc-h { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.evc-when { font-weight: 700; color: #2E4A6B; }
+.evc-age { margin-left: 6px; font-weight: 400; }
+.evc-place { color: #2E4A6B; border: 0.5pt solid var(--line); padding: 0 6px; }
+.evc-gap { color: #9a3412; border: 0.5pt dashed #b45309; padding: 0 6px; }
+.evc-t { font-weight: 700; }
+.evc-k { font-weight: 700; margin-right: 6px; color: #2E4A6B; }
+.evc-link { color: #2E4A6B; text-decoration: underline; }
+
+/* ===== 261020 FigCenterLaw：圖一律置中（單張直式圖、末列不足三張不再靠左） ===== */
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 8px; }
+.gallery > figure { flex: 0 0 calc((100% - 16px) / 3); }
+.gallery > figure.wide { flex-basis: 100%; }
+/* 261105 RevMarkLaw：note-revise 標記版（色碼＝note-revise md_marks.MD_COLORS，測試守） */
+.rev-new { color: #1E88E5; }
+.rev-prev { color: #388E3C; }
+del.rev-del { color: #D32F2F; text-decoration: line-through; }
+.attn, .attn.rev-new, .attn.rev-prev, del.rev-del.attn { color: #A855F7; }

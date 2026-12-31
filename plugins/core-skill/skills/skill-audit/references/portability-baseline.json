@@ -1,0 +1,546 @@
+{
+  "law": "skills-contract Law 22 ScriptPortabilityLaw",
+  "root": ".claude/skills",
+  "violations": 259,
+  "files": {
+    "ai-core-loop/scripts/check-lock.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "audio-contract/scripts/audio_entity.py": [
+      "P1-argparse",
+      "P6-atomic"
+    ],
+    "claude-md-sync/scripts/cmsync.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "code-graph-query/scripts/query.py": [
+      "P1-json"
+    ],
+    "deck-create/scripts/gates/check-overlap.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "deck-create/scripts/gates/measure-whitespace.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "deck-create/scripts/gates/pptx-geom-diff.py": [
+      "P6-atomic"
+    ],
+    "deck-create/scripts/pptx-md/build_design_pptx.py": [
+      "P1-json"
+    ],
+    "deck-create/scripts/pptx-md/check_reference_doc.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "deck-create/scripts/pptx-md/fix_dark_slide_text.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "deck-create/scripts/pptx-md/fix_ea_font.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "deck-create/scripts/pptx-md/fix_rpr_order.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "demo-video-produce/scripts/assemble.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "disk-audit/scripts/disk_protect.py": [
+      "P1-json"
+    ],
+    "disk-audit/scripts/du_scan.py": [
+      "P1-json",
+      "P3-path",
+      "P6-atomic"
+    ],
+    "disk-clean/scripts/docker_named_rm.py": [
+      "P1-json",
+      "P2-exit",
+      "P6-atomic"
+    ],
+    "disk-compact/scripts/compact_guard.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "disk-compact/scripts/repo_push_audit.py": [
+      "P1-json"
+    ],
+    "distill-audit/scripts/distill_audit.py": [
+      "P6-atomic"
+    ],
+    "docx-checkpoint-create/scripts/qa_checkpoint.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "docx-finalize/scripts/finalize.py": [
+      "P1-json"
+    ],
+    "docx-revise/scripts/docx_revise.py": [
+      "P1-json"
+    ],
+    "docx-revise/scripts/ntd_locate.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "docx-revise/scripts/verify_marks.py": [
+      "P1-argparse",
+      "P1-json",
+      "P2-exit"
+    ],
+    "event-sort/scripts/build-index.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "fate-analysis/scripts/anchor-build.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "fate-analysis/scripts/bazi-facts.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/bench-eval.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/calibrate.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/chart-compare.py": [
+      "P6-atomic"
+    ],
+    "fate-analysis/scripts/chart-fetch.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/chart-figs.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "fate-analysis/scripts/hourgate-score.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/intake-check.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/l0-normalize.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/l2-verify.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/l3-candidates.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/ledger.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/lint-report.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/name-grid.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/photo-qc.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/qh-grade.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/report-assemble.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/rules-eval.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/timeline-build.py": [
+      "P1-json"
+    ],
+    "fate-analysis/scripts/update-case.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "fate-analysis/scripts/zh-normalize.py": [
+      "P1-json"
+    ],
+    "formula-contract/scripts/template_lint.py": [
+      "P1-argparse"
+    ],
+    "formula-os-deploy/scripts/fos_deploy.py": [
+      "P3-path",
+      "P4-llm"
+    ],
+    "formula-os-mount/scripts/fos_mount.py": [
+      "P6-atomic"
+    ],
+    "formula-os-release/scripts/fos_build.py": [
+      "P1-json",
+      "P2-exit"
+    ],
+    "formula-os-release/scripts/fos_changelog.py": [
+      "P6-atomic"
+    ],
+    "frappe-to-zh-tw/scripts/fix_zhtw_terms.py": [
+      "P1-json",
+      "P3-path"
+    ],
+    "frappe-to-zh-tw/scripts/merge_zh_tw.py": [
+      "P1-json",
+      "P3-path",
+      "P6-atomic"
+    ],
+    "frappe-to-zh-tw/scripts/sidebar_zh_tw.py": [
+      "P1-json",
+      "P3-path"
+    ],
+    "frappe-zh-tw-scan/scripts/scan_all_workspaces.py": [
+      "P1-json",
+      "P3-path",
+      "P6-atomic"
+    ],
+    "frappe-zh-tw-scan/scripts/scan_module.py": [
+      "P1-argparse",
+      "P1-json",
+      "P3-path"
+    ],
+    "frappe-zh-tw-scan/scripts/scan_page.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "gitignore-sync/scripts/gitignore_sync.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "graph-query/scripts/query.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "graph-rebuild/scripts/ai_core_indexer.py": [
+      "P1-json",
+      "P2-exit"
+    ],
+    "graph-rebuild/scripts/rebuild.py": [
+      "P2-exit"
+    ],
+    "hook-link/scripts/build-index.py": [
+      "P1-argparse",
+      "P1-json",
+      "P2-exit",
+      "P6-atomic"
+    ],
+    "image-create/scripts/comfyui_generate.py": [
+      "P1-json"
+    ],
+    "image-create/scripts/gemini_generate.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "images-contract/scripts/image_entity.py": [
+      "P1-argparse",
+      "P6-atomic"
+    ],
+    "memory-sort/scripts/build-index.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "note-import/scripts/ni_assets.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "note-import/scripts/ni_dispatch.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "note-import/scripts/ni_locate.py": [
+      "P1-argparse"
+    ],
+    "note-import/scripts/ni_pair_check.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "note-import/scripts/ni_plan.py": [
+      "P1-json"
+    ],
+    "note-import/scripts/ni_selftest.py": [
+      "P1-json"
+    ],
+    "note-sort/scripts/build-index.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "note-to-docx/scripts/build_reference.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "resources-mirror/scripts/resources_mirror.py": [
+      "P1-json"
+    ],
+    "note-to-docx/scripts/docx_style.py": [
+      "P1-json"
+    ],
+    "note-to-docx/scripts/md_to_docx.py": [
+      "P1-json"
+    ],
+    "note-to-docx/scripts/word_render.py": [
+      "P1-json"
+    ],
+    "note-to-pdf/scripts/n2p_attach.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "note-to-pdf/scripts/n2p_common.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "note-to-pdf/scripts/n2p_linkonly.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "note-to-pdf/scripts/n2p_scan.py": [
+      "P1-json"
+    ],
+    "note-to-pdf/scripts/n2p_typoscan.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "prod-mode/scripts/prod_share.py": [
+      "P1-json"
+    ],
+    "project-sort/scripts/build-index.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "repo-code-fetch/scripts/ensure_code.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "repo-sort/scripts/build-index.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "repo-update/scripts/branch_sync.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "session-find/scripts/search.py": [
+      "P1-json"
+    ],
+    "session-sort/scripts/build-index.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "sessions-contract/scripts/callbacks.py": [
+      "P1-json"
+    ],
+    "sessions-contract/scripts/card_merge.py": [
+      "P1-json"
+    ],
+    "sessions-contract/scripts/card_rank.py": [
+      "P1-json"
+    ],
+    "sessions-contract/scripts/decision_ledger.py": [
+      "P6-atomic"
+    ],
+    "sessions-contract/scripts/effort_ledger.py": [
+      "P1-json",
+      "P2-exit"
+    ],
+    "sessions-contract/scripts/scroll.py": [
+      "P1-json"
+    ],
+    "sessions-contract/scripts/session_views.py": [
+      "P4-llm",
+      "P5-sched"
+    ],
+    "sessions-contract/scripts/solo.py": [
+      "P1-json"
+    ],
+    "skill-audit/scripts/size_scan.py": [
+      "P6-atomic"
+    ],
+    "skills-context-budget/scripts/calc-budget.py": [
+      "P1-argparse",
+      "P6-atomic"
+    ],
+    "squash-release-all/scripts/release_all.py": [
+      "P3-path"
+    ],
+    "stack-pack-create/scripts/stack_pack_scaffold.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "task-sort/scripts/build-index.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "text-to-speech/scripts/tts_segments.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-assemble/scripts/assemble.py": [
+      "P1-json"
+    ],
+    "video-assets/scripts/cutout.py": [
+      "P1-json"
+    ],
+    "video-assets/scripts/openverse_image.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-assets/scripts/qg2.py": [
+      "P6-atomic"
+    ],
+    "video-create/scripts/depth_layers.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "video-create/scripts/faces.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-highlights/scripts/stills.py": [
+      "P1-json",
+      "P5-sched",
+      "P6-atomic"
+    ],
+    "video-package/scripts/media_backup.py": [
+      "P1-argparse"
+    ],
+    "video-redact/scripts/redact.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-reframe/scripts/reframe.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-reframe/scripts/reframe_analyze.py": [
+      "P1-json"
+    ],
+    "video-reframe/scripts/reframe_detect.py": [
+      "P1-json",
+      "P5-sched"
+    ],
+    "video-reframe/scripts/reframe_render.py": [
+      "P1-json"
+    ],
+    "video-rough-cut/scripts/align.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "video-rough-cut/scripts/cutlist.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-rough-cut/scripts/render.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "video-rough-cut/scripts/reshoot.py": [
+      "P1-argparse",
+      "P1-json",
+      "P2-exit",
+      "P6-atomic"
+    ],
+    "video-rough-cut/scripts/review.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-rough-cut/scripts/zhfmt.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "video-sort/scripts/video_migrate_layout.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "video-sort/scripts/video_paths.py": [
+      "P1-argparse",
+      "P1-json"
+    ],
+    "video-soundtrack/scripts/beats.py": [
+      "P1-json"
+    ],
+    "video-soundtrack/scripts/library.py": [
+      "P1-json"
+    ],
+    "video-soundtrack/scripts/lyrics_align.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-soundtrack/scripts/lyrics_zoom.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-soundtrack/scripts/mix.py": [
+      "P1-json"
+    ],
+    "video-soundtrack/scripts/qg6.py": [
+      "P1-json"
+    ],
+    "video-soundtrack/scripts/stems.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-subtitle/scripts/bilingual_merge.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-subtitle/scripts/dub_map.py": [
+      "P1-argparse",
+      "P1-json",
+      "P2-exit"
+    ],
+    "video-subtitle/scripts/dub_review.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-subtitle/scripts/en_gate_align.py": [
+      "P1-argparse",
+      "P1-json",
+      "P6-atomic"
+    ],
+    "video-upscale/scripts/upscale.py": [
+      "P1-json",
+      "P6-atomic"
+    ],
+    "videos-contract/scripts/video_paths.py": [
+      "P1-argparse",
+      "P6-atomic"
+    ],
+    "voice-extract/scripts/voice_extract.py": [
+      "P1-json"
+    ],
+    "web-fetch-browser/scripts/grab_bridge.py": [
+      "P1-argparse",
+      "P1-json",
+      "P3-path"
+    ],
+    "web-fetch-dynamic/scripts/fetch.py": [
+      "P1-json"
+    ]
+  }
+}

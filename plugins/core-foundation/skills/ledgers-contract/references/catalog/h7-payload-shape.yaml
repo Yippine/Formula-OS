@@ -1,0 +1,42 @@
+id: h7-payload-shape
+title: h7-payload-shape
+desc: fos 帳：h7_attention_inject.py 寫、h7_attention_inject 讀
+purpose: 回答注意力注入的載荷何時是什麼形狀；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/h7-payload-shape.jsonl'
+owner: persona:fos
+origin: package
+writer: h7_attention_inject.py
+readers:
+- h7_attention_inject
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 30d, then: archive}
+status: active
+rotate:
+  max_bytes: 1MB
+legacy_path: '{state}/h7-payload-shape.jsonl*'
+legacy_format: jsonl
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- h7_attention_inject
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: size:1MB
+updated: '2026-11-12T16:24:32+08:00'

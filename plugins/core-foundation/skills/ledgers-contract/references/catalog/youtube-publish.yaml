@@ -1,0 +1,28 @@
+id: youtube-publish
+title: YouTube 發佈偏好
+desc: video-publish 使用者偏好：預設語言、多語本地化與上傳預設
+purpose: 回答「現在是什麼」：video-publish 使用者偏好：預設語言、多語本地化與上傳預設
+shape: config
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ledger-update
+readers:
+- video-publish
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+updated: '2026-11-29T20:14:51+08:00'
+kind: state

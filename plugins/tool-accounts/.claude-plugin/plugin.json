@@ -1,0 +1,5 @@
+{
+  "name": "tool-accounts",
+  "description": "一台機器多人憑證：帳號只看目錄（claude／agy／gh／gws），新機一次裝好、舊機稽核",
+  "version": "0.3.6"
+}

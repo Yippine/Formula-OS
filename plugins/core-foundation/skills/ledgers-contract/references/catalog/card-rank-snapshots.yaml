@@ -1,0 +1,40 @@
+id: card-rank-snapshots
+title: card-rank-snapshots
+desc: 排卡快照
+purpose: 回答最近一次排卡的快照是什麼；狀態帳，覆寫現值
+kind: state
+shape: snapshot
+format: yaml
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/.yaml'
+owner: persona:fos
+origin: package
+writer: card_rank.py
+readers:
+- card_rank
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+legacy_path: '{home_state}/card-rank/*/*.yaml'
+legacy_format: yaml
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+note: 排卡快照；中心槽 card-rank/{hub}/（HubSlotLaw，兩中心同構）
+legacy_readers:
+- card_rank
+legacy_layer: fos
+legacy_extra:
+  rotate: none
+format_reason: 舊快照為 YAML（排卡快照人會讀）；L3 由 ledger-audit 判是否轉 JSON
+updated: '2026-11-12T16:24:32+08:00'

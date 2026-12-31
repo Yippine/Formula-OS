@@ -1,0 +1,23 @@
+# turn-template 機械規則（templates-contract SkillTemplateLaw；schema＝templates-contract/references/_meta/template.schema.json）
+id: turn
+title: 一般開發端 turn（T1）
+audience: 討論端低階模型（使用者讀 plain）
+applies_to: ["**/.ai-core/sessions/*/turns/develop/[0-9][0-9][0-9]-ai.md"]
+when: {hub: false}
+rules:
+  head_re: '^⟨develop\|[^|⟩\s]+\|[0-9a-f]{8}⟩'
+  need_any_re: ['^(Q\d+\s|⊢\s)']
+  forbid_re: ['^#{1,6}\s']
+  line_fields:
+    - {line_re: '^⊢\s*問題\s', all: ['背景：', '現況：', '建議：']}
+slots: {ccs8: 5539805d}
+inputs: [acs, file, stdin]
+writer: session_views.py turn-write
+render: ai
+post: []
+supersedes: [t1-develop-turn]
+exempt_mirror: true
+pinned: true
+iteration: eternal
+status: active
+enforced_by: session_views.py turn-write（t1_lint 拒寫）＋h23（提示）

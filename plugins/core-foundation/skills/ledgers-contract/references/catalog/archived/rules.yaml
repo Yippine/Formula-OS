@@ -1,0 +1,75 @@
+id: rules
+title: 規則
+desc: 中心不變式：少於五條、兩中心共用骨架（差異只在 character 參數）；新糾正寫 lessons，不新增規則
+purpose: 讓每個記住你的偏好或狀態的檔有主人、有讀者、不重複
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: persona_ledger.py
+readers:
+- persona_ledger.py
+- h34_on_track_guard
+- persona-read
+- ledger-read
+audience: all
+edit: ref
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+  required:
+  - id
+  - section
+  - text
+  properties:
+    id:
+      type: string
+      pattern: ^[^\]\n]+$
+    section:
+      type: string
+      pattern: ^\S+$
+    text:
+      type: string
+    since:
+      type: string
+    until:
+      type: string
+    valid_to:
+      type: string
+    bounds:
+      type: string
+    ref:
+      type: string
+    quote:
+      type: string
+    src:
+      type: string
+    hub_of_ref:
+      type: string
+retention: forever
+status: archived
+limits:
+  budget_chars: 20000
+  max_items: null
+class_scope:
+- hub
+layout:
+  sections:
+  - invariants
+  pinned: true
+  id_prefix:
+    invariants: I
+legacy_path: personas/*/ledgers/rules.md
+legacy_format: md
+note: 261114 D137.4 封存：不變式改為 FOS
+  定義 self-management-contract/references/hub-invariants.formula.md；案例在 lessons（lessons-ledger）
+iteration: converge
+updated: '2026-11-14T22:40:00+08:00'

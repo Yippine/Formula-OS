@@ -1,0 +1,932 @@
+{
+  "version": "1.0",
+  "generated": "2026-12-29",
+  "note": "Structural fields auto-generated from settings.json. Run /hook-link --rebuild to enrich skill_links/obligations/eg.",
+  "hooks": [
+    {
+      "id": "h1",
+      "event": "PostToolUse",
+      "matcher": "Write",
+      "script": "h1_verify_session_turn.py",
+      "eg": "High",
+      "description": "Session AddTurn 完整性驗證（O2/O3/O4）",
+      "skill_links": [
+        "session-update"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h38",
+      "event": "PostToolUse",
+      "matcher": "Write",
+      "script": "h38_persona_tag.py",
+      "eg": "Low",
+      "description": "PersonaTagWatch（ai-core-contract PersonaTagLaw）：Write 新建 .ai-core／.claude 下 md／formula／dsl／yaml／json 文件缺 persona 欄 → 只提醒補 persona（不擋）；排除程式碼、機制狀態、turns／plain、帳本實例（引擎蓋章）、實體附屬檔（繼承主檔）；--audit 列近 N 天缺欄檔",
+      "skill_links": [
+        "ai-core-contract",
+        "ledgers-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h2a",
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "script": "h2_audit_agent_status.py",
+      "eg": "Low",
+      "description": "Agent Status 被動 Audit（Write，純觀察 log）",
+      "skill_links": [
+        "agent-update"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h6a",
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "script": "h6_index_wal.py",
+      "eg": "Low",
+      "description": "Ω index WAL 記錄（Write 實體異動 append → omega_index 增量重建供料，G^v4_2）",
+      "skill_links": [
+        "entity-recommend"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h11a",
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "script": "h11_post_graph_dirty.py",
+      "eg": "Low",
+      "description": "圖索引標髒（Write .ai-core/**.md → append graph-dirty.list，零解析零延遲）",
+      "skill_links": [
+        "graph-rebuild"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h23",
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "script": "h23_template_lint.py",
+      "eg": "Low",
+      "description": "寫入檔違反 active 模板 → 注入一行修正提示（不擋）。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h33a",
+      "event": "PostToolUse",
+      "matcher": "Write|Edit",
+      "script": "h33_iterate_first.py",
+      "eg": "Low",
+      "description": "IterateFirst（261108 IterateFirstLaw）：收到需求當下觸發——使用者輸入或讀到 writer／user turn 命中可迭代 skill 的 iterate-keywords／名稱 → 注入「①/skill-update→②/skill-audit→③依新版實作→④對齊原需求，真無法對齊才回報」；未經 skill-update 就要執行該 skill 或 iterate-tools → 再提醒一次；直接改檔未走 skill-update → 補走提醒；只提示不擋；SeatLaw（261113）：討論端座位改發「轉 session-send 給開發端」提示",
+      "skill_links": [
+        "skills-contract",
+        "skill-update",
+        "skill-audit"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h9",
+      "event": "PostToolUse",
+      "matcher": "Read",
+      "script": "h9_access_log.py",
+      "eg": "Low",
+      "description": "Read 存取留痕（access-log append → h7 內 depth_engine reinforce/revive 消化，M01' depth 追蹤）",
+      "skill_links": [
+        "entity-recall",
+        "memory-read"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h12r",
+      "event": "PostToolUse",
+      "matcher": "Read",
+      "script": "h12_injection_scan.py",
+      "eg": "High",
+      "description": "ExternalContentLaw injection 掃描（外部暫存 Read，.ai-core/repos/）",
+      "skill_links": [
+        "skills-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h33e",
+      "event": "PostToolUse",
+      "matcher": "Read",
+      "script": "h33_iterate_first.py",
+      "eg": "Low",
+      "description": "IterateFirst（261108 IterateFirstLaw）：收到需求當下觸發——使用者輸入或讀到 writer／user turn 命中可迭代 skill 的 iterate-keywords／名稱 → 注入「①/skill-update→②/skill-audit→③依新版實作→④對齊原需求，真無法對齊才回報」；未經 skill-update 就要執行該 skill 或 iterate-tools → 再提醒一次；直接改檔未走 skill-update → 補走提醒；只提示不擋；SeatLaw（261113）：討論端座位改發「轉 session-send 給開發端」提示",
+      "skill_links": [
+        "skills-contract",
+        "skill-update",
+        "skill-audit"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h12w",
+      "event": "PostToolUse",
+      "matcher": "WebFetch|WebSearch",
+      "script": "h12_injection_scan.py",
+      "eg": "High",
+      "description": "ExternalContentLaw injection 掃描（WebFetch/WebSearch 結果）",
+      "skill_links": [
+        "skills-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h12b",
+      "event": "PostToolUse",
+      "matcher": "Bash",
+      "script": "h12_injection_scan.py",
+      "eg": "High",
+      "description": "ExternalContentLaw injection 掃描（攝入腳本 Bash stdout: extract.py/yt-dlp/gws-*/playwright/note-from-*）",
+      "skill_links": [
+        "skills-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h34",
+      "event": "PostToolUse",
+      "matcher": "Bash",
+      "script": "h34_on_track_guard.py",
+      "eg": "Low",
+      "description": "依本窗中心 policy 判訊息是否偏離主線並注入教練提醒，另對 complete 模式做 PreToolUse 降級擋。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h41",
+      "event": "PostToolUse",
+      "matcher": "Edit|Write|MultiEdit|Bash",
+      "script": "h41_slate_drive_sync.py",
+      "eg": "Low",
+      "description": "SlateDriveSync（261124 DriveAutoSyncLaw）：工具呼叫後比對發片帳本 video-slate.yaml——Edit／Write 直接改帳本（manual-edit）、帳本 mtime 新於上次 reconcile 戳記（ledger-dirty：手動改、--no-drive、外部編輯）或距上次 ≥10 分鐘（periodic 保底）→ 背景 drive_layout reconcile；只兩次 stat、不注入；邏輯在 videos-contract/scripts/video_slate_autosync.py",
+      "skill_links": [
+        "video-slate-ledger",
+        "videos-contract",
+        "drive-upload"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h20b",
+      "event": "PostToolUse",
+      "matcher": "SendMessage",
+      "script": "h20_doorbell_guard.py",
+      "eg": "Low",
+      "description": "跨 session SendMessage 只准門鈴句，其餘 exit 2。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h33c",
+      "event": "PostToolUse",
+      "matcher": "Skill",
+      "script": "h33_iterate_first.py",
+      "eg": "Low",
+      "description": "IterateFirst（261108 IterateFirstLaw）：收到需求當下觸發——使用者輸入或讀到 writer／user turn 命中可迭代 skill 的 iterate-keywords／名稱 → 注入「①/skill-update→②/skill-audit→③依新版實作→④對齊原需求，真無法對齊才回報」；未經 skill-update 就要執行該 skill 或 iterate-tools → 再提醒一次；直接改檔未走 skill-update → 補走提醒；只提示不擋；SeatLaw（261113）：討論端座位改發「轉 session-send 給開發端」提示",
+      "skill_links": [
+        "skills-contract",
+        "skill-update",
+        "skill-audit"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h45b",
+      "event": "PostToolUse",
+      "matcher": "Agent|Task",
+      "script": "h45_merge_gate.py",
+      "eg": "Low",
+      "description": "讓 dev／main 多出 FOS commit 前，每個 commit 都要有測試通過紀錄涵蓋；碰高風險路徑另需 Opus 審查 PASS——程式擋，不靠自律。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h35b",
+      "event": "PostToolUse",
+      "matcher": "",
+      "script": "h35_handoff_write_guard.py",
+      "eg": "Low",
+      "description": "MidturnBudget：開發端工作途中 ctx ≥ θ → additionalContext 提示 /session-next（首次跨門檻＋每增 2%；豁免、過期、子代理、討論端、solo 不提示；只提示不擋）",
+      "skill_links": [
+        "session-develop",
+        "session-next",
+        "session-notify"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h7",
+      "event": "UserPromptSubmit",
+      "matcher": "",
+      "script": "h7_attention_inject.py",
+      "eg": "High",
+      "description": "UserPromptSubmit × Attention 主注入（Ω top-k digest + 認領鎖 + budget 反碎念 + E04 mood + asyncRewake 感知端 rewake-ack，G^v4_1；NotificationLaw：classify_prompt 判非 user prompt→僅記 sessions/{acs}/notifications.ndjson 不開 turn，i60）",
+      "skill_links": [
+        "entity-recommend",
+        "attention-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h22",
+      "event": "UserPromptSubmit",
+      "matcher": "",
+      "script": "h22_sphere_route.py",
+      "eg": "",
+      "description": "h22 SphereRoute（UserPromptSubmit）：使用者只下動詞指令（請調研／請排查／請開發…）而未帶 /task-run 時，",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h29",
+      "event": "UserPromptSubmit",
+      "matcher": "",
+      "script": "h29_drive_upload.py",
+      "eg": "Medium",
+      "description": "DriveUpload（261105 DriveUploadLaw；原 h29_upload_remind）：比對使用者層 drive-folders.json watch glob 與本 repo 交付檔，依 scope 分級：personal 每輪背景 sync 自動上傳新版（每版一次）；work 於使用者語句含驗收通過／定稿／最終版時，對未上傳且此內容未提醒過者注入一次提醒（上傳需同意）；帳本 drive-folders.ledger.json；fos_gate ManagedGate；邏輯在 drive-upload/scripts/drive_upload.py",
+      "skill_links": [
+        "drive-upload",
+        "docx-finalize"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h40b",
+      "event": "UserPromptSubmit",
+      "matcher": "",
+      "script": "h40_review_verdict.py",
+      "eg": "Low",
+      "description": "掃審片 turn，把判讀寫進 video_slate 帳本；Stop 稽核未處理者。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h30b",
+      "event": "UserPromptSubmit",
+      "matcher": "",
+      "script": "h30_plugin_reload_notice.py",
+      "eg": "Low",
+      "description": "FOS 外掛更新後，把「哪些已開視窗還跑舊版、請到該窗手動 /reload-plugins」寫進所屬中心的 hub 卷軸（SCROLL.md），不進對話。只能提醒不能代執行（i72_r01）：/reload-plugins 只接受使用者親手輸入。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h33d",
+      "event": "UserPromptSubmit",
+      "matcher": "",
+      "script": "h33_iterate_first.py",
+      "eg": "Low",
+      "description": "IterateFirst（261108 IterateFirstLaw）：收到需求當下觸發——使用者輸入或讀到 writer／user turn 命中可迭代 skill 的 iterate-keywords／名稱 → 注入「①/skill-update→②/skill-audit→③依新版實作→④對齊原需求，真無法對齊才回報」；未經 skill-update 就要執行該 skill 或 iterate-tools → 再提醒一次；直接改檔未走 skill-update → 補走提醒；只提示不擋；SeatLaw（261113）：討論端座位改發「轉 session-send 給開發端」提示",
+      "skill_links": [
+        "skills-contract",
+        "skill-update",
+        "skill-audit"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h34a",
+      "event": "UserPromptSubmit",
+      "matcher": "",
+      "script": "h34_on_track_guard.py",
+      "eg": "Low",
+      "description": "OnTrackGuard（261109 OnTrackLaw）：主線 SSOT＝{.ai-core}/config/on-track.json（各中心的主線層級與品質口徑都寫在該檔）；UserPromptSubmit 偏離提醒（當日計數分輕／強／嚴重，嚴重當日一次導正分析）＋中心進場注入導正人格（hub-personal-coach／hub-work-coach）＋/task-run -w complete 改 pareto；PreToolUse Skill 擋 task-run -w complete（逃生 H34_ALLOW=1）；⑤ DailyReviewLaw（261110）：中心窗當日首則且 daily-plan 今日無紀錄→注入早上覆盤＋模板，每則訊息評估時段守門（判定 SSOT＝self-management-contract/scripts/daily_plan.py）",
+      "skill_links": [
+        "task-run",
+        "session-hub-develop",
+        "session-hub-discuss",
+        "persona-play"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h5b",
+      "event": "UserPromptSubmit",
+      "matcher": "",
+      "script": "h5_stop_memory_review.py",
+      "eg": "Low",
+      "description": "Stop 到期只寫旗標，下一則 UserPromptSubmit 才注入「記憶審查」提醒；Stop 永不 block、永不輸出。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h10",
+      "event": "SessionStart",
+      "matcher": "",
+      "script": "h10_stale_tasks.py",
+      "eg": "Low",
+      "description": "SessionStart × 停滯 task 浮出（attention-contract §四 O 相首掃 typed seam，I4 decision 260702）：唯讀 index.json，浮出 in_progress/active ∧ 停滯 ≥14d top-3；per-entity snooze + 7d cooldown；提示層不裁決，fail-silent",
+      "skill_links": [
+        "attention-contract",
+        "task-sort"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "self_projection",
+      "event": "SessionStart",
+      "matcher": "",
+      "script": "self_projection.py",
+      "eg": "",
+      "description": "Self Projection（M05'）— 自我投影唯讀 view（critic M-c 裁定：取代獨立 SELF.md，防第四自我真相分裂）",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h13",
+      "event": "SessionStart",
+      "matcher": "",
+      "script": "h13_startup_check.py",
+      "eg": "",
+      "description": "H13: SessionStart 三合一體檢（r04 跨路收斂裁決，260820 落地）",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h26b",
+      "event": "SessionStart",
+      "matcher": "",
+      "script": "h26_resident_inject.py",
+      "eg": "Low",
+      "description": "讀 AI Core 常駐層整份注入 additionalContext（主線與每個子代理）。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h27b",
+      "event": "SessionStart",
+      "matcher": "",
+      "script": "h27_user_prefs_inject.py",
+      "eg": "Low",
+      "description": "讀使用者層語言與互動偏好，注入 additionalContext。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h30c",
+      "event": "SessionStart",
+      "matcher": "",
+      "script": "h30_plugin_reload_notice.py",
+      "eg": "Low",
+      "description": "FOS 外掛更新後，把「哪些已開視窗還跑舊版、請到該窗手動 /reload-plugins」寫進所屬中心的 hub 卷軸（SCROLL.md），不進對話。只能提醒不能代執行（i72_r01）：/reload-plugins 只接受使用者親手輸入。",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h47",
+      "event": "SessionStart",
+      "matcher": "",
+      "script": "h47_first_run.py",
+      "eg": "High",
+      "description": "FirstRun：完全沒有中心時自動備好預設中心（只寫使用者層）；已納管專案注入視窗協作預設值一行",
+      "skill_links": [
+        "hub-ledger",
+        "sessions-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h2_subagent_stop",
+      "event": "SubagentStop",
+      "matcher": "",
+      "script": "h2_subagent_stop.py",
+      "eg": "Med",
+      "description": "子代理結束 → 寫 seam 完成信號（asyncRewake 閉環供料端，260702）；不輸出提醒",
+      "skill_links": [
+        "agent-update"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h3",
+      "event": "Stop",
+      "matcher": "",
+      "script": "h3_stop_gate.py",
+      "eg": "High",
+      "description": "Stop Gate：最終一致性 + Session GC（exit 2 可阻斷；孤兒閘略過 kind=notification 歷史 entry，獨立 ai turn 合法）",
+      "skill_links": [
+        "agent-update",
+        "session-update"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h8a",
+      "event": "Stop",
+      "matcher": "",
+      "script": "h8_seam_state.py",
+      "eg": "Low",
+      "description": "Stop × seam 記錄（last_stop_at 供 h7 S_idle 推斷，G^v4_3）+ transient 持有者借過即釋鎖",
+      "skill_links": [
+        "attention-contract",
+        "ai-core-loop"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h17",
+      "event": "Stop",
+      "matcher": "",
+      "script": "h17_turn_ledger.py",
+      "eg": "Low",
+      "description": "從 transcript 抽出本輪 skills/tools/subagents 摘要 append 至 turn-ledger.jsonl，供 gap_ledger 彙總重工訊號",
+      "skill_links": [
+        "self-management-contract",
+        "agent-role-sentinel"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h8b",
+      "event": "SessionEnd",
+      "matcher": "",
+      "script": "h8_seam_state.py",
+      "eg": "Low",
+      "description": "SessionEnd × 持有者釋鎖（正常退場即還，TTL 降純 crash 保險，死手鎖雙向解）",
+      "skill_links": [
+        "ai-core-loop"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h14",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit|Bash",
+      "script": "h14_secret_guard.py",
+      "eg": "High",
+      "description": "SecretHygieneLaw 寫入閘：Write/Edit 新內容含真實金鑰/密碼字面值→deny；Bash --no-verify/解除 hooksPath→deny（260821 vendor key 外洩後建）",
+      "skill_links": [
+        "note-create",
+        "session-update",
+        "task-update",
+        "git-stage"
+      ],
+      "obligations": [
+        "與 ~/.config/gitleaks/gitleaks.toml 規則同步"
+      ],
+      "archived": false
+    },
+    {
+      "id": "h18",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+      "script": "h18_pre_cards_guard.py",
+      "eg": "High",
+      "description": "SecretGate：Write/Edit/MultiEdit 寫入 sessions/hub-cards-{中心名}.yaml 的新內容若含帳密類鍵值（password/token/api_key/secret/密碼…）→deny，AI 可寫 cards；TasklistWriteGate：Bash／tmp 腳本繞過 task-update tasklist_io.py 直寫 TASKLIST.json（json.dump／sed -i／重導向…）→deny",
+      "skill_links": [
+        "sessions-contract",
+        "session-create",
+        "task-create",
+        "task-update"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h24",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit|Bash",
+      "script": "h24_plain_guard.py",
+      "eg": "High",
+      "description": "PlainGuard：*.plain.md 只准經 session_views.py plain-write 落檔——Bash 重導向／tee／dd／python 直寫 *.plain.md → deny；Write／Edit 後全文開頭非 plain frontmatter（kind: plain），或佔位／新檔寫成 ACS turn plain 而該 ACS 有 task 進度卻缺「進度：」行 → deny；讀取、git、cp／mv、腳本本身放行",
+      "skill_links": [
+        "text-to-template",
+        "sessions-contract",
+        "session-discuss"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h28",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit|Bash",
+      "script": "h28_acs_id_guard.py",
+      "eg": "High",
+      "description": "AcsIdGuard（261029 R7-15）：新建 .ai-core/sessions/{id}/ 的 id 不符英文 kebab-case（含中文／大寫／底線）→ exit 2 並給英文建議；既有目錄、archived、sessions 根層檔放行；Bash 只查寫入動詞",
+      "skill_links": [
+        "session-create",
+        "session-from-current",
+        "session-from-id",
+        "session-from-md",
+        "sessions-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h15",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": "h15_repo_clone_gate.py",
+      "eg": "High",
+      "description": "CodePresentGate 機械閘：git clone 目的地非 .cache/code → deny（H15_ALLOW=1 豁免）",
+      "skill_links": [
+        "repo-code-fetch",
+        "repo-create",
+        "repo-update",
+        "repos-contract",
+        "workflow-role-research"
+      ],
+      "obligations": [
+        "EnsureCodeLaw"
+      ],
+      "archived": false
+    },
+    {
+      "id": "h32",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": "h32_resource_gate.py",
+      "eg": "",
+      "description": "h32 ResourceGate（PreToolUse：Bash；261107 WSL OOM 事故，ResourceAdmissionLaw 第二道防線）",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h36",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": "h36_size_gate.py",
+      "eg": "",
+      "description": "h36 SizeGate（PreToolUse：Bash；I45 261110「FOS 全域不再出現上帝文件，之後變大由守門擋下」）",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h43",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": "h43_refine_gate.py",
+      "eg": "",
+      "description": "h43 RefineGate（PreToolUse：Bash｜Write｜Edit｜MultiEdit；SSOT＝formula-contract Refine",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h33f",
+      "event": "PreToolUse",
+      "matcher": "Skill|Bash|mcp__.*Google_Calendar__.*",
+      "script": "h33_iterate_first.py",
+      "eg": "Low",
+      "description": "IterateFirst（261108 IterateFirstLaw）：收到需求當下觸發——使用者輸入或讀到 writer／user turn 命中可迭代 skill 的 iterate-keywords／名稱 → 注入「①/skill-update→②/skill-audit→③依新版實作→④對齊原需求，真無法對齊才回報」；未經 skill-update 就要執行該 skill 或 iterate-tools → 再提醒一次；直接改檔未走 skill-update → 補走提醒；只提示不擋；SeatLaw（261113）：討論端座位改發「轉 session-send 給開發端」提示",
+      "skill_links": [
+        "skills-contract",
+        "skill-update",
+        "skill-audit"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h34b",
+      "event": "PreToolUse",
+      "matcher": "Skill",
+      "script": "h34_on_track_guard.py",
+      "eg": "Low",
+      "description": "OnTrackGuard（261109 OnTrackLaw）：主線 SSOT＝{.ai-core}/config/on-track.json（各中心的主線層級與品質口徑都寫在該檔）；UserPromptSubmit 偏離提醒（當日計數分輕／強／嚴重，嚴重當日一次導正分析）＋中心進場注入導正人格（hub-personal-coach／hub-work-coach）＋/task-run -w complete 改 pareto；PreToolUse Skill 擋 task-run -w complete（逃生 H34_ALLOW=1）",
+      "skill_links": [
+        "task-run",
+        "session-hub-develop",
+        "session-hub-discuss",
+        "persona-play"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h35",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|Skill|Monitor",
+      "script": "h35_handoff_write_guard.py",
+      "eg": "High",
+      "description": "HandoffWriteGuard：本窗已交棒或被接手（develop_ccs≠本窗；mode 綁 develop 或 state/handoff-{ccs}.json）→ 擋改檔、git 改動、外掛發布、Monitor 與背景指令（一卡一開發端）；使用者在舊窗下的指令轉交新開發端（send 原話）、未完成項改寫 relay-mark；SeatGuard（261113）：session-mode role=discuss（一般／hub／prod 討論端）改 .claude/skills｜hooks｜output-styles、調用 skill-update／hook-*／formula-os-release|deploy、執行 fos_build／fos_deploy → 擋，改 session-send 給開發端",
+      "skill_links": [
+        "session-develop",
+        "session-next",
+        "session-notify"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h37",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+      "script": "h37_persona_ledger_guard.py",
+      "eg": "High",
+      "description": "PersonaLedgerGuard（r2.1 §7.1 唯一入口＋M9）：直接以 Write／Edit／Bash 寫入 personas/hub-*/ledgers、CHANGELOG.ndjson、PACK.json → 擋，改走 persona-update/scripts/persona_ledger.py；子代理只准 show／log／verify；無逃生旗標（救援走 undo）",
+      "skill_links": [
+        "persona-update",
+        "persona-read"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h39",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+      "script": "h39_repo_tmp_guard.py",
+      "eg": "Medium",
+      "description": "RepoTmpGuard（261119 tmp-dirs-cleanup-policy；ai-core-contract TmpPlacementLaw）：Write／Edit／MultiEdit／NotebookEdit 在 repo 根 tmp/ 新建檔 → 擋並給替代路徑（$CLAUDE_JOB_DIR/tmp｜/tmp｜.ai-core/tmp）；既有檔可編輯、只認 repo 根層、~/.ai-core 自身不擋；Bash 重導到 tmp/ 只提醒不擋",
+      "skill_links": [
+        "ai-core-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h42",
+      "event": "PreToolUse",
+      "matcher": "Bash|mcp__.*Google_Calendar__(create_event|update_event|delete_event)",
+      "script": "h42_calendar_mcp_gate.py",
+      "eg": "Med",
+      "description": "CalendarMcpGate（261129 SingleWriterLaw，AI 直呼 Calendar MCP 未給 calendarId 落到 AI Team）：MCP create／update／delete_event 與 Bash 直呼 gws calendar events 寫入 → 擋，指向 event_sync.py create／update／archive（依 calendars.json＋RouteLaw 路由）；唯一例外＝本輪使用者原話點名用日曆 MCP／gws",
+      "skill_links": [
+        "events-contract",
+        "event-sync",
+        "event-create"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h44",
+      "event": "PreToolUse",
+      "matcher": "Monitor|Bash",
+      "script": "h44_patrol_gate.py",
+      "eg": "",
+      "description": "h44 PatrolGate（PreToolUse：Monitor｜Bash；SSOT＝monitor-contract UntilLaw）擋無終止條件的手寫巡查",
+      "skill_links": [
+        "monitor-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h46",
+      "event": "PreToolUse",
+      "matcher": "Bash|PowerShell|mcp__.*Google_Drive__(trash_file|update_file)",
+      "script": "h46_cloud_delete_gate.py",
+      "eg": "High",
+      "description": "擋直接刪雲端檔或移到 _Recycle 的指令，改走 drive_guard.py（雲端有指紋相同的第二份才准）。",
+      "skill_links": [
+        "drive-upload"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h48",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit|Bash|PowerShell",
+      "script": "h48_upload_entry_gate.py",
+      "eg": "High",
+      "description": "擋自寫程式直呼 YouTube 上傳介面（影片與封面），改走會過封面檢查的 yt_publish.py。",
+      "skill_links": [
+        "video-publish"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h26",
+      "event": "SubagentStart",
+      "matcher": "",
+      "script": "h26_resident_inject.py",
+      "eg": "High",
+      "description": "ResidentInject（261029 i68 r03）：讀 ai-core-contract/references/ai-core-resident.formula.md 整份注入主線與每個子代理（δ(M0..5)、Entity-First、Trigger Map 實際路徑、Top-5 Schema、SecretHygiene、工程紀律）；取代全域 CLAUDE.md 受管區塊；fos_gate；≤9000 字元超過截斷",
+      "skill_links": [
+        "ai-core-contract",
+        "claude-md-sync"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h27",
+      "event": "SubagentStart",
+      "matcher": "",
+      "script": "h27_user_prefs_inject.py",
+      "eg": "High",
+      "description": "UserPrefsInject（261029 i68 r03，R7 乙類）：讀使用者層 config locale.json 語言＋user-prefs.md（→.local→專案層）注入主線與子代理；不套 fos_gate（偏好屬本人，無檔即靜默）；不寫 CLAUDE.md、不隨 FOS 公開內容",
+      "skill_links": [
+        "ai-core-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h31",
+      "event": "SubagentStop",
+      "matcher": "",
+      "script": "h31_agent_model_gate.py",
+      "eg": "",
+      "description": "h31 AgentModelGate（PreToolUse：Agent｜Task；使用者回饋",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h45",
+      "event": "SubagentStop",
+      "matcher": "",
+      "script": "h45_merge_gate.py",
+      "eg": "High",
+      "description": "MergeGate（261210 model-routing-review D31.1②；CoverageLaw 261211 i32/i36/i37）：讓 dev／main 多出 commit 的指令——git merge／cherry-pick／rebase 上游、branch -f／reset／update-ref／checkout -B／switch -C、git push 任何寫法（裸 push、push origin dev、SRC:dev）、gh pr merge——帶進的每個 FOS commit（.claude/skills|hooks 或高風險檔：hooks、*-contract、settings*.json、account-*、.githooks、含 secret）須被 `h45_merge_gate.py test` 通過紀錄涵蓋，否則擋；涵蓋以內容為鍵（commit 本身或同 patch-id 在某 pass 紀錄 base..tip 內，rebase／cherry-pick 換雜湊仍對得上；紀錄鍵 tip@base，同 tip 換 base 併存，同 tip 最新一筆為準）；在 dev／main 直接 git commit FOS 改動 → 擋；高風險另需 Opus 審查 PASS（前景 Agent：PostToolUse 只讀回覆內容；背景派工：SubagentStop 讀子代理逐字稿；依 MergeReview: {patch_id} 與最後一個 VERDICT 記，實際模型非 opus 不記）；已在本機 dev／origin/dev 的 commit 不重擋（push 只認 origin）；coverage() 為唯一實作，fos_auto 發布補查直接呼叫；紀錄檔 {git common dir}/merge-gate.json 禁手改；逃生口 MERGE_GATE_OFF=1；hook 例外放行並警告",
+      "skill_links": [
+        "git-commit",
+        "formula-os-release"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h5",
+      "event": "Stop",
+      "matcher": "",
+      "script": "h5_stop_memory_review.py",
+      "eg": "High",
+      "description": "Stop × Memory Review（延遲提醒：Stop 到期寫旗標不阻擋→下一則 UserPromptSubmit 注入⟪memory-review-due⟫；Cooldown=30min）",
+      "skill_links": [
+        "memory-create",
+        "memory-update",
+        "memory-sort"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h40",
+      "event": "Stop",
+      "matcher": "",
+      "script": "h40_review_verdict.py",
+      "eg": "Medium",
+      "description": "ReviewAutoLedger（261124 交辦 1001 ReviewAutoLedgerLaw）：審片 turn（user／writer-main／writer-{acs}）引用成片檔名或 V-x → 判讀通過／意見（含時間碼）／暫緩 → 自動跑 video_slate accept／feedback／hold（--source {acs}/{turn}，寫帳即 Drive reconcile）；不確定只提醒；Stop AuditGate 對無帳本紀錄者擋一次；OkFlowLaw：送出時先存使用者原話、附 YouTube 待看通知，Stop 查證是否本人並記已看過，查不到不排程；順帶 WipLaw 活鏈→處理中；首次只建基線；邏輯在 videos-contract/scripts/review_verdict.py",
+      "skill_links": [
+        "video-slate-ledger",
+        "videos-contract",
+        "drive-upload"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h19",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "script": "h19_preauth_gate.py",
+      "eg": "High",
+      "description": "PreAuthGate 三段：A RewriteLaw rm 參數未防空變數 → updatedInput 改寫 ${V:?}（改不了回改寫法 deny）；B FirstEnter bypass／auto 下內建確認窗命中 preauth.yaml／task AUTH.yaml → PermissionRequest allow；C LastEnter 未命中 → deny 入 pending-auth.jsonl 收尾一次問（H19_ALLOW=1 補跑留最後一次確認窗）；DANGER 清單（force push／reset --hard／刪遠端分支／捨棄工作樹／mkfs…）同入 pending-auth；ReversibleLaw 已併入分支 -D、乾淨樹 reset --hard 直接放行",
+      "skill_links": [
+        "conscience-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h20",
+      "event": "PreToolUse",
+      "matcher": "SendMessage",
+      "script": "h20_doorbell_guard.py",
+      "eg": "High",
+      "description": "DoorbellGuard：跨 session SendMessage 只准送「請 /session-check|/text-to-template plain {acs}」門鈴句，其餘擋下；同 session 子代理續派不檢查；取代 permissions.ask[SendMessage]；PostToolUse 送鈴成功自動 notify-record（261020）",
+      "skill_links": [
+        "sessions-contract",
+        "session-notify"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h43-2",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit",
+      "script": "h43_refine_gate.py",
+      "eg": "",
+      "description": "h43 RefineGate（PreToolUse：Bash｜Write｜Edit｜MultiEdit；SSOT＝formula-contract Refine",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h31-2",
+      "event": "PreToolUse",
+      "matcher": "Agent|Task|Bash",
+      "script": "h31_agent_model_gate.py",
+      "eg": "",
+      "description": "h31 AgentModelGate（PreToolUse：Agent｜Task；使用者回饋",
+      "skill_links": [],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h45-2",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+      "script": "h45_merge_gate.py",
+      "eg": "High",
+      "description": "MergeGate（261210 model-routing-review D31.1②；CoverageLaw 261211 i32/i36/i37）：讓 dev／main 多出 commit 的指令——git merge／cherry-pick／rebase 上游、branch -f／reset／update-ref／checkout -B／switch -C、git push 任何寫法（裸 push、push origin dev、SRC:dev）、gh pr merge——帶進的每個 FOS commit（.claude/skills|hooks 或高風險檔：hooks、*-contract、settings*.json、account-*、.githooks、含 secret）須被 `h45_merge_gate.py test` 通過紀錄涵蓋，否則擋；涵蓋以內容為鍵（commit 本身或同 patch-id 在某 pass 紀錄 base..tip 內，rebase／cherry-pick 換雜湊仍對得上；紀錄鍵 tip@base，同 tip 換 base 併存，同 tip 最新一筆為準）；在 dev／main 直接 git commit FOS 改動 → 擋；高風險另需 Opus 審查 PASS（前景 Agent：PostToolUse 只讀回覆內容；背景派工：SubagentStop 讀子代理逐字稿；依 MergeReview: {patch_id} 與最後一個 VERDICT 記，實際模型非 opus 不記）；已在本機 dev／origin/dev 的 commit 不重擋（push 只認 origin）；coverage() 為唯一實作，fos_auto 發布補查直接呼叫；紀錄檔 {git common dir}/merge-gate.json 禁手改；逃生口 MERGE_GATE_OFF=1；hook 例外放行並警告",
+      "skill_links": [
+        "git-commit",
+        "formula-os-release"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h19-2",
+      "event": "PermissionRequest",
+      "matcher": "Bash",
+      "script": "h19_preauth_gate.py",
+      "eg": "High",
+      "description": "PreAuthGate 三段：A RewriteLaw rm 參數未防空變數 → updatedInput 改寫 ${V:?}（改不了回改寫法 deny）；B FirstEnter bypass／auto 下內建確認窗命中 preauth.yaml／task AUTH.yaml → PermissionRequest allow；C LastEnter 未命中 → deny 入 pending-auth.jsonl 收尾一次問（H19_ALLOW=1 補跑留最後一次確認窗）；DANGER 清單（force push／reset --hard／刪遠端分支／捨棄工作樹／mkfs…）同入 pending-auth；ReversibleLaw 已併入分支 -D、乾淨樹 reset --hard 直接放行",
+      "skill_links": [
+        "conscience-contract"
+      ],
+      "obligations": [],
+      "archived": false
+    },
+    {
+      "id": "h4",
+      "event": "PreCompact",
+      "matcher": "",
+      "script": "archived/h4_pre_compact.py",
+      "eg": "Low",
+      "description": "壓縮前：AddTurn 未完成 → 要求壓縮摘要保留這件事（不攔截）",
+      "skill_links": [
+        "session-update"
+      ],
+      "obligations": [],
+      "archived": true,
+      "archived_reason": "實際上不會動作：現行 session-update 不再寫 state-{session_id}.json，讀不到就靜默；續接已由交接包負責（261223 使用者同意下架）",
+      "archived_at": "2026-12-23"
+    },
+    {
+      "id": "h16",
+      "event": "SessionStart",
+      "matcher": "",
+      "script": "archived/h16_constitution_inject.py",
+      "eg": "Low",
+      "description": "ConstitutionInject：SessionStart 讀 output-style Π 段＋entity-first 表注入主線（從未掛載於 settings／plugin）",
+      "skill_links": [
+        "claude-md-sync"
+      ],
+      "obligations": [],
+      "archived": true,
+      "archived_reason": "被 claude-md-sync 取代：全域 CLAUDE.md 受管區塊主線＋子代理皆可見；h16 僅注入主線且從未掛載",
+      "archived_at": "2026-10-16"
+    }
+  ]
+}

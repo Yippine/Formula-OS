@@ -1,0 +1,25 @@
+{
+  "src": "~/.ai-core/videos/life/resources/260101-demo-c9fed8/out/260101-demo-c9fed8.mp4",
+  "out_name": "001-cyberpunk-city.vertical.v3",
+  "crop": "1920:806:0:138",
+  "kicker": "A I   B R A I N",
+  "hero": [
+    "NO CAMERA.",
+    "JUST CODE."
+  ],
+  "hero_zh": "沒有鏡頭，全是程式",
+  "top_spec": [
+    "CLAUDE FABLE 5.2",
+    "EFFORT · MEDIUM"
+  ],
+  "bottom_rows": [
+    ["PROD ≈ 2H 45M", "製作約 2 小時 45 分"],
+    ["TOKENS ≈ 40.1M", "約 4,010 萬 tokens"],
+    ["COST ≈ US$42", "估算費用約 US$42"],
+    ["ZERO FOOTAGE", "零素材"],
+    ["100% CODE RENDER", "畫面 100% 程式碼"]
+  ],
+  "badge": null,
+  "still_ts": 10.5,
+  "contact_ts": [1.5, 4.2, 6.8, 9.6, 11.4, 13.5]
+}

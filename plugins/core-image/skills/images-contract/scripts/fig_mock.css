@@ -1,0 +1,43 @@
+/* fig_mock.css — 示意畫面（後台外殼）共用樣式；mock-{圖號}.html 以 <link rel="stylesheet" href="fig_mock.css"> 引用（複製到 img/src/mock/）。.badge 放「示意畫面」角標。1600×900，以 fig_handdraw.py render 截全頁。 */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pri:#1F4E79;--sec:#2BA59B;--gray:#D9DEE4;--bg:#F7F9FB;--tx:#1F2937;--ok:#2E7D32;--warn:#C77700;--err:#C62828;--mut:#6B7280}
+html,body{width:1600px;height:900px;overflow:hidden}
+body{font-family:'Noto Sans CJK TC',sans-serif;font-size:15px;color:var(--tx);background:var(--bg);display:flex;position:relative}
+.badge{position:absolute;top:14px;right:200px;background:var(--warn);color:#fff;font-weight:700;font-size:16px;padding:5px 14px;border-radius:8px;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.side{width:220px;background:var(--pri);color:#fff;flex-shrink:0;padding:20px 0}
+.side .logo{font-size:20px;font-weight:700;padding:0 22px 22px;border-bottom:1px solid rgba(255,255,255,.15);display:flex;align-items:center;gap:10px}
+.side .logo i{width:28px;height:28px;border-radius:7px;background:var(--sec);display:inline-block}
+.side .grp{font-size:12px;opacity:.6;padding:18px 22px 6px}
+.side a{display:block;padding:10px 22px;font-size:15px;color:#E5EDF5}
+.side a.on{background:rgba(255,255,255,.12);border-left:4px solid var(--sec);padding-left:18px;color:#fff;font-weight:700}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:60px;background:#fff;border-bottom:1px solid var(--gray);display:flex;align-items:center;padding:0 28px;justify-content:space-between}
+.crumb{color:var(--mut);font-size:15px}.crumb b{color:var(--tx)}
+.user{display:flex;align-items:center;gap:10px;font-size:15px}
+.user i{width:34px;height:34px;border-radius:50%;background:var(--sec);color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:700}
+.content{padding:20px 28px;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid var(--gray);border-radius:10px;padding:16px 20px}
+h1{font-size:22px;font-weight:700}
+h2{font-size:17px;font-weight:700;margin-bottom:10px}
+.sub{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{background:#EEF2F6;text-align:left;padding:8px 10px;font-weight:700;color:#374151;border-bottom:1px solid var(--gray);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid #EDF0F3;vertical-align:middle}
+.tag{display:inline-block;padding:2px 9px;border-radius:12px;font-size:13px;font-weight:700;white-space:nowrap}
+.t1{background:#E3EEF8;color:var(--pri)}.t2{background:#DDF3F0;color:#1D7A72}.t3{background:#FFF1DB;color:var(--warn)}
+.tn{background:#E8F5E9;color:var(--ok)}.terr{background:#FDE7E7;color:var(--err)}.tg{background:#EEF0F3;color:#4B5563}
+.pend{color:var(--warn);font-weight:700}
+.row{display:flex;gap:16px}
+.kpi{flex:1;background:#fff;border:1px solid var(--gray);border-radius:10px;padding:14px 18px}
+.kpi .l{color:var(--mut);font-size:14px}.kpi .v{font-size:26px;font-weight:700;margin-top:4px;color:var(--pri)}
+.kpi .n{font-size:13px;color:var(--warn);margin-top:2px}
+.mono{font-family:'Noto Sans Mono CJK TC',monospace}
+.btn{display:inline-block;padding:6px 14px;border-radius:6px;font-size:14px;border:1px solid var(--gray);background:#fff}
+.btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+td.nw,.nw td{white-space:nowrap}
+.term{background:#111827;color:#D1D5DB;border-radius:10px;font-family:'Noto Sans Mono CJK TC',monospace;font-size:15px;line-height:1.65;overflow:hidden;display:flex;flex-direction:column}
+.term .bar{background:#1F2937;padding:9px 16px;color:#9CA3AF;font-size:14px;display:flex;gap:8px;align-items:center}
+.term .bar i{width:12px;height:12px;border-radius:50%;background:#4B5563;display:inline-block}
+.term pre{padding:14px 20px;font-family:inherit;white-space:pre;margin:0}
+.c-g{color:#34D399}.c-b{color:#60A5FA}.c-y{color:#FBBF24}.c-m{color:#9CA3AF}.c-r{color:#F87171}.c-c{color:#5EEAD4}
+.ph{border:2px dashed #E5B567;background:#FFFBF2;border-radius:8px;color:var(--warn);display:flex;align-items:center;justify-content:center;font-weight:700}

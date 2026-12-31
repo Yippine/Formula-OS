@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# gws 帳號路由 wrapper（AccountDirLaw；SSOT＝account-gws-setup，安裝於 ~/.local/acct-bin/gws，勿手改）
+# 優先序：GOOGLE_WORKSPACE_CLI_CONFIG_DIR 明設 > GWS_ACCOUNT／ACCT > ~/.account-routes（acct-route）> 拒跑
+# 路由後：GOOGLE_WORKSPACE_CLI_CONFIG_DIR=~/.gws-accounts/<名>＋GOOGLE_WORKSPACE_CLI_KEYRING_BACKEND=file
+self=$(readlink -f -- "${BASH_SOURCE[0]}"); selfdir=$(dirname -- "$self")
+real=""
+IFS=: read -ra _dirs <<< "${PATH:-}"
+for d in "${_dirs[@]}"; do
+  [ -n "$d" ] && [ -f "$d/gws" ] && [ -x "$d/gws" ] || continue
+  [ "$(readlink -f -- "$d")" = "$selfdir" ] && continue
+  [ "$(readlink -f -- "$d/gws")" = "$self" ] && continue
+  real="$d/gws"; break
+done
+if [ -z "$real" ]; then
+  echo "gws（account-route）：PATH 上找不到 wrapper 以外的 gws（npm i -g @googleworkspace/cli）" >&2
+  exit 127
+fi
+
+if [ -z "${GOOGLE_WORKSPACE_CLI_CONFIG_DIR:-}" ]; then
+  acct=$(ACCT="${GWS_ACCOUNT:-${ACCT:-}}" "$HOME/.local/libexec/account-route/acct-route" 2>/dev/null) || acct=""
+  if [ -z "$acct" ]; then
+    echo "✋ gws：$PWD 不在任何帳號目錄（~/.account-routes），不設預設帳號 → 不執行。請 cd 進帳號目錄，或 GWS_ACCOUNT=<名>／ACCT=<名> gws。" >&2
+    exit 3
+  fi
+  d="$HOME/.gws-accounts/$acct"
+  [ -d "$d" ] || (umask 077; mkdir -p "$d")
+  export GOOGLE_WORKSPACE_CLI_CONFIG_DIR="$d" GOOGLE_WORKSPACE_CLI_KEYRING_BACKEND=file
+fi
+exec "$real" "$@"

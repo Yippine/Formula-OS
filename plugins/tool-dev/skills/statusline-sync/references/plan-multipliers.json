@@ -1,0 +1,16 @@
+{
+  "_about": "各家月費（美元）→ 每週額度是最低付費方案的幾倍；沒列＝不明，程式當 1 倍並註明。查證 2026-12-26",
+  "claude": {
+    "weekly_x": {"20": 1, "100": 5, "200": 10},
+    "source": "官方：Ultra（200 美元）每週只比 100 美元多一倍 https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
+  },
+  "codex": {
+    "weekly_x": {"20": 1, "100": 10, "200": 20},
+    "plan_names": {"20": ["plus"]},
+    "source": "第三方整理與推算（官方 4 月公告 5 倍、10 月加倍），官方現行頁沒有公布 https://whenreset.online/codex-plan-limits/?lang=en"
+  },
+  "agy": {
+    "weekly_x": {},
+    "source": "官方沒有公布可換算的倍率"
+  }
+}

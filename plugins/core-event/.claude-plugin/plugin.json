@@ -1,0 +1,5 @@
+{
+  "name": "core-event",
+  "description": "event 實體 CRUD＋Google 日曆同步封裝（event-* 7 件 + events-contract）",
+  "version": "0.4.12"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "connect-note",
+  "description": "網頁／外部服務文字內容匯入接口封裝（Google AI／Gemini／知乎／Notion → notes 實體）",
+  "version": "0.4.9"
+}

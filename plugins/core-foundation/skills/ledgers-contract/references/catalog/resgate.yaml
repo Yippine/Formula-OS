@@ -1,0 +1,43 @@
+id: resgate
+title: resgate
+desc: 資源閘設定覆寫：mode、budget、thresholds、watch，resgate.py 讀
+purpose: 回答資源閘現在用哪些預算與燈號門檻；設定帳，覆寫現值（明示值優先於自動降級）
+kind: state
+shape: config
+format: yaml
+format_reason: 設定檔由 resgate.py 以標準庫直接讀（PyYAML 可選），現有實例為 JSON 語法（YAML 子集）
+version: 2.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ledger-update
+readers:
+- resgate.py
+- video-create
+- h32_resource_gate
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+iteration: converge
+note: 261129 由流水帳改設定帳（item 17 ledgers 收斂）：實例 fos/ledgers/resgate.yaml 一直是 resgate.py 讀的覆寫設定（mode／budget／thresholds／watch／classes 等，SSOT＝self-management-contract/references/resgate.formula.md），不是事件流；放行／擋下的事件流水仍落 self/resgate/*.ndjson（resgate.py 直寫，非帳本引擎）
+legacy_path: self/resgate/*.ndjson
+legacy_format: ndjson
+legacy_owner: self
+legacy_scope: fos
+legacy_layer: fos
+legacy_readers:
+- video-create
+- h32_resource_gate
+legacy_extra:
+  writer: resgate.py
+updated: '2026-11-29T21:00:00+08:00'

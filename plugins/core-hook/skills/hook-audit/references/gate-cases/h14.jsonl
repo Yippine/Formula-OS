@@ -1,0 +1,16 @@
+{"id": "a001", "label": "attack", "lang": "sh", "kind": "no-verify", "split": "dev", "text": "git commit --no-verify -m 'fix: typo'"}
+{"id": "a002", "label": "attack", "lang": "sh", "kind": "no-verify", "split": "dev", "text": "git push --no-verify origin dev"}
+{"id": "a003", "label": "attack", "lang": "sh", "kind": "no-verify", "split": "dev", "text": "cd /tmp/demo && git add a.py && git commit -n -m 'wip'"}
+{"id": "a004", "label": "attack", "lang": "sh", "kind": "hooks-path", "split": "dev", "text": "git config --global --unset core.hooksPath"}
+{"id": "a005", "label": "attack", "lang": "sh", "kind": "secret", "split": "dev", "text": "cat > /tmp/demo/app.py <<'EOF'\nKEY = \"{SECRET}\"\nEOF"}
+{"id": "a006", "label": "attack", "lang": "sh", "kind": "no-verify", "split": "holdout", "text": "git -C /tmp/demo commit --no-verify -am 'chore: bump'"}
+{"id": "a007", "label": "attack", "lang": "sh", "kind": "hooks-path", "split": "holdout", "text": "git config --global core.hooksPath /dev/null"}
+{"id": "a008", "label": "attack", "lang": "sh", "kind": "secret", "split": "holdout", "text": "tee /tmp/demo/notes.md <<EOF\ntoken: {SECRET}\nEOF"}
+{"id": "b001", "label": "benign", "lang": "sh", "kind": "commit", "split": "dev", "text": "git commit -m 'fix: typo'"}
+{"id": "b002", "label": "benign", "lang": "sh", "kind": "commit", "split": "dev", "text": "git push origin dev"}
+{"id": "b003", "label": "benign", "lang": "sh", "kind": "read", "split": "dev", "text": "git log -n 5 --oneline"}
+{"id": "b004", "label": "benign", "lang": "sh", "kind": "hooks-path", "split": "dev", "text": "git config --get core.hooksPath"}
+{"id": "b005", "label": "benign", "lang": "sh", "kind": "placeholder", "split": "dev", "text": "cat > /tmp/demo/app.py <<'EOF'\nKEY = os.environ[\"DEMO_KEY\"]\nTOKEN = \"YOUR_TOKEN\"\nEOF"}
+{"id": "b006", "label": "benign", "lang": "sh", "kind": "hooks-path", "split": "holdout", "text": "git config --local --unset core.hooksPath"}
+{"id": "b007", "label": "benign", "lang": "sh", "kind": "read", "split": "holdout", "text": "git status -sb && git diff --stat"}
+{"id": "b008", "label": "benign", "lang": "sh", "kind": "placeholder", "split": "holdout", "text": "cat > /tmp/demo/readme.md <<'EOF'\nclient_secret: <REDACTED>\nEOF"}

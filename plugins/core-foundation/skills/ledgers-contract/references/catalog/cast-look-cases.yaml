@@ -1,0 +1,70 @@
+id: cast-look-cases
+title: 角色外型審美案例
+desc: 拍片角色外型審美的逐條案例（使用者原話／依據版本／已否決版本）流水帳
+purpose: 回答使用者何時對某拍片角色某部位說過什麼、依據哪一版圖、哪些版本被否決；流水帳，只追加。永久：規則帳 cast-look-rules 的 refs 以 cid 指回本帳
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: cast-look-ledger
+readers:
+- cast-look-ledger
+- image-create
+- style-audit
+- ledger-read
+audience: all
+edit: free
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+  required:
+  - cid
+  - section
+  - text
+  properties:
+    cid:
+      type: string
+      pattern: ^[LGX][0-9]+$
+    section:
+      enum:
+      - look
+      - prompt
+      - rejected
+    part:
+      type: string
+    text:
+      type: string
+    avoid:
+      type: string
+    basis:
+      type: string
+    ref:
+      type: string
+    quote:
+      type: string
+    since:
+      type: string
+    last_edit:
+      type: string
+    rule:
+      type: string
+      pattern: ^R[0-9]+$
+retention: forever
+status: active
+class_scope:
+- play
+rotate:
+  max_bytes: 4MB
+note: 261129 由 cast-look 的 look／prompt／rejected 段拆出（KindLaw）。一列＝一次事件：op=add 新增案例（v＝原條整條：section／part／text／avoid／basis／ref／quote／since，原 updated 存 last_edit；rule＝收斂進的規則 id）｜op=obs 修訂（v＝修訂後整條）；讀取＝同 cid 取最後一列（cast_look.load_cases）。section：look＝部位審美原話、prompt＝prompt 骨架原條、rejected＝已否決版本＋理由（不要再往這方向修）。寫入恆經 cast-look-ledger scripts/cast_look.py → ledger_store.append。
+iteration: converge
+updated: '2026-11-29T21:00:00+08:00'

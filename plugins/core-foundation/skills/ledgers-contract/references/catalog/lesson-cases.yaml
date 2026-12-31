@@ -1,0 +1,70 @@
+id: lesson-cases
+title: 糾正案例
+desc: 中心過往糾正案例流水帳（出處原樣）；h34 依本則撈相近 3 條，同情境第 3 次升格 FOS 定義
+purpose: 回答使用者何時為了什麼糾正過 AI、當時錯在哪；流水帳，只追加。永久：稽核軌跡，理由＝RepeatPromoteLaw 以同情境累計次數（第 3 次改定義）為依據，舊案例收掉會讓計數歸零、升格失據
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: persona_ledger.py
+readers:
+- persona_ledger.py
+- h34_on_track_guard
+- lessons_repeat.py
+- ledger-read
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+  required:
+  - cid
+  - text
+  properties:
+    cid:
+      type: string
+      pattern: ^[^\]\n]+$
+    text:
+      type: string
+    since:
+      type: string
+    src:
+      type: string
+    promoted_to:
+      type: string
+    rule_ref:
+      type: string
+      pattern: ^[a-z][a-z0-9-]*#[^\s#]+$
+    hub_of_ref:
+      type: string
+    prev_updated:
+      type: string
+    legacy_ref:
+      type: string
+    when:
+      type: string
+    same_as:
+      type: string
+    actor:
+      type: string
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+recall:
+  max_items: 3
+class_scope:
+- hub
+note: '261129 升級梯：v.when＝情境鍵（同鍵＝同情境）、v.same_as＝重犯的舊案例 cid／id，lessons_ladder.py 據此分群、第 3 案自動寫規則帳。261129由 lessons 型別的 cases 段拆出（KindLaw：規則帳不收案例，同一件事要現值與演變拆兩本以 ref 互指）；案例 id 原樣存 v.cid，ref／quote 在信封（遷移列 ref 不合信封格式者＝mech:lesson_cases_migrate，原值存 v.legacy_ref）。引擎層 edit＝free：舊 migrated: 出處無 turn 可比對；新案例的 ref＋quote 逐字驗證由唯一寫入口 persona_ledger.py check_ref 把關。寫入恆經 persona_ledger.py append --block lessons --section cases（或 --block lesson-cases）→ ledger_store.append；讀取＝ledger_recall.recall_cases（FTS）。'
+iteration: converge
+updated: '2026-11-29T18:00:00+08:00'

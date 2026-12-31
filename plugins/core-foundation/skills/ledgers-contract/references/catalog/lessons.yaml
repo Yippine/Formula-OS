@@ -1,0 +1,88 @@
+id: lessons
+title: 教訓
+desc: 教訓規則：lessons 段每窗注入（情境→做法）；過往糾正案例另存 lesson-cases 流水帳
+purpose: 回答遇到什麼情境該怎麼做才不重犯；規則帳，情境→做法
+shape: state
+kind: rule
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: persona_ledger.py
+readers:
+- persona_ledger.py
+- h34_on_track_guard
+- persona-read
+- ledger-read
+audience: all
+edit: ref
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+  required:
+  - id
+  - section
+  - text
+  properties:
+    id:
+      type: string
+      pattern: ^[^\]\n]+$
+    section:
+      type: string
+      pattern: ^\S+$
+    text:
+      type: string
+    since:
+      type: string
+    until:
+      type: string
+    valid_to:
+      type: string
+    bounds:
+      type: string
+    ref:
+      type: string
+    quote:
+      type: string
+    src:
+      type: string
+    hub_of_ref:
+      type: string
+    when:
+      type: string
+    status:
+      enum:
+      - active
+      - superseded
+      - deprecated
+    superseded_by:
+      type: string
+retention: forever
+status: active
+recall:
+  max_items: 3
+  sections:
+  - cases
+limits:
+  budget_chars: 20000
+  max_items: null
+class_scope:
+- hub
+layout:
+  sections:
+  - lessons
+  pinned: true
+  id_prefix:
+    lessons: L
+legacy_path: personas/*/ledgers/lessons.md
+legacy_format: md
+note: 261112：教訓寫帳本、不改人格檔；261113 D137.4：舊 rules 條目轉 cases 段（id 原樣、src 標原段與歸屬不變式），不再一案例一規則；261129 item 6：cases 段拆出為 lesson-cases 流水帳（budget 只管規則段；recall.sections 留 cases＝相容：遷移前舊實例的 cases 段不整段注入、由 recall_cases 撈）
+iteration: converge
+updated: '2026-11-29T18:00:00+08:00'

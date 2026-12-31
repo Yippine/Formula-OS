@@ -1,0 +1,66 @@
+# cast-look-generate 類型分類與優先序（SSOT；cast_gen.py 讀本檔）
+# 兩軸正交：slot kind（版面格位，由角色 sheet 版型固定）× theme（題材，一批一個 theme）。
+# view＝front｜three-quarter｜side｜back；theme=back 的格一律 view=back；theme=turnaround 的格依 views 均分（不計入 back）。
+version: 1
+kinds:            # 格位種類 → 所屬 sheet
+  stand: {label: 站姿, sheet: pose}
+  sit: {label: 坐姿, sheet: pose}
+  lie: {label: 趴／躺, sheet: pose}
+  action: {label: 動作, sheet: actexp}
+  pair: {label: 雙人互動, sheet: duo}   # 跨角色 sheet（cast-pool.yaml pairs 區）
+  expression: {label: 表情, sheet: actexp}
+# themes：依 priority 由小到大；前一個 theme 足夠才輪到下一個（SufficiencyGate）
+# threshold：daily 以「每個 kind 的格數」計（角色 sheet 未含的 kind 自動略過）；
+#            其餘 theme 以「張數」計（pose 張 × N ＋ actexp 張 × N），每張格數＝該角色版型格數
+themes:
+  daily:
+    label: 日常（正面／側面）
+    tier: common
+    priority: 1
+    threshold: {stand: 9, sit: 9, lie: 6, action: 12, expression: 18}
+    note: 約三張 sheet 份量；封面挑圖要有選擇性。站／坐／趴／動作／表情五類常見型先生滿
+  turnaround:
+    label: 轉面圖（正面／3/4／側面／背面）
+    tier: special
+    priority: 2
+    threshold: {pose: 1, actexp: 1}
+    views: [front, three-quarter, side, back]   # 依版型格數均分（6 格＝2/1/2/1）；用於漫劇角色設定集
+    note: 同一中性站姿與中性表情的不同 view；pose 每格一個 view；actexp 改為同一中性表情的頭部轉面特寫。view=back 的格不計入 back 類型
+  duo:
+    label: 雙人同框比例
+    tier: special
+    priority: 3
+    scope: pair
+    threshold: {duo: 1}   # 以「張數」計；只適用 cast-pool.yaml pairs 區的跨角色 sheet
+    note: 同一張白底圖兩角色並排，多組互動姿勢，供身高比例參考；refs 同時帶兩角色錨圖
+  back:
+    label: 背面視角
+    tier: special
+    priority: 4
+    threshold: {pose: 1, actexp: 1}
+    flex_actexp: {action: [4, 8], expression: [2, 6]}   # 背面看不到臉→表情只能轉頭回望；動作＋表情合計仍 10 格，AI 靈活分配
+    note: 使用者 261126：背面屬特例也算一類，會影響表情數量，請 AI 靈活分配
+  dance:
+    label: 跳舞
+    tier: rare
+    priority: 5
+    threshold: {pose: 1, actexp: 1}
+  sport:
+    label: 運動／健身
+    tier: rare
+    priority: 6
+    threshold: {pose: 1, actexp: 1}
+  quirky:
+    label: 奇特古怪
+    tier: rare
+    priority: 7
+    threshold: {pose: 2, actexp: 2}
+    note: 誇張變形、反重力、搞笑失衡、倒立、卡在奇怪地方；範圍最寬所以門檻 2 張
+  cosplay:
+    label: 職業扮演
+    tier: rare
+    priority: 8
+    threshold: {pose: 1, actexp: 1}
+    note: 換道具與外套（科學家白袍、偵探、廚師…）；臉與髮型仍 100% 一致
+# 全部 theme 足夠 → FreeChoice：AI 依心情自選 theme（建議從 count/threshold 最低者挑），或新增 theme 到本檔
+# festival 不在此軸：節慶旗標另見 festivals-tw.yaml，節慶張數不計入任何 theme

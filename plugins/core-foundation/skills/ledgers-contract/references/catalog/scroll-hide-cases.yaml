@@ -1,0 +1,101 @@
+id: scroll-hide-cases
+title: 卷軸隱藏律案例
+desc: 中心卷軸隱藏規則逐條原帳（情境／原話出處／擋點程式／回溯／判斷者）流水帳
+purpose: 回答某條卷軸隱藏規則是哪天、因哪句原話、由哪段程式擋下、回不回溯、誰拍板；流水帳，只追加。永久：hub_send_route 指標回報的隱藏原因逐字從本帳 tag／why 讀，規則帳 scroll-hide-rules 以 refs 指向本帳 cid，收掉舊案例會讓既有標籤查不到原因
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: '{fos}/skills/sessions-contract/references/scroll-hide-cases.ndjson'
+owner: persona:fos
+origin: package
+writer: 雙中心卷軸卡開發端
+readers:
+- hub_send_route
+- test_hub_summary_out
+- test_rule_ledger_gate
+- ledger-read
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+  required:
+  - cid
+  - situation
+  properties:
+    cid:
+      type: string
+    tag:
+      type:
+      - string
+      - 'null'
+    omit:
+      type:
+      - string
+      - 'null'
+    layer:
+      type:
+      - string
+      - 'null'
+    situation:
+      type:
+      - string
+      - 'null'
+    source:
+      type:
+      - string
+      - 'null'
+    code:
+      type: array
+      items:
+        type: string
+    retro:
+      type:
+      - string
+      - 'null'
+    detect:
+      type:
+      - string
+      - 'null'
+    decide:
+      type:
+      - string
+      - 'null'
+    scope:
+      type:
+      - string
+      - 'null'
+    exempt:
+      type:
+      - string
+      - 'null'
+    why:
+      type:
+      - string
+      - 'null'
+    owner:
+      type:
+      - string
+      - 'null'
+    core:
+      type:
+      - string
+      - 'null'
+    retired:
+      type: boolean
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+note: '261129由 scroll-hide-rules 規則帳的 63 條 rules 逐字拆出（KindLaw：規則帳不收案例；同 review-lesson-cases 先例 86ec2ea2）。一列＝一次事件：op=add 新增案例（v＝整條原樣，舊 id 存 v.cid）｜op=obs 修訂或退場（v 帶 retired: true＝刪除程序 I50 #120）；讀取＝同 cid 取最後一列（hub_send_route.hide_cases）。包內檔隨 FOS 發布；規則帳每條以 refs 指向本帳 cid。'
+iteration: converge
+updated: '2026-11-29T21:00:00+08:00'
+legacy_path: '{fos}/skills/sessions-contract/references/scroll-hide-cases.ndjson'

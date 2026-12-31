@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fos:ledger-type@1",
+  "title": "帳本型別檔 personas/ledgers/{id}.yaml（ledgers-contract L2–L16；r5 §3.1）",
+  "type": "object",
+  "required": ["id", "title", "desc", "shape", "format", "version", "instance_of", "naming", "owner", "origin",
+               "writer", "readers", "audience", "edit", "sensitivity", "git", "shadow", "time", "fields",
+               "retention", "status", "updated"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "not": {"enum": ["ledgers", "templates", "archived"]}},
+    "title": {"type": "string", "minLength": 1, "maxLength": 40},
+    "desc": {"type": "string", "minLength": 1, "maxLength": 60},
+    "purpose": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "shape": {"enum": ["event", "state", "config", "snapshot"]},
+    "kind": {"enum": ["rule", "state", "log"], "description": "KindLaw：rule＝情境怎麼做｜state＝現在是什麼｜log＝何時發生什麼；省略＝event→log，其餘→state"},
+    "format": {"enum": ["ndjson", "yaml", "json", "md"]},
+    "format_reason": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "instance_of": {"enum": ["persona", "session", "repo"]},
+    "naming": {"type": "string", "minLength": 1},
+    "owner": {"type": "string", "pattern": "^persona:[a-z0-9][a-z0-9-]*$"},
+    "origin": {"enum": ["package", "persona"]},
+    "writer": {"type": "string", "minLength": 1, "pattern": "^[^,\\s]+$"},
+    "readers": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "audience": {"enum": ["self", "user-hubs", "all", "private"]},
+    "edit": {"enum": ["free", "ref"]},
+    "sensitivity": {"enum": ["normal", "personal"]},
+    "git": {"enum": ["track", "ignore"]},
+    "shadow": {"enum": ["replace", "overlay"]},
+    "core": {"type": "boolean"},
+    "class_scope": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["hub", "user", "fos", "play"]}},
+    "time": {
+      "type": "object",
+      "required": ["record_ts", "validity"],
+      "additionalProperties": false,
+      "properties": {
+        "record_ts": {"enum": ["required", "none"]},
+        "validity": {"enum": ["none", "optional", "required"]},
+        "day_boundary": {"type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]$"}
+      }
+    },
+    "fields": {"type": "object"},
+    "recall": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "half_life": {"type": "string", "pattern": "^[0-9]+[hdw]$"},
+        "max_items": {"type": "integer", "minimum": 1},
+        "prio": {"type": "number", "minimum": 0, "maximum": 1},
+        "sections": {"type": "array", "items": {"type": "string", "pattern": "^\\S+$"}}
+      }
+    },
+    "terminal": {
+      "type": "object",
+      "required": ["field", "values"],
+      "additionalProperties": false,
+      "properties": {
+        "field": {"type": "string", "pattern": "^[a-z_]+$"},
+        "values": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "budget_chars": {"type": ["integer", "null"], "minimum": 1},
+        "max_items": {"type": ["integer", "null"], "minimum": 1},
+        "sections": {"type": "object", "propertyNames": {"pattern": "^\\S+$"},
+                     "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["max_items"],
+                                              "properties": {"max_items": {"type": "integer", "minimum": 1}}}}
+      }
+    },
+    "rotate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_bytes": {"type": "string", "pattern": "^[0-9]+(KB|MB|GB)$"},
+        "period": {"enum": ["none", "daily", "monthly"]}
+      }
+    },
+    "retention": {
+      "oneOf": [
+        {"const": "forever"},
+        {"type": "object", "required": ["keep", "then"], "additionalProperties": false,
+         "properties": {"keep": {"type": "string", "pattern": "^[0-9]+d$"}, "then": {"enum": ["rollup", "archive"]}}}
+      ]
+    },
+    "status": {"enum": ["active", "planned", "archived"]},
+    "legacy_path": {"oneOf": [{"type": "null"}, {"type": "string", "minLength": 1}]},
+    "legacy_format": {"enum": ["jsonl", "ndjson", "json", "yaml", "md"]},
+    "legacy_owner": {"type": "string"},
+    "legacy_scope": {"type": "string"},
+    "legacy_readers": {"type": "array", "items": {"type": "string"}},
+    "legacy_layer": {"enum": ["fos", "user"]},
+    "legacy_hub": {"type": "array", "items": {"type": "string"}},
+    "legacy_extra": {"type": "object"},
+    "layout": {"type": "object", "additionalProperties": false, "properties": {
+      "sections": {"type": "array", "items": {"type": "string", "pattern": "^\\S+$"}},
+      "edit_map": {"type": "object", "additionalProperties": {"enum": ["free", "ref"]}},
+      "require_ref": {"type": "boolean"},
+      "overflow": {"enum": ["reject", "expire-oldest"]},
+      "pinned": {"type": "boolean"},
+      "id_prefix": {"type": "object", "additionalProperties": {"type": "string"}}}},
+    "stale_h": {"type": ["number", "null"]},
+    "iteration": {"enum": ["eternal", "converge", "static"]},
+    "note": {"type": "string"},
+    "updated": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[+-][0-9]{2}:[0-9]{2}$"}
+  },
+  "allOf": [
+    {"if": {"required": ["kind"], "properties": {"kind": {"const": "rule"}}}, "then": {"properties": {"shape": {"enum": ["state", "config"]}}}},
+    {"if": {"required": ["kind"], "properties": {"kind": {"const": "log"}}}, "then": {"properties": {"shape": {"const": "event"}}}},
+    {"if": {"properties": {"shape": {"const": "event"}}},
+     "then": {"required": ["rotate"], "properties": {"time": {"properties": {"record_ts": {"const": "required"}}}}}},
+    {"if": {"properties": {"shape": {"const": "state"}}},
+     "then": {"required": ["limits"],
+              "properties": {"limits": {"anyOf": [{"properties": {"budget_chars": {"type": "integer"}}, "required": ["budget_chars"]},
+                                                   {"properties": {"max_items": {"type": "integer"}}, "required": ["max_items"]}]}}}},
+    {"if": {"required": ["core"], "properties": {"core": {"const": true}}},
+     "then": {"properties": {"origin": {"const": "package"}, "owner": {"const": "persona:fos"}}}},
+    {"if": {"anyOf": [
+       {"properties": {"shape": {"const": "event"}, "format": {"not": {"const": "ndjson"}}}},
+       {"properties": {"shape": {"enum": ["state", "config"]}, "format": {"not": {"const": "yaml"}}}},
+       {"properties": {"shape": {"const": "snapshot"}, "format": {"not": {"const": "json"}}}}]},
+     "then": {"required": ["format_reason"]}}
+  ]
+}

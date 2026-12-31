@@ -1,0 +1,45 @@
+id: scroll-writes
+title: scroll-writes
+desc: 卷軸機制帳
+purpose: 回答卷軸機制何時寫入了什麼；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/SCROLL-writes.ndjson
+owner: persona:fos
+origin: package
+writer: scroll.py
+readers:
+- scroll_hub
+- session-reply
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 90d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: sessions/*/SCROLL-writes.ndjson
+legacy_format: ndjson
+legacy_owner: session
+legacy_scope: fos
+iteration: converge
+note: 卷軸機制帳；細節歸雙中心卷軸卡
+legacy_readers:
+- scroll_hub
+- session-reply
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

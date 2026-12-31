@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|mcp__.*Google_Calendar__(create_event|update_event|delete_event)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h42_calendar_mcp_gate.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

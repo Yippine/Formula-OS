@@ -1,0 +1,72 @@
+# video-endcard-template 預設值（i34 r12 定案）。覆蓋順序：本檔 < creator-profile「片尾卡」endcard 區塊 < 頻道 channels.{key} < 單片 design/endcard.yaml < --set
+# 個人素材（簽名照、搭檔圖、標語、音效素材庫）一律不寫在這裡，只從 creator-profile 讀。
+persona: fos
+lang: auto               # VoicePrimacy（261120 i120）：人聲語言 en｜zh；auto＝outro cues json 的 lang ≻ 頻道 profile lang ≻ zh。人聲語言在上／左
+variant: auto            # coins｜bills｜任何 presets/{name}.js；auto＝依 --topic 對 variant_by_topic 關鍵字，沒中就 default_variant
+default_variant: coins
+duration: 5.0            # 秒；噴發節奏固定在前 2.6 s，加長只延長停留，最後 fade_len 秒粒子淡出
+fade_len: 0.4
+outro_min_seconds: null  # 片尾長度下限（秒）：未定（使用者待看 15 秒樣片）＝null＝不擋；填數值後 render_outro 只警告不擋
+t_start: 0.5             # 開頭靜止秒數
+check_until: 4.6         # 軌跡避臉／不出卡片上緣的檢查視窗（秒）
+fps: 30
+seed: null               # null＝用變體預設種子；換整數＝同變體另一種撒法
+card: {w: 900, right: 110, dy: -10, radius: 28}   # 照片卡寬、距右緣、相對垂直置中的位移、圓角（1920×1080 座標）
+palette:
+  bg_blur: 28            # 底圖＝簽名照放大模糊
+  bg_brightness: 0.32
+  bg_overlay: [10, 14, 30, 90]
+  ring: [80, 240, 255, 230]          # 照片卡外框霓虹色
+  shadow: [0, 0, 0, 160]
+grade:                   # 粒子層調色（貼合照片光線；預設＝陰天戶外：偏冷、柔光、低對比）
+  tint: "rgba(150,172,196,0.13)"
+  filter: "saturate(0.8) contrast(0.9) brightness(0.97) blur(0.45px)"
+tagline:
+  x: 130
+  y: 330
+  lock_px: 36            # EndcardInvariantLaw（i152）＋OutroTaglineSize（i156 W6／W17／W33）：標語＝UI 字幕，中英同字級鎖死、不依行長縮字；頻道可在 creator-profile `channels.{ch}.tagline.lock_px` 各自定（同頻道統一），單片 spec 不得覆寫（render_endcard.resolve 會還原）
+  wrap_rows: 2           # TaglineWrapLaw（i156 W17：UI 字幕可換行）：鎖字級下超寬就語義折行 ≤ 2 行；折不進才擋（底部字幕仍 SingleLineLaw 一行）
+  styles:                # step＝同樣式下一行間距；gap＝換到此樣式時與上一行間距
+    lead: {size: 54, bold: true, color: [255, 255, 255], step: 75, gap: 0}
+    hook: {size: 58, bold: true, color: [255, 214, 120], step: 83, gap: 110}
+    en:   {size: 30, bold: false, color: [190, 230, 240], step: 40, gap: 114}
+  pair:                  # OutroRevealLaw（i120）：中英句數相同時「人聲語言行＋輔語言行」成對上下排、同時逐句亮
+    sub: {size: 54, bold: false, color: [223, 228, 238]}   # 輔語言行；i129 UnifiedSubLaw：與人聲語言行同字級（tag_rows 取兩組 fit 的較小值），白／淡灰字＋灰底
+    sub_gap: 8           # 主行與輔行間距（px）
+    pair_gap: 26         # 兩對之間
+    style_gap: 30        # lead → hook 換樣式時多空
+fonts:
+  bold: ["/mnt/c/Windows/Fonts/msjhbd.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"]
+  regular: ["/mnt/c/Windows/Fonts/msjh.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"]
+pet:
+  shadow: true           # 腳底接觸陰影烘焙進照片
+  ink: null              # 嘴巴等細線條墨色修正 {box: [x0,y0,x1,y1]（搭檔圖比例 0–1）, color: [r,g,b], grow: 1}；由 creator-profile 指定
+  grade: null            # 搭檔圖調色 {desat: 0.14, gain: 0.95, add: [4,4,2]}；素材已調好就留 null
+audio:
+  enabled: true
+  lufs: -20.0
+  tail: 0.75             # 噴發型音效：最後一波起算多久開始收尾（秒）
+  tail_fade: 0.45        # 收尾淡出長度（秒）；之後完全靜音（r12：修紙鈔聲尾巴拖長）
+  flip_window: 0.9       # 紙片翻面聲只在噴出後這段時間內出現
+next:                    # 下一步鏡頭（NextShotLaw，261120 i108；片尾段本地 0 → 結尾語起點；assets/next.js）
+  dim: 0.3               # 對話期間照片卡變暗比例（收尾卡段＝0）
+  blur: 2                # 對話期間模糊 px
+  seam: 0.6              # 結尾語起點前幾秒退場、無縫回到收尾卡
+  fx: qmarks             # none｜qmarks（占位）｜next-fx/{kind}.js 註冊的精緻特效
+  fx_count: 14
+  pit: {icon: "?", accent: "#ffd678", bg: "rgba(10,14,30,.62)", ink: "#10142a", x: 130, w: 760, y0: 250, step: 165, gap: 40, p_size: 36, s_size: 32}   # p＝人聲語言（上、大）、s＝輔語言（下）；i129：輔語言（含中文）≥ 32 px；卡片改「流式堆疊、等間距 gap」，不再固定 step（換行卡不會擠掉連線）
+  sub: {bottom: 96, size: 42, c1: "#fff", c2: "#dfe4ee", bg: "rgba(6,8,18,.62)"}   # 底部字幕＝正片字幕同一套（UnifiedSubLaw，i129）：灰底白字、中英同字級 42 px
+  props: []              # 物件圖層 [{src, x, y, w, a?, b?, rot?}]；src 可給絕對路徑，渲染時複製進 html
+copyright:               # CopyrightLaw（261120 i108）：下一步卡＋收尾卡固定元素；owner／owner_en 由 creator-profile endcard.copyright 提供（個人名不進 skill）
+  enabled: true
+  zh: "© {year} {owner} 版權所有，未經授權禁止轉載"
+  en: "© {year} {owner_en}. All rights reserved. No reposting without permission."
+  size: 16
+  color: "rgba(255,255,255,.5)"
+  top: 26
+  right: 110
+
+outro_voice:             # OutroVoiceLaw（i152）：收尾句預錄一次、各片重用（讀音依 creator-profile creator_name）；檔放 {assets_dir}/{dir}/，creator-profile endcard.outro_voice 可覆寫
+  dir: outro-voice
+  en: null               # 例 ai-brain-en.wav（英文人聲）；未錄製＝null，退回逐片 TTS 並在 disclosure 揭露
+  zh: null

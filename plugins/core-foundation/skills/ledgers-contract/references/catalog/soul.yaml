@@ -1,0 +1,39 @@
+id: soul
+title: 靈魂
+desc: 人格核心特質與界值（只增修、不刪）
+purpose: 回答人格核心特質與界值現在是什麼；狀態帳，覆寫現值
+kind: state
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ai-core-dream
+readers:
+- emotion_state
+- persona_pack
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+retention: forever
+status: active
+limits:
+  budget_chars: null
+  max_items: 50
+core: true
+class_scope:
+- hub
+- fos
+legacy_path: self/SOUL.md
+note: 受 OverrideGate 精神約束：只增修、不刪
+iteration: converge
+updated: '2026-11-11T21:42:16+08:00'

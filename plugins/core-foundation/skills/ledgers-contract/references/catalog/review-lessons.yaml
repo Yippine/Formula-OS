@@ -1,0 +1,61 @@
+id: review-lessons
+title: 跨片審片律
+desc: 使用者審片說過、可套用到多部片的意見；交審前 review_pack_gate 逐條對帳，可機械化者升格成閘
+purpose: 回答審片時遇到什麼情境該怎麼做才過；規則帳，情境→做法
+shape: state
+kind: rule
+format: yaml
+version: 2.0.0
+instance_of: persona
+naming: videos/review-lessons.yaml
+owner: persona:fos
+origin: package
+writer: review_lessons.py
+readers:
+- video-audit
+- video-review-template
+- video-script-template
+- video-update
+- ledger-read
+audience: all
+edit: ref
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+  required:
+  - id
+  - when
+  - then
+  - refs
+  properties:
+    id:
+      type: string
+      pattern: ^RL[0-9]+$
+    when:
+      type: string
+    then:
+      type: string
+    refs:
+      type: array
+      items:
+        type: string
+        pattern: ^X[0-9]+$
+    status:
+      enum:
+      - active
+      - superseded
+      - deprecated
+retention: forever
+limits:
+  budget_chars: null
+  max_items: 12
+status: active
+legacy_path: videos/review-lessons.yaml
+iteration: eternal
+note: 261129 KindLaw 拆帳（同 lesson-cases 先例 3a5f4493）：本帳只留 rules（≤12 條 when→then，refs 指向案例 id），原 items 21 條（原話／日期／出處／適用範圍／forbid／require／gate）整條搬入流水帳 review-lesson-cases；逐條對帳與機械抽查單位仍是案例 id（XL:X{nn}），review_lessons.load 讀流水帳。舊註：261128登記；全域一份（影片製作共用資料，與 videos/glossary.csv 同層；PlaceLaw 例外同 hub-ledger），不屬任一人格目錄、本體 persona 欄＝ray。不另開 {x}-ledger skill：政策 SSOT＝video-audit references/review-pack-gate.formula.md §LessonPromoteLaw，寫入恆經 video-audit scripts/review_lessons.py（add 遞增 id／retire 寫 retired＋superseded_by／promote 補 gate／lint）。處置三分：gate（audit_all 閘名、Illustrate／VoiceLang 子閘、Lesson:LGn＝lesson_gate.py）＝機械閘；forbid／require＝review_pack_gate L4 抽查；其餘＝審稿包 `## 審片帳對照` 逐條對帳。六原子：create＝add｜read＝list｜update＝promote｜archive＝retire（Archive≠Delete，不刪條）｜link＝superseded_by｜sort＝list --channel/--genre/--slug。
+updated: '2026-11-29T19:45:00+08:00'

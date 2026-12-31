@@ -1,0 +1,42 @@
+id: pending-auth
+title: pending-auth
+desc: fos 帳：h19_preauth_gate.py 寫、h19_preauth_gate 讀
+purpose: 永久：稽核軌跡，預授權待授權項為授權稽核依據；回答預授權閘何時有哪些待授權項；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/pending-auth.jsonl'
+owner: persona:fos
+origin: package
+writer: h19_preauth_gate.py
+readers:
+- h19_preauth_gate
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: '{state}/pending-auth.jsonl'
+legacy_format: jsonl
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- h19_preauth_gate
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

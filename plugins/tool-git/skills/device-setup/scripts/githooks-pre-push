@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# AI Core global pre-push secret gate: scans every commit about to leave this machine.
+GL="$(command -v gitleaks 2>/dev/null || true)"; [ -z "$GL" ] && [ -x "$HOME/.local/bin/gitleaks" ] && GL="$HOME/.local/bin/gitleaks"
+CFG="$HOME/.config/gitleaks/gitleaks.toml"; [ -f ".gitleaks.toml" ] && CFG=".gitleaks.toml"
+Z=0000000000000000000000000000000000000000
+rc=0
+if [ -n "$GL" ]; then
+  while read -r local_ref local_sha remote_ref remote_sha; do
+    [ "$local_sha" = "$Z" ] && continue   # deleting a ref
+    # new ref or remote_sha absent locally (force-push after history rewrite) -> scan only commits not yet on any remote-tracking ref
+    if [ "$remote_sha" = "$Z" ] || ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+      [ -z "$(git rev-list -n1 "$local_sha" --not --remotes 2>/dev/null)" ] && continue   # every commit already on a remote ref (e.g. tag on pushed main)
+      range="$local_sha --not --remotes"
+    else range="$remote_sha..$local_sha"; fi
+    if ! "$GL" git --log-opts="$range" --no-banner --redact -c "$CFG" >/tmp/gitleaks-prepush.$$ 2>&1; then
+      cat /tmp/gitleaks-prepush.$$ >&2; rc=1
+    fi
+  done
+  rm -f /tmp/gitleaks-prepush.$$
+  if [ $rc -ne 0 ]; then
+    echo "" >&2
+    echo "✖ [secret-gate] 待推送的 commit 含疑似金鑰。請 rebase/amend 清除（必要時 git filter-repo），禁止 --no-verify。" >&2
+    exit 1
+  fi
+fi
+LOCAL="$(git rev-parse --git-dir)/hooks/pre-push"
+[ "$(readlink -f "$LOCAL" 2>/dev/null)" = "$(readlink -f "$0")" ] && exit 0
+[ -x "$LOCAL" ] && exec "$LOCAL" "$@"
+exit 0

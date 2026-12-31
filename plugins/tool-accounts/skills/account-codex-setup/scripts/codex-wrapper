@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# codex 帳號路由 wrapper（AccountDirLaw；SSOT＝account-codex-setup，安裝於 ~/.local/acct-bin/codex，勿手改）
+# 優先序：CODEX_ACCOUNT > CODEX_HOME 明設（≠ ~/.codex）> ACCT > ~/.account-routes（acct-route）> 拒跑
+# 路由後：CODEX_HOME=~/.codex-accounts/<名>；該帳號沒登入（無 auth.json、無 CODEX_API_KEY）→ 拒跑，絕不退回 ~/.codex
+self=$(readlink -f -- "${BASH_SOURCE[0]}"); selfdir=$(dirname -- "$self")
+real=""
+IFS=: read -ra _dirs <<< "${PATH:-}"
+for d in "${_dirs[@]}"; do
+  [ -n "$d" ] && [ -f "$d/codex" ] && [ -x "$d/codex" ] || continue
+  [ "$(readlink -f -- "$d")" = "$selfdir" ] && continue
+  [ "$(readlink -f -- "$d/codex")" = "$self" ] && continue
+  real="$d/codex"; break
+done
+if [ -z "$real" ]; then
+  echo "codex（account-route）：PATH 上找不到 wrapper 以外的 codex（npm i -g @openai/codex）" >&2
+  exit 127
+fi
+
+ch="${CODEX_HOME:-}"; ch="${ch%/}"
+# CODEX_ACCOUNT＝明指人，蓋過繼承來的 CODEX_HOME（Claude 窗的 settings env 會把 CODEX_HOME 帶給所有子行程）
+if [ -n "${CODEX_ACCOUNT:-}" ] || [ -z "$ch" ] || [ "$ch" = "$HOME/.codex" ]; then   # 未設或指向全機預設 ~/.codex＝視同未設，照路由
+  acct=$(ACCT="${CODEX_ACCOUNT:-${ACCT:-}}" "$HOME/.local/libexec/account-route/acct-route" 2>/dev/null) || acct=""
+  if [ -z "$acct" ]; then
+    echo "✋ codex：$PWD 不在任何帳號目錄（~/.account-routes），不設預設帳號 → 不執行。請 cd 進帳號目錄，或 codex-<名>／CODEX_ACCOUNT=<名>／ACCT=<名> codex。" >&2
+    exit 3
+  fi
+  d="$HOME/.codex-accounts/$acct"
+  [ -d "$d" ] || (umask 077; mkdir -p "$d")
+  case "${1:-}" in
+    login|logout|help|--help|-h|--version|-V) ;;
+    *)
+      if [ ! -e "$d/auth.json" ] && [ -z "${CODEX_API_KEY:-}" ]; then
+        echo "✋ codex：帳號 $acct 尚未登入（~/.codex-accounts/$acct 無 auth.json）→ 不執行，也不改用別人的登入。請先 codex-$acct login（或在帳號目錄內 codex login）。" >&2
+        exit 4
+      fi ;;
+  esac
+  export CODEX_HOME="$d"
+fi
+exec "$real" "$@"

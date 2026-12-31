@@ -1,0 +1,33 @@
+id: scroll-dual
+title: 卷軸新舊版比對帳
+desc: （已退役）卷軸改版期間新舊兩版選出單位的差異
+purpose: 回答改版期間新舊卷軸各選了哪些單位；流水帳
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/scroll-dual.ndjson
+owner: persona:fos
+origin: package
+writer: scroll_visible.py
+readers:
+- scroll_visible.py
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: none
+fields:
+  type: object
+  required: [ts, hub]
+retention: {keep: 180d, then: archive}
+status: archived
+rotate:
+  max_bytes: 4MB
+iteration: converge
+note: 改版完成後已無寫入程式；舊檔保留供查
+updated: '2026-12-24T10:40:00+08:00'

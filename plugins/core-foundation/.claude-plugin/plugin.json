@@ -1,0 +1,8 @@
+{
+  "name": "core-foundation",
+  "description": "必裝基座：跨實體憲法（9）+ 元機制（15），AI Core OTA 循環與生態運作基礎",
+  "version": "0.28.71",
+  "outputStyles": [
+    "./output-styles/ai-core.md"
+  ]
+}

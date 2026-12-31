@@ -1,0 +1,13 @@
+# dsl-template 機械規則（templates-contract SkillTemplateLaw）
+id: dsl
+title: Skill Pipeline DSL 文法文件
+audience: AI＋transpiler
+applies_to: []   # def.md／workflow body 的 DSL 片段散在多處，由 workflow-dsl-transpiler 實際 parse；本模板只約定文法寫法
+rules: {}
+inputs: [file, stdin]
+writer: null
+render: ai
+post: []
+iteration: converge
+status: active
+enforced_by: workflow-dsl-transpiler（parse 失敗即違規）

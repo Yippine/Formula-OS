@@ -1,0 +1,5 @@
+{
+  "name": "core-role-thought",
+  "description": "思維球角色家族（agent-role-{rel,space,time,val}-* 16 + ts-audit/research 2 + workflow-role-ts-* 6）",
+  "version": "0.2.6"
+}

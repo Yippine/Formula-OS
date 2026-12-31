@@ -1,0 +1,10 @@
+# web-architecture-audit 檢查項 → 修復綁定（機器可讀 SSOT）
+# fix_class: safe＝可定位、可逆，可自動修；needs-review＝語意判讀或影響資料／權限，修前須人確認
+stack: web
+checks:
+  - {id: W1, name: FSD 依賴方向, level: FATAL, fix: [web-feature-create, web-page-create], fix_class: needs-review, cell: 實作}
+  - {id: W2, name: Public API 覆蓋率, level: Major, fix: [web-feature-create], fix_class: safe, cell: 實作}
+  - {id: W3, name: Atomic 分層與純淨, level: Major, fix: [web-component-create], fix_class: needs-review, cell: 實作}
+  - {id: W4, name: client 隔離, level: FATAL, fix: [web-api-feature-create], fix_class: needs-review, cell: 實作}
+  - {id: W5, name: ESLint 邊界規則, level: FATAL, fix: [], fix_class: needs-review, cell: 驗證, note: 無專屬 skill，手動配置 eslint-plugin-fsd／boundaries}
+verify_after_fix: [web-architecture-audit]

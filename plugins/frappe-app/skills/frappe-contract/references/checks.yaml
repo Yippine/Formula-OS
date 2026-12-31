@@ -1,0 +1,42 @@
+# frappe-app-audit 檢查項 → 修復綁定（機器可讀 SSOT；ss-mount-table.md §2 為其人類可讀視圖）
+# fix_class: safe＝可定位、可逆，RepairLoop 可自動修；needs-review＝語意判讀或影響資料／權限，修前須人確認
+# verify：修後驗證（重跑同項檢查＋必要測試）
+stack: frappe
+checks:
+  - {id: L1, name: App 存在, level: FATAL, fix: [frappe-app-scaffold], fix_class: safe, cell: 實作}
+  - {id: L2, name: 版本律, level: FATAL, fix: [frappe-dependency-upgrade, frappe-bench-init], fix_class: needs-review, cell: 演進}
+  - {id: L3, name: 核心被改, level: FATAL, fix: [frappe-app-fork, frappe-hook-create], fix_class: needs-review, cell: 演進}
+  - {id: L3r, name: 保留 key 被覆寫, level: FATAL, fix: [frappe-hook-create], fix_class: needs-review, cell: 實作}
+  - {id: L4, name: 命名前綴, level: Major, fix: [frappe-doctype-audit, frappe-doctype-create, frappe-custom-field-create, frappe-app-migrate], fix_class: needs-review, cell: 驗證}
+  - {id: L5, name: fixtures 宣告, level: Major, fix: [frappe-fixture-export], fix_class: safe, cell: 整合}
+  - {id: L6, name: 承接文件, level: Minor, fix: [frappe-app-handover], fix_class: safe, cell: 維運}
+  - {id: L8, name: Docker 外部備份, level: Major, fix: [frappe-bench-ops], fix_class: safe, cell: 維運}
+  - {id: L9, name: MCP 連線, level: Minor, fix: [frappe-mcp-setup], fix_class: safe, cell: 整合}
+  - {id: L10, name: 備份還原, level: Major, fix: [frappe-bench-ops], fix_class: safe, cell: 維運}
+  - {id: M1, name: 覆寫 get_apps, level: FATAL, fix: [frappe-hook-create], fix_class: needs-review, cell: 實作}
+  - {id: M2, name: icon 不走 has_permission, level: FATAL, fix: [frappe-hook-create, frappe-permission-setup], fix_class: needs-review, cell: 實作}
+  - {id: M3a, name: fixtures 無 filter／原生 Single／紀錄類匯出, level: FATAL, fix: [frappe-fixture-export, frappe-site-setup], fix_class: needs-review, cell: 整合, note: 加 filter 屬 safe；移除紀錄類或原生 Single 會改部署行為屬 needs-review}
+  - {id: M3b, name: 匯出原生 Workspace／Desktop Icon, level: FATAL, fix: [frappe-fixture-export, frappe-fixture-migrate], fix_class: needs-review, cell: 整合}
+  - {id: M4, name: 改 home_page／app_home／boot 覆寫／無閘登入導流, level: FATAL, fix: [frappe-workspace-customize, frappe-hook-create], fix_class: needs-review, cell: 實作}
+  - {id: M5, name: 缺 vendor 欄／User Permission, level: Major, fix: [frappe-custom-field-create, frappe-permission-setup, frappe-doctype-create], fix_class: needs-review, cell: 實作}
+  - {id: M6, name: 殼型管理 API, level: Major, fix: [frappe-api-design], fix_class: needs-review, cell: 設計}
+  - {id: M7, name: entry_role／角色前綴, level: Major, fix: [frappe-permission-setup], fix_class: needs-review, cell: 實作}
+  - {id: M8, name: v16 範圍／required_apps, level: Major, fix: [frappe-app-link, frappe-dependency-upgrade], fix_class: safe, cell: 整合}
+  - {id: M9, name: 機構常數寫死, level: Minor, fix: [frappe-doctype-create, frappe-app-migrate], fix_class: needs-review, cell: 實作}
+  - {id: M10, name: boot／session／login hook 寫 DB, level: FATAL, fix: [frappe-hook-create, frappe-workspace-customize], fix_class: needs-review, cell: 實作}
+  - {id: M11, name: 覆寫框架或他人方法／DocType、request monkeypatch, level: FATAL, fix: [frappe-hook-create], fix_class: needs-review, cell: 實作}
+  - {id: M12, name: doc_events 全站觸發／User 事件寫權限, level: FATAL, fix: [frappe-hook-create, frappe-permission-setup], fix_class: needs-review, cell: 實作}
+  - {id: M13, name: install／migrate 建帳號或改全站 Single／Administrator, level: FATAL, fix: [frappe-site-setup, frappe-permission-setup], fix_class: needs-review, cell: 實作, note: 全站設定與帳號移交平台開站流程}
+  - {id: M14, name: fixtures 含 Role／Workspace／Desktop Icon／Page／原生 Single, level: FATAL, fix: [frappe-fixture-export, frappe-permission-setup, frappe-workspace-customize, frappe-fixture-migrate], fix_class: needs-review, cell: 整合}
+  - {id: M15, name: 多張 apps 卡／自家 Workspace、Desktop Icon 未帶 roles, level: Major, fix: [frappe-hook-create, frappe-workspace-customize], fix_class: needs-review, cell: 實作}
+  - {id: P1, name: press code_quality（override_*／doc_events 全站）, level: Major, fix: [frappe-hook-create], fix_class: needs-review, cell: 驗證, note: 恆 Warn 不擋，與 Frappe Cloud 審核同款}
+  - {id: P2, name: press semgrep 多租戶（模組層讀站台狀態／frappe.cache get/set）, level: FATAL, fix: [frappe-script-create], fix_class: needs-review, cell: 實作}
+  - {id: X1, name: 跨 App import, level: FATAL, fix: [frappe-app-link, frappe-api-design], fix_class: needs-review, cell: 架構, note: 共用能力改走平台 App 介面}
+  - {id: H1, name: has_permission 型別／範圍／明確 return, level: FATAL, fix: [frappe-hook-create], fix_class: safe, cell: 實作, note: 補 return True 屬 safe；改範圍屬 needs-review}
+  - {id: A1, name: API 端點未驗權限／未登記免驗, level: FATAL, fix: [frappe-api-design, frappe-permission-setup], fix_class: needs-review, cell: 設計}
+  - {id: V1, name: v15→v16 搬遷殘留, level: Major, fix: [frappe-dependency-upgrade, frappe-hook-create, frappe-test-run], fix_class: safe, cell: 演進}
+  - {id: S1, name: allow_guest 未登記, level: Major, fix: [frappe-api-design], fix_class: needs-review, cell: 設計}
+  - {id: S2, name: SQL 字串拼接, level: Major, fix: [frappe-script-create, frappe-api-design], fix_class: needs-review, cell: 實作}
+  - {id: S3, name: 硬編碼金鑰, level: FATAL, fix: [frappe-api-design], fix_class: needs-review, cell: 設計}
+  - {id: S4, name: ignore_permissions 濫用, level: Major, fix: [frappe-permission-setup], fix_class: needs-review, cell: 實作}
+verify_after_fix: [frappe-test-run, frappe-app-audit]

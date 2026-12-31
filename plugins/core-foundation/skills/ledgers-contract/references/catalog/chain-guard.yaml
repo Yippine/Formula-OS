@@ -1,0 +1,33 @@
+id: chain-guard
+title: 背景鏈告警帳
+desc: ACS 背景鏈的告警（停住、沒人顧、異常結束），每卡一份
+purpose: 回答這張卡的背景鏈何時出過什麼狀況；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/chain-guard.ndjson
+owner: persona:fos
+origin: package
+writer: chain_guard.py
+readers:
+- human
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: none
+fields:
+  type: object
+  required: [ts, kind, id]
+retention: {keep: 180d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+iteration: converge
+note: 同一筆另寫 ~/.claude/state/chain-guard/alerts.ndjson（全機合併）；目前沒有程式讀這份，供開發端查鏈出過什麼狀況
+updated: '2026-12-24T10:40:00+08:00'

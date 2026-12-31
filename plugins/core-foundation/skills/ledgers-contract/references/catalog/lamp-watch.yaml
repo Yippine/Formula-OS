@@ -1,0 +1,41 @@
+id: lamp-watch
+title: 燈號變化帳
+desc: 各檢查燈號有變化時追加一列，最後一列＝現況
+purpose: 回答燈號何時轉紅、轉黃、恢復；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: lamp_watch.py
+readers: [lamp_watch.py, h13_startup_check]
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 180d, then: rollup}
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: self/lamp-watch.ndjson
+legacy_format: ndjson
+legacy_owner: fos
+legacy_scope: fos
+stale_h: null
+iteration: converge
+legacy_readers: [lamp_watch.py, h13_startup_check]
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-12-29T14:00:00+08:00'

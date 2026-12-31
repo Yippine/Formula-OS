@@ -1,0 +1,5 @@
+{
+  "name": "frappe-site",
+  "description": "Frappe 站台/環境建置與維運封裝（bench/site/翻譯/mcp 接線）",
+  "version": "0.2.7"
+}

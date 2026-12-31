@@ -1,0 +1,26 @@
+{
+  "description": "i30.P2 entity-scoped：agent 域 hook（h2a/h2b/h2，隨 core-agent 帶走）。lib 依賴透過 sys.path sibling bootstrap 指向已安裝的 core-foundation/hooks（core-foundation 為必裝包，前提見 aicore_paths P0）。",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h2_audit_agent_status.py\""
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h2_subagent_stop.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

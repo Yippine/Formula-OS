@@ -1,0 +1,42 @@
+# video-review-template 機械規則（templates-contract SkillTemplateLaw）：影片審閱包三檔（261126 turn 1273 使用者裁定：006 review-261126 格式之後所有影片都要遵循）
+id: video-review
+title: 影片審閱包（逐字稿・定義・審查；逐字稿先行）
+audience: 使用者（審 script 與圖稿）＋寫稿與稽核 AI（formula-def 由 AI 自審）
+applies_to: ["**/.ai-core/videos/*/resources/*/review-*/script.md", "**/.ai-core/videos/*/resources/*/review-*/formula-def.md", "**/.ai-core/videos/*/resources/*/review-*/review.md"]
+exclude: ["**/archived/**", "**/.claude/worktrees/**"]
+rules: {}
+inputs: [file, stdin]
+writer: null
+render: ai
+post: []
+h23: false   # 261126 前無審閱包；新包經 /text-to-template video-review 套用時強制 lint，另由 review_pack_gate.py 深檢
+variants:
+  script:
+    applies_to: ["**/.ai-core/videos/*/resources/*/review-*/script.md"]
+    skeleton: references/script.md
+    rules:
+      fm_required: [title, video, channel, variant, status, formula_def]
+      need_all_re: ['^## 主旨', '^## 真理判準', '^## 前備鋪陳', '^## 講稿', '^## 畫面 UI 規格', '^## 片長估算']
+    note: 逐字稿（口白只點名）＋逐幕 UI 規格（complete 等級、全片語意律）＋圖稿狀態
+  fdef:
+    applies_to: ["**/.ai-core/videos/*/resources/*/review-*/formula-def.md"]
+    skeleton: references/formula-def.md
+    rules:
+      fm_required: [title, video, status]
+      need_all_re: ['^## 主題', '^## 定義', '^## 架構', '^## 流程', '^## 規則', '^## UI 語意律', '^## 真理', '^## 節拍']
+      order:
+        - {label: 定義, re: '^## 定義'}
+        - {label: 架構, re: '^## 架構'}
+        - {label: 流程, re: '^## 流程'}
+        - {label: 規則, re: '^## 規則'}
+    note: 極簡 formula def（四面＋分類定案理由＋UI 語意律＋真理＋節拍／範圍）
+  review:
+    applies_to: ["**/.ai-core/videos/*/resources/*/review-*/review.md"]
+    skeleton: references/review.md
+    rules:
+      fm_required: [title, video, verdict]
+      need_all_re: ['^## 結論', '^## .*不一致', '^## .*根因', '^## 產物']
+    note: 審查（不一致／根因／閘為何沒擋／建議補的閘／產物）；新片首審寫「首審：無前版」
+iteration: converge
+status: active
+enforced_by: text-to-template apply（template_lint）＋video-audit/scripts/review_pack_gate.py（深檢：四面、窮盡互斥、邊語意、covers、圖稿核准、漂移）

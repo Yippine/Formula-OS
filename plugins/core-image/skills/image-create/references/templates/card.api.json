@@ -1,0 +1,103 @@
+{
+  "_meta": {
+    "template": "card",
+    "usage": "一般插畫/卡片圖（tag 系；SDXL base 未下載前以 Illustrious 代打，插畫風）",
+    "checkpoint": "Illustrious-XL-v1.0.safetensors",
+    "prompt_convention": "tag",
+    "inject_fields": {
+      "positive": "nodes.2.inputs.text",
+      "negative": "nodes.3.inputs.text",
+      "size": "nodes.4.inputs.width/height（橫式預設 1216x832）",
+      "seed": "nodes.5.inputs.seed",
+      "batch": "nodes.4.inputs.batch_size"
+    },
+    "upgrade_note": "SDXL 1.0 base 下載後將 ckpt_name 換掉並改自然語言慣例即可",
+    "validated": "2026-07-07 real run PASS (seed 42)"
+  },
+  "prompt": {
+    "1": {
+      "class_type": "CheckpointLoaderSimple",
+      "inputs": {
+        "ckpt_name": "Illustrious-XL-v1.0.safetensors"
+      }
+    },
+    "2": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "1",
+          1
+        ],
+        "text": "masterpiece, best quality, very aesthetic, scenery, {POSITIVE_TAGS}"
+      }
+    },
+    "3": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "1",
+          1
+        ],
+        "text": "worst quality, low quality, lowres, watermark, signature, text, jpeg artifacts, {NEGATIVE_TAGS}"
+      }
+    },
+    "4": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": 1216,
+        "height": 832,
+        "batch_size": 1
+      }
+    },
+    "5": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "2",
+          0
+        ],
+        "negative": [
+          "3",
+          0
+        ],
+        "latent_image": [
+          "4",
+          0
+        ],
+        "seed": 0,
+        "steps": 28,
+        "cfg": 6.0,
+        "sampler_name": "euler_ancestral",
+        "scheduler": "normal",
+        "denoise": 1.0
+      }
+    },
+    "6": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "5",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "6",
+          0
+        ],
+        "filename_prefix": "image-create_card"
+      }
+    }
+  }
+}

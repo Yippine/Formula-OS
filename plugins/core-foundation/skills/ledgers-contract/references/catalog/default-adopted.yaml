@@ -1,0 +1,47 @@
+id: default-adopted
+title: default-adopted
+desc: session 帳：card_merge.py 寫、session-hub-develop 讀
+purpose: 永久：稽核軌跡，未問使用者而採預設的事後可查依據；回答何時採用了預設選項而未問使用者；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/default-adopted.ndjson
+owner: persona:fos
+origin: package
+writer: card_merge.py
+readers:
+- session-hub-develop
+- hub_once.py
+- sv_order.py
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: sessions/*/default-adopted.ndjson
+legacy_format: ndjson
+legacy_owner: session
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- session-hub-develop
+- hub_once.py
+- sv_order.py
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+note: sv_order.py（pin 增減留痕與撤銷）經 card_merge._append 寫同一檔，寫入函式只有一個
+updated: '2026-12-25T08:00:00+08:00'

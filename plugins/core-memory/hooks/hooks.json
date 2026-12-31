@@ -1,0 +1,25 @@
+{
+  "description": "i30.P2 entity-scoped：memory 域 hook（h5 Stop Memory Review，隨 core-memory 帶走）。無共用 lib 依賴（無 import aicore_paths），無需跨 plugin bootstrap。注意：h3（Stop Gate，core-foundation）與 h5 現行「h3 先放行 h5 才跑」的執行順序依賴，plugin merge 後跨來源順序未經官方保證，見 i30_r02 §戊-2 待驗。",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h5_stop_memory_review.py\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h5_stop_memory_review.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

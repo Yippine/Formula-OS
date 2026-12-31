@@ -1,0 +1,2615 @@
+{
+ "law": "formula-contract DistillLaw · law-lint ratchet",
+ "skills": {
+  "account-agy-setup": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "account-cc-setup": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "account-codex-setup": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "account-gh-setup": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "account-gws-setup": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "account-route-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "account-route-setup": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-create": {
+   "law_ln": 4,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "agent-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-3w": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-attraction-law": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-chain": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-compare": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-critic": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-dual-cycle": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-energy-law": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-epic-director": {
+   "law_ln": 4,
+   "laws": 2,
+   "patch_ln": 1
+  },
+  "agent-role-execution": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-mece": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-pareto": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-planning": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-quarantine": {
+   "law_ln": 7,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "agent-role-react": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-rel-broad": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-rel-core": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-rel-deep": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-rel-lean": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-sentinel": {
+   "law_ln": 4,
+   "laws": 4,
+   "patch_ln": 1
+  },
+  "agent-role-sese": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-smart": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-space-broad": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-space-core": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-space-deep": {
+   "law_ln": 4,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-space-lean": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-ss-architecture": {
+   "law_ln": 4,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-ss-deploy": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-design": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-evolve": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-governance": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-implement": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-integrate": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-ss-operate": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-quality": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-ss-records": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "agent-role-ss-requirements": {
+   "law_ln": 3,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-research": {
+   "law_ln": 4,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "agent-role-ss-retire": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-security": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ss-verify": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-steelman": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-teach-director": {
+   "law_ln": 6,
+   "laws": 6,
+   "patch_ln": 2
+  },
+  "agent-role-time-broad": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-time-core": {
+   "law_ln": 5,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-time-deep": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-time-lean": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-ts-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-ts-research": {
+   "law_ln": 5,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "agent-role-val-broad": {
+   "law_ln": 5,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-val-core": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-role-val-deep": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-role-val-lean": {
+   "law_ln": 4,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "agent-sort": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agent-to-role": {
+   "law_ln": 1,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "agent-update": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "agents-contract": {
+   "law_ln": 13,
+   "laws": 10,
+   "patch_ln": 2
+  },
+  "agy-delegate": {
+   "law_ln": 13,
+   "laws": 10,
+   "patch_ln": 0
+  },
+  "ai-core-audit": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 2
+  },
+  "ai-core-contract": {
+   "law_ln": 50,
+   "laws": 38,
+   "patch_ln": 5
+  },
+  "ai-core-dream": {
+   "law_ln": 14,
+   "laws": 8,
+   "patch_ln": 3
+  },
+  "ai-core-loop": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "ai-core-sync": {
+   "law_ln": 2,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "ai-core-update": {
+   "law_ln": 3,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "attention-contract": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "audio-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "audio-contract": {
+   "law_ln": 18,
+   "laws": 14,
+   "patch_ln": 0
+  },
+  "audio-create": {
+   "law_ln": 7,
+   "laws": 7,
+   "patch_ln": 0
+  },
+  "audio-link": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "audio-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "audio-sort": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "audio-update": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "backup-night-upload": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "body-ledger": {
+   "law_ln": 1,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "browser-verify": {
+   "law_ln": 8,
+   "laws": 5,
+   "patch_ln": 1
+  },
+  "card-priority-score": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "cast-look-generate": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "cast-look-ledger": {
+   "law_ln": 5,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "chat-archive": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "chat-bundle-create": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "chat-link": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "chat-read": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "chat-sort": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "chat-template": {
+   "law_ln": 5,
+   "laws": 6,
+   "patch_ln": 0
+  },
+  "chat-update": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "chats-contract": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 1
+  },
+  "claude-md-sync": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "coach-ledger": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "code-graph-query": {
+   "law_ln": 8,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "conscience-contract": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "daily-plan-ledger": {
+   "law_ln": 1,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "daily-review-template": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "debug-loop": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "deck-create": {
+   "law_ln": 3,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "demo-video-produce": {
+   "law_ln": 6,
+   "laws": 3,
+   "patch_ln": 3
+  },
+  "demo-video-record": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "device-setup": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "dialogue-explainer-style": {
+   "law_ln": 13,
+   "laws": 12,
+   "patch_ln": 0
+  },
+  "disk-audit": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "disk-clean": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "disk-compact": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "distill-audit": {
+   "law_ln": 4,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "docs-archive": {
+   "law_ln": 13,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "docx-checkpoint-create": {
+   "law_ln": 11,
+   "laws": 8,
+   "patch_ln": 2
+  },
+  "docx-finalize": {
+   "law_ln": 15,
+   "laws": 7,
+   "patch_ln": 5
+  },
+  "docx-revise": {
+   "law_ln": 14,
+   "laws": 5,
+   "patch_ln": 6
+  },
+  "drive-upload": {
+   "law_ln": 10,
+   "laws": 8,
+   "patch_ln": 6
+  },
+  "dsl-template": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "dsl-to-formula": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "emotion-contract": {
+   "law_ln": 6,
+   "laws": 4,
+   "patch_ln": 4
+  },
+  "entities-overview": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "entities-sync": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "entity-mark-iterate": {
+   "law_ln": 2,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "entity-mark-observe": {
+   "law_ln": 2,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "entity-mark-review": {
+   "law_ln": 2,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "entity-recall": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "entity-recommend": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "env-setup": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "epic-style": {
+   "law_ln": 15,
+   "laws": 14,
+   "patch_ln": 0
+  },
+  "event-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "event-create": {
+   "law_ln": 8,
+   "laws": 6,
+   "patch_ln": 0
+  },
+  "event-link": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "event-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "event-sort": {
+   "law_ln": 5,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "event-sync": {
+   "law_ln": 11,
+   "laws": 13,
+   "patch_ln": 2
+  },
+  "event-update": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "events-contract": {
+   "law_ln": 35,
+   "laws": 27,
+   "patch_ln": 8
+  },
+  "fate-analysis": {
+   "law_ln": 140,
+   "laws": 33,
+   "patch_ln": 5
+  },
+  "fate-style": {
+   "law_ln": 7,
+   "laws": 6,
+   "patch_ln": 0
+  },
+  "formula-contract": {
+   "law_ln": 9,
+   "laws": 9,
+   "patch_ln": 2
+  },
+  "formula-os-deploy": {
+   "law_ln": 17,
+   "laws": 10,
+   "patch_ln": 4
+  },
+  "formula-os-mount": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "formula-os-release": {
+   "law_ln": 16,
+   "laws": 14,
+   "patch_ln": 8
+  },
+  "formula-os-update": {
+   "law_ln": 3,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "formula-template": {
+   "law_ln": 4,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "formula-to-dsl": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-api-design": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-app-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-app-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-app-deploy": {
+   "law_ln": 3,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "frappe-app-fork": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-app-handover": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-app-link": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "frappe-app-merge": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-app-migrate": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-app-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-app-scaffold": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "frappe-app-sort": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-app-split": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-approval-flow": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-bench-init": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-bench-integration-test": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "frappe-bench-ops": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-contract": {
+   "law_ln": 6,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "frappe-custom-field-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-dependency-upgrade": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-doctype-audit": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "frappe-doctype-create": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "frappe-doctype-deprecate": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-fixture-export": {
+   "law_ln": 4,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "frappe-fixture-migrate": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-hook-create": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "frappe-mcp-setup": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-page-create": {
+   "law_ln": 5,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "frappe-permission-setup": {
+   "law_ln": 4,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "frappe-print-format-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-report-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-rule-engine-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-script-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-site-setup": {
+   "law_ln": 5,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "frappe-site-split": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-test-run": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-to-zh-tw": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "frappe-workspace-customize": {
+   "law_ln": 6,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "frappe-xlsx-import": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "frappe-zh-tw-scan": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "gh-repo-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "git-commit": {
+   "law_ln": 15,
+   "laws": 11,
+   "patch_ln": 6
+  },
+  "git-stage": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "gitignore-clean": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "gitignore-sync": {
+   "law_ln": 3,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "goal-ledger": {
+   "law_ln": 4,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "graph-query": {
+   "law_ln": 8,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "graph-rebuild": {
+   "law_ln": 5,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "gws-chat-fetch": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "heartbeat-read": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "heartbeat-update": {
+   "law_ln": 5,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "hermes-model-update": {
+   "law_ln": 3,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "hermes-setup": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "hook-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "hook-audit": {
+   "law_ln": 6,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "hook-create": {
+   "law_ln": 10,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "hook-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "hook-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "hook-sort": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "hook-update": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "hooks-contract": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "hub-archive": {
+   "law_ln": 4,
+   "laws": 1,
+   "patch_ln": 1
+  },
+  "hub-cards-ledger": {
+   "law_ln": 23,
+   "laws": 17,
+   "patch_ln": 8
+  },
+  "hub-create": {
+   "law_ln": 4,
+   "laws": 1,
+   "patch_ln": 1
+  },
+  "hub-ledger": {
+   "law_ln": 4,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "hub-link": {
+   "law_ln": 4,
+   "laws": 1,
+   "patch_ln": 1
+  },
+  "hub-plain-template": {
+   "law_ln": 17,
+   "laws": 20,
+   "patch_ln": 0
+  },
+  "hub-read": {
+   "law_ln": 4,
+   "laws": 1,
+   "patch_ln": 1
+  },
+  "hub-review": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "hub-scroll-ledger": {
+   "law_ln": 20,
+   "laws": 15,
+   "patch_ln": 0
+  },
+  "hub-scroll-template": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "hub-sort": {
+   "law_ln": 4,
+   "laws": 1,
+   "patch_ln": 1
+  },
+  "hub-turn-template": {
+   "law_ln": 10,
+   "laws": 7,
+   "patch_ln": 0
+  },
+  "hub-update": {
+   "law_ln": 5,
+   "laws": 2,
+   "patch_ln": 2
+  },
+  "image-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "image-character-template": {
+   "law_ln": 9,
+   "laws": 8,
+   "patch_ln": 0
+  },
+  "image-compress": {
+   "law_ln": 7,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "image-create": {
+   "law_ln": 10,
+   "laws": 13,
+   "patch_ln": 5
+  },
+  "image-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "image-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "image-sort": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "image-update": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "images-contract": {
+   "law_ln": 19,
+   "laws": 14,
+   "patch_ln": 2
+  },
+  "info-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "info-create": {
+   "law_ln": 7,
+   "laws": 8,
+   "patch_ln": 0
+  },
+  "info-link": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "info-read": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "info-sort": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "info-update": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "infos-contract": {
+   "law_ln": 18,
+   "laws": 12,
+   "patch_ln": 0
+  },
+  "item-effort-score": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "item-repeat-score": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "latex-fix": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "ledger-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "ledger-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "ledger-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "ledger-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "ledger-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "ledger-sort": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "ledger-update": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "ledgers-contract": {
+   "law_ln": 23,
+   "laws": 17,
+   "patch_ln": 0
+  },
+  "lessons-ledger": {
+   "law_ln": 4,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "listing-fresh": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "meeting-notes-master": {
+   "law_ln": 5,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "meme-ledger": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "memory-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "memory-contract": {
+   "law_ln": 13,
+   "laws": 13,
+   "patch_ln": 2
+  },
+  "memory-create": {
+   "law_ln": 14,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "memory-link": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "memory-read": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "memory-sort": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "memory-update": {
+   "law_ln": 2,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "monitor-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "monitor-contract": {
+   "law_ln": 34,
+   "laws": 26,
+   "patch_ln": 2
+  },
+  "monitor-create": {
+   "law_ln": 4,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "monitor-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "monitor-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "monitor-sort": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "monitor-update": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "mood-ledger": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "motion-explainer-style": {
+   "law_ln": 32,
+   "laws": 23,
+   "patch_ln": 0
+  },
+  "native-to-memory": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "note-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "note-complete": {
+   "law_ln": 6,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "note-concept-card": {
+   "law_ln": 7,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "note-create": {
+   "law_ln": 11,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "note-distill": {
+   "law_ln": 7,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "note-from-audio": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-from-bilibili": {
+   "law_ln": 9,
+   "laws": 12,
+   "patch_ln": 5
+  },
+  "note-from-card": {
+   "law_ln": 8,
+   "laws": 6,
+   "patch_ln": 0
+  },
+  "note-from-docx": {
+   "law_ln": 7,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "note-from-gemini": {
+   "law_ln": 19,
+   "laws": 19,
+   "patch_ln": 3
+  },
+  "note-from-google-ai": {
+   "law_ln": 40,
+   "laws": 41,
+   "patch_ln": 27
+  },
+  "note-from-google-drive": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "note-from-html": {
+   "law_ln": 5,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "note-from-hub": {
+   "law_ln": 8,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "note-from-image": {
+   "law_ln": 5,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "note-from-ledger": {
+   "law_ln": 4,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "note-from-monologue": {
+   "law_ln": 3,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "note-from-note": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "note-from-notion": {
+   "law_ln": 5,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "note-from-pdf": {
+   "law_ln": 40,
+   "laws": 21,
+   "patch_ln": 1
+  },
+  "note-from-pptx": {
+   "law_ln": 7,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "note-from-project": {
+   "law_ln": 7,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "note-from-session": {
+   "law_ln": 25,
+   "laws": 10,
+   "patch_ln": 3
+  },
+  "note-from-task": {
+   "law_ln": 7,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "note-from-video": {
+   "law_ln": 21,
+   "laws": 16,
+   "patch_ln": 0
+  },
+  "note-from-xlsx": {
+   "law_ln": 7,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "note-from-youtube": {
+   "law_ln": 7,
+   "laws": 6,
+   "patch_ln": 2
+  },
+  "note-from-zhihu": {
+   "law_ln": 17,
+   "laws": 16,
+   "patch_ln": 6
+  },
+  "note-import": {
+   "law_ln": 43,
+   "laws": 27,
+   "patch_ln": 14
+  },
+  "note-link": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 1
+  },
+  "note-prereq": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-read": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-revise": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-sort": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "note-template": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-to-blog": {
+   "law_ln": 8,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "note-to-canvas": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-to-docx": {
+   "law_ln": 12,
+   "laws": 7,
+   "patch_ln": 5
+  },
+  "note-to-formula": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-to-markdown": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-to-mermaid": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-to-note": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-to-notebooklm": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-to-pdf": {
+   "law_ln": 155,
+   "laws": 81,
+   "patch_ln": 97
+  },
+  "note-to-topics": {
+   "law_ln": 6,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "note-to-xmind": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-to-zh": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "note-update": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "notes-audit": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 3
+  },
+  "notes-contract": {
+   "law_ln": 75,
+   "laws": 45,
+   "patch_ln": 17
+  },
+  "ota-contract": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "persona-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "persona-create": {
+   "law_ln": 5,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "persona-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "persona-play": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "persona-read": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "persona-sort": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "persona-update": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "plain-template": {
+   "law_ln": 9,
+   "laws": 11,
+   "patch_ln": 0
+  },
+  "plugin-archive": {
+   "law_ln": 3,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "plugin-audit": {
+   "law_ln": 8,
+   "laws": 8,
+   "patch_ln": 0
+  },
+  "plugin-create": {
+   "law_ln": 6,
+   "laws": 6,
+   "patch_ln": 0
+  },
+  "plugin-link": {
+   "law_ln": 3,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "plugin-read": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "plugin-sort": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "plugin-update": {
+   "law_ln": 5,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "plugins-contract": {
+   "law_ln": 37,
+   "laws": 23,
+   "patch_ln": 5
+  },
+  "prod-mode": {
+   "law_ln": 9,
+   "laws": 5,
+   "patch_ln": 4
+  },
+  "project-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "project-code-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "project-create": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "project-link": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "project-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "project-sort": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "project-to-json": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "project-update": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "projects-contract": {
+   "law_ln": 14,
+   "laws": 9,
+   "patch_ln": 0
+  },
+  "quota-ledger": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "render-window": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "repo-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "repo-code-clear": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "repo-code-fetch": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "repo-create": {
+   "law_ln": 10,
+   "laws": 9,
+   "patch_ln": 0
+  },
+  "repo-link": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "repo-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "repo-sort": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "repo-to-json": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "repo-update": {
+   "law_ln": 12,
+   "laws": 10,
+   "patch_ln": 0
+  },
+  "repo-weekly-report": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "report-weekly": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "repos-contract": {
+   "law_ln": 43,
+   "laws": 25,
+   "patch_ln": 8
+  },
+  "resources-mirror": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "rule-ledger-template": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "schedule-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "schedule-contract": {
+   "law_ln": 28,
+   "laws": 17,
+   "patch_ln": 1
+  },
+  "schedule-create": {
+   "law_ln": 7,
+   "laws": 6,
+   "patch_ln": 0
+  },
+  "schedule-link": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "schedule-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "schedule-sort": {
+   "law_ln": 2,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "schedule-update": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "scroll-ledger": {
+   "law_ln": 5,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "scroll-template": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "self-management-contract": {
+   "law_ln": 22,
+   "laws": 14,
+   "patch_ln": 14
+  },
+  "self-projection": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "send-template": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "session-archive": {
+   "law_ln": 7,
+   "laws": 8,
+   "patch_ln": 3
+  },
+  "session-check": {
+   "law_ln": 12,
+   "laws": 10,
+   "patch_ln": 4
+  },
+  "session-create": {
+   "law_ln": 9,
+   "laws": 10,
+   "patch_ln": 3
+  },
+  "session-current": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "session-develop": {
+   "law_ln": 28,
+   "laws": 36,
+   "patch_ln": 15
+  },
+  "session-discuss": {
+   "law_ln": 25,
+   "laws": 26,
+   "patch_ln": 11
+  },
+  "session-find": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "session-from-current": {
+   "law_ln": 5,
+   "laws": 4,
+   "patch_ln": 2
+  },
+  "session-from-id": {
+   "law_ln": 7,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "session-from-md": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "session-go": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "session-hub-chat": {
+   "law_ln": 2,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "session-hub-develop": {
+   "law_ln": 9,
+   "laws": 15,
+   "patch_ln": 8
+  },
+  "session-hub-discuss": {
+   "law_ln": 18,
+   "laws": 27,
+   "patch_ln": 13
+  },
+  "session-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "session-mode": {
+   "law_ln": 10,
+   "laws": 8,
+   "patch_ln": 5
+  },
+  "session-next": {
+   "law_ln": 21,
+   "laws": 22,
+   "patch_ln": 6
+  },
+  "session-notify": {
+   "law_ln": 12,
+   "laws": 14,
+   "patch_ln": 10
+  },
+  "session-prod-develop": {
+   "law_ln": 5,
+   "laws": 5,
+   "patch_ln": 1
+  },
+  "session-prod-discuss": {
+   "law_ln": 3,
+   "laws": 5,
+   "patch_ln": 1
+  },
+  "session-read": {
+   "law_ln": 7,
+   "laws": 6,
+   "patch_ln": 2
+  },
+  "session-reply": {
+   "law_ln": 17,
+   "laws": 25,
+   "patch_ln": 10
+  },
+  "session-scroll-update": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "session-send": {
+   "law_ln": 22,
+   "laws": 18,
+   "patch_ln": 14
+  },
+  "session-solo": {
+   "law_ln": 14,
+   "laws": 11,
+   "patch_ln": 2
+  },
+  "session-sort": {
+   "law_ln": 7,
+   "laws": 5,
+   "patch_ln": 3
+  },
+  "session-update": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "session-views-clean": {
+   "law_ln": 11,
+   "laws": 12,
+   "patch_ln": 7
+  },
+  "sessions-contract": {
+   "law_ln": 248,
+   "laws": 179,
+   "patch_ln": 124
+  },
+  "sheet-create": {
+   "law_ln": 3,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "skill-archive": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "skill-audit": {
+   "law_ln": 7,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "skill-create": {
+   "law_ln": 5,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "skill-def-template": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "skill-diff-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "skill-fragment-resolver": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "skill-link": {
+   "law_ln": 8,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "skill-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "skill-sort": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "skill-to-role": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "skill-update": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 1
+  },
+  "skills-consistency": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "skills-context-budget": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "skills-contract": {
+   "law_ln": 34,
+   "laws": 25,
+   "patch_ln": 9
+  },
+  "skills-sync": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "squash-release": {
+   "law_ln": 9,
+   "laws": 6,
+   "patch_ln": 4
+  },
+  "squash-release-all": {
+   "law_ln": 12,
+   "laws": 8,
+   "patch_ln": 6
+  },
+  "stack-pack-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "stack-pack-create": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "statusline-sync": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "story-style": {
+   "law_ln": 35,
+   "laws": 15,
+   "patch_ln": 0
+  },
+  "style-audit": {
+   "law_ln": 10,
+   "laws": 9,
+   "patch_ln": 0
+  },
+  "styles-contract": {
+   "law_ln": 22,
+   "laws": 14,
+   "patch_ln": 0
+  },
+  "system-sphere-contract": {
+   "law_ln": 3,
+   "laws": 2,
+   "patch_ln": 2
+  },
+  "task-archive": {
+   "law_ln": 15,
+   "laws": 10,
+   "patch_ln": 1
+  },
+  "task-create": {
+   "law_ln": 6,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "task-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "task-next": {
+   "law_ln": 4,
+   "laws": 4,
+   "patch_ln": 1
+  },
+  "task-read": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "task-run": {
+   "law_ln": 33,
+   "laws": 18,
+   "patch_ln": 2
+  },
+  "task-sort": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "task-update": {
+   "law_ln": 4,
+   "laws": 3,
+   "patch_ln": 1
+  },
+  "tasks-contract": {
+   "law_ln": 27,
+   "laws": 22,
+   "patch_ln": 4
+  },
+  "teach-style": {
+   "law_ln": 88,
+   "laws": 72,
+   "patch_ln": 0
+  },
+  "templates-contract": {
+   "law_ln": 6,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "text-punctuate": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "text-to-readable": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "text-to-speech": {
+   "law_ln": 13,
+   "laws": 12,
+   "patch_ln": 8
+  },
+  "text-to-template": {
+   "law_ln": 3,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "lookbook-style": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "thought-sphere-contract": {
+   "law_ln": 3,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "turn-template": {
+   "law_ln": 4,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "use-layer-select": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "user-view-ledger": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "video-animate": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "video-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "video-assemble": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "video-assets": {
+   "law_ln": 8,
+   "laws": 8,
+   "patch_ln": 1
+  },
+  "video-audit": {
+   "law_ln": 17,
+   "laws": 12,
+   "patch_ln": 0
+  },
+  "video-clip": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "video-compress": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "video-create": {
+   "law_ln": 55,
+   "laws": 37,
+   "patch_ln": 5
+  },
+  "video-endcard-template": {
+   "law_ln": 17,
+   "laws": 15,
+   "patch_ln": 0
+  },
+  "video-fiction-chat-template": {
+   "law_ln": 6,
+   "laws": 6,
+   "patch_ln": 0
+  },
+  "video-highlights": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "video-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "video-package": {
+   "law_ln": 3,
+   "laws": 4,
+   "patch_ln": 3
+  },
+  "video-plan": {
+   "law_ln": 12,
+   "laws": 8,
+   "patch_ln": 0
+  },
+  "video-publish": {
+   "law_ln": 8,
+   "laws": 8,
+   "patch_ln": 2
+  },
+  "video-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "video-redact": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "video-reframe": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "video-render": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "video-review-template": {
+   "law_ln": 35,
+   "laws": 30,
+   "patch_ln": 0
+  },
+  "video-rough-cut": {
+   "law_ln": 6,
+   "laws": 5,
+   "patch_ln": 0
+  },
+  "video-script-template": {
+   "law_ln": 21,
+   "laws": 21,
+   "patch_ln": 0
+  },
+  "video-shorts-frame-template": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  },
+  "video-shot-template": {
+   "law_ln": 29,
+   "laws": 21,
+   "patch_ln": 1
+  },
+  "video-slate-ledger": {
+   "law_ln": 43,
+   "laws": 39,
+   "patch_ln": 1
+  },
+  "video-sort": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 2
+  },
+  "video-soundtrack": {
+   "law_ln": 2,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "video-subtitle": {
+   "law_ln": 12,
+   "laws": 7,
+   "patch_ln": 2
+  },
+  "video-thumbnail": {
+   "law_ln": 26,
+   "laws": 17,
+   "patch_ln": 0
+  },
+  "video-update": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "video-upscale": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "videos-contract": {
+   "law_ln": 28,
+   "laws": 20,
+   "patch_ln": 1
+  },
+  "voice-extract": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "voice-transcribe": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "web-ade-handoff": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "web-api-feature-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "web-architecture-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "web-component-create": {
+   "law_ln": 4,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "web-contract": {
+   "law_ln": 5,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "web-db-model-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "web-feature-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "web-feature-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "web-fetch-browser": {
+   "law_ln": 10,
+   "laws": 12,
+   "patch_ln": 6
+  },
+  "web-fetch-dynamic": {
+   "law_ln": 11,
+   "laws": 6,
+   "patch_ln": 1
+  },
+  "web-page-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "web-schema-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "windows-mcp-setup": {
+   "law_ln": 1,
+   "laws": 1,
+   "patch_ln": 0
+  },
+  "workflow-archive": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "workflow-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "workflow-create": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "workflow-dsl-transpiler": {
+   "law_ln": 6,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "workflow-link": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "workflow-read": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "workflow-role-audit": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "workflow-role-complete": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "workflow-role-formula-os-ship": {
+   "law_ln": 12,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "workflow-role-goal": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "workflow-role-iterate": {
+   "law_ln": 16,
+   "laws": 17,
+   "patch_ln": 0
+  },
+  "workflow-role-progress-report": {
+   "law_ln": 75,
+   "laws": 32,
+   "patch_ln": 33
+  },
+  "workflow-role-refine": {
+   "law_ln": 8,
+   "laws": 6,
+   "patch_ln": 0
+  },
+  "workflow-role-research": {
+   "law_ln": 11,
+   "laws": 9,
+   "patch_ln": 3
+  },
+  "workflow-role-review": {
+   "law_ln": 8,
+   "laws": 6,
+   "patch_ln": 0
+  },
+  "workflow-role-strategy-tree": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "workflow-role-truth": {
+   "law_ln": 17,
+   "laws": 13,
+   "patch_ln": 0
+  },
+  "workflow-role-weekly-brief": {
+   "law_ln": 5,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "workflow-sort": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "workflow-to-role": {
+   "law_ln": 1,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "workflow-update": {
+   "law_ln": 0,
+   "laws": 0,
+   "patch_ln": 0
+  },
+  "workflows-contract": {
+   "law_ln": 18,
+   "laws": 14,
+   "patch_ln": 1
+  },
+  "workload-book": {
+   "law_ln": 2,
+   "laws": 2,
+   "patch_ln": 0
+  },
+  "workload-mode": {
+   "law_ln": 4,
+   "laws": 4,
+   "patch_ln": 0
+  },
+  "workload-run": {
+   "law_ln": 5,
+   "laws": 7,
+   "patch_ln": 0
+  },
+  "worktree-ledger": {
+   "law_ln": 3,
+   "laws": 3,
+   "patch_ln": 0
+  }
+ }
+}

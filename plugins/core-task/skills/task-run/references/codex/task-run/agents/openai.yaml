@@ -1,0 +1,5 @@
+interface:
+  display_name: "Task Run"
+  short_description: "在 Codex CLI 前景唯讀執行五種 FOS 分析角色"
+policy:
+  allow_implicit_invocation: false

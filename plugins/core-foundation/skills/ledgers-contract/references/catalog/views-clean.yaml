@@ -1,0 +1,42 @@
+id: views-clean
+title: views-clean
+desc: fos 帳：views_clean.py 寫、session-views-clean 讀
+purpose: 回答視圖何時被清理了什麼；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/views-clean.ndjson
+owner: persona:fos
+origin: package
+writer: views_clean.py
+readers:
+- session-views-clean
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 90d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: sessions/views-clean.ndjson
+legacy_format: ndjson
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- session-views-clean
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

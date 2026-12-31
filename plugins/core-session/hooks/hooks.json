@@ -1,0 +1,54 @@
+{
+  "description": "i30.P2 entity-scoped：session 域 hook（h4 PreCompact；h20 門鈴守門＋送鈴後自動 notify-record，261027 補收）。h20 經包內 skills/sessions-contract/scripts 匯入 session_views，無跨 plugin 依賴。；h24 PlainGuard（261028）：*.plain.md 只准經 session_views.py plain-write 落檔，Bash 手寫／無 frontmatter 之 Write → deny。；h18 卡片守門（261028 D56.1③）：session-cards*.yaml 帳密閘＋一卡一 ACS，原只登 KC settings.json，改隨外掛發布。",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h20_doorbell_guard.py\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h18_pre_cards_guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h24_plain_guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h28_acs_id_guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "SendMessage",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h20_doorbell_guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

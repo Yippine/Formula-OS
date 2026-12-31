@@ -1,0 +1,282 @@
+{
+  "version": 2,
+  "updated": "2026-11-29",
+  "note": "中心卷軸（personal／work SCROLL.md）一切「不顯示」規則的規則帳（kind rule）。261129 KindLaw 拆帳：本帳只留 ≤12 條 when→then 規則 {id, when, then, labels, refs, why}；原 63 條（id/tag/omit/layer/situation/source/code/retro/detect/decide/scope/exempt/why/core）整條逐字搬入案例流水帳 scroll-hide-cases.ndjson（kind log，一列一事件，v.cid＝舊 id，同 cid 取最後一列）。labels＝本規則涵蓋的舊 id 與 hub_dup 標籤；refs＝案例 cid。hub_send_route.hide_why 從流水帳各案例的 tag／why 讀隱藏原因（逐字不變；流水帳不在才退回本帳舊式列）；新增隱藏標籤必同步：流水帳 op=add 一列＋併入一條規則的 labels／refs（tests/test_hub_summary_out.py 檢查程式 hub_dup 標籤全數登記；tests/test_rule_ledger_gate.py 檢查每個現役案例恰屬一條規則、規則 ≤12、未標 core 的現役案例 ≤ 棘輪上限）。刪除程序（I50 #120，261114）：規則被較新原話推翻或程式退場時，同一 commit 從規則 labels／refs 拿掉、流水帳追加 op=obs（v 帶 retired: true）、刪程式碼與 SKILL.md 段落；新增具名卷軸律的 commit 必同時退場一條舊律或在 scroll-query-invariants.md 標入 R1–R7。舊欄說明（案例 v 內）：layer：scroll＝卷軸層只藏不刪｜plain-gate＝中心白話寫入閘｜turn＝整輪不寫或入摘要帳｜render＝渲染時剔除片段。retro：relayout＝每次全量重排對既有單位重判｜append＝只擋新接尾｜write＝只擋新寫入｜both＝重排與接尾皆判。detect＝誰找出命中的單位｜decide＝誰的判斷讓它被藏（script｜user｜ai）。單一判定引擎（I49 S6，261114）：hubs/{中心}.json scroll.engine＝v1（預設）｜dual｜v2（show(u,F,hub) 依 R1→R2→R6→R3→R4→R5→R7＋Order＋Budget；藏起只用已了結／一小時到期／查詢外三標籤）；v2 下 SH06 v1 舊鏈對可見性不再作用，soak 後隨舊碼一併刪。",
+  "rules": [
+    {
+      "id": "SH01",
+      "when": "單位內容只是流水帳、換窗交棒、純派工、純指路、提醒指路或機械雜事，你沒有要動作、也沒有新結論",
+      "then": "不上任何中心卷軸（只藏不刪，展開看得到；待批照顯示）",
+      "labels": [
+        "ChatOut",
+        "對話直出",
+        "RelayMarkOut",
+        "自動接續",
+        "HandoffOut",
+        "交棒換窗",
+        "VerifyLogOut",
+        "驗證流水帳",
+        "DispatchOnly",
+        "純派工",
+        "RelayOnly",
+        "純對照行",
+        "ReminderOut",
+        "ChoreOut",
+        "機械雜事"
+      ],
+      "refs": [
+        "ChatOut",
+        "RelayMarkOut",
+        "HandoffOut",
+        "VerifyLogOut",
+        "DispatchOnly",
+        "RelayOnly",
+        "ReminderOut",
+        "ChoreOut"
+      ],
+      "why": "這塊只是內部紀錄或雜事，你不用動作，不上卷軸"
+    },
+    {
+      "id": "SH02",
+      "when": "同一件事在卷軸上出現兩份以上（中心版與子卡版、新舊輪、過渡答覆與正式答覆、同卡重列待裁、目錄同卡兩列）",
+      "then": "只留一份（中心版先於子卡、新先於舊、大先於小），其餘只藏不刪；換句話說的重複只加相似提示、不藏",
+      "labels": [
+        "DupKeepNewest",
+        "重複",
+        "DupOrphanOut",
+        "來源已不在",
+        "ParaphraseSeen",
+        "DecisionOnce",
+        "RepeatGateScroll",
+        "CardRowOnce",
+        "InterimOut",
+        "CenterFirst",
+        "CenterSent",
+        "HubCover"
+      ],
+      "refs": [
+        "DupKeepNewest",
+        "DupOrphanOut",
+        "ParaphraseSeen",
+        "DecisionOnce",
+        "RepeatGateScroll",
+        "CardRowOnce",
+        "InterimOut",
+        "CenterFirst",
+        "CenterSent",
+        "HubCover"
+      ],
+      "why": "與另一塊重複，只留一份"
+    },
+    {
+      "id": "SH03",
+      "when": "單位已經處理掉：你已送出／已閱／整塊刪掉、待裁已裁決或作廢、答案已接回你的提問塊、或同卡後續輪已標完成",
+      "then": "移出卷軸且永不再插回（原檔重產也不冒回；點名展開單一 item 才列回）",
+      "labels": [
+        "SentOnce",
+        "SentOut",
+        "NoRepeatExpand",
+        "DeletedOut",
+        "DecidedOut",
+        "AnswerInBlock",
+        "接回提問",
+        "SentGuard",
+        "已送出",
+        "AutoStaleOut",
+        "過期"
+      ],
+      "refs": [
+        "SentOnce",
+        "SentOut",
+        "NoRepeatExpand",
+        "DeletedOut",
+        "DecidedOut",
+        "AnswerInBlock",
+        "SentGuard",
+        "AutoStaleOut"
+      ],
+      "why": "已處理過（送出、裁決、刪除或完成），不再顯示"
+    },
+    {
+      "id": "SH04",
+      "when": "你在塊上標「已隱藏」、批「過期／已清掉／不應顯示」、或加一行「@」稍後再看",
+      "then": "照你的標記拿下（不算已閱讀；稍後再看到期或該卡有新輪後重新浮出），展開才現身",
+      "labels": [
+        "HiddenByUser",
+        "已隱藏",
+        "SnoozeMark",
+        "稍後再看",
+        "UserDismiss"
+      ],
+      "refs": [
+        "HiddenByUser",
+        "SnoozeMark",
+        "UserDismiss"
+      ],
+      "why": "你自己標了先不看"
+    },
+    {
+      "id": "SH05",
+      "when": "單位的起因卡或來源 ACS 屬於另一個中心",
+      "then": "本卷軸只藏不刪，只在擁有中心的卷軸呈現（一處呈現）",
+      "labels": [
+        "OriginShowLaw",
+        "他中心呈現",
+        "OtherHubOut",
+        "他中心內容"
+      ],
+      "refs": [
+        "OriginShowLaw",
+        "OtherHubOut"
+      ],
+      "why": "屬另一個中心，在該中心卷軸顯示"
+    },
+    {
+      "id": "SH06",
+      "when": "中心 scroll.engine 走 v1 舊鏈（焦點名單、送出帳身分清除、整份送出連帶清舊輪、24 小時過時）",
+      "then": "照 v1 舊鏈藏起；engine＝v2 時這幾條對可見性不作用，soak 後隨舊碼一併刪（engine 未設＝v1，仍作用）",
+      "labels": [
+        "HubOnceSeen",
+        "SupersedeOut",
+        "HubOwnSupersede",
+        "FocusLaw",
+        "焦點外",
+        "FocusUnit",
+        "StaleOut",
+        "stale"
+      ],
+      "refs": [
+        "HubOnceSeen",
+        "SupersedeOut",
+        "HubOwnSupersede",
+        "FocusLaw",
+        "FocusUnit",
+        "StaleOut"
+      ],
+      "why": "v1 舊鏈規則藏起（v2 不作用）"
+    },
+    {
+      "id": "SH07",
+      "when": "卷軸超過行數預算、來源檔找不到、或單位是待批",
+      "then": "不畫成卷軸塊：預算外省略、缺檔只記帳不畫佔位、待批整合進版首目錄（omit 類，不是 hub_dup 標籤）",
+      "labels": [
+        "LineCap",
+        "budget／cap",
+        "MissingOut",
+        "missing",
+        "TocPending",
+        "toc"
+      ],
+      "refs": [
+        "LineCap",
+        "MissingOut",
+        "TocPending"
+      ],
+      "why": "版面省略：超預算、缺檔或待批進目錄"
+    },
+    {
+      "id": "SH08",
+      "when": "中心 T1 或討論端直答沒有結果、沒有可動作項，或 ⊢ 你 只是轉述他卡未回待裁",
+      "then": "不寫 turn、不響鈴、草稿入摘要帳；轉述行整行拿掉",
+      "labels": [
+        "ResultLaw",
+        "DiscussDigestLaw",
+        "HubRelayOutT1"
+      ],
+      "refs": [
+        "ResultLaw",
+        "DiscussDigestLaw",
+        "HubRelayOutT1"
+      ],
+      "why": "沒有結果，不寫成一輪"
+    },
+    {
+      "id": "SH09",
+      "when": "新草稿與近期輪次重複、重列已存在或已裁決的待裁、或教練提醒連續第三次一字不差",
+      "then": "拒寫（須 --supersedes 宣告取代舊輪或 --distinct；待裁只寫原 turn，後續只列對照）",
+      "labels": [
+        "RepeatGateWrite",
+        "CarryoverGuard",
+        "ReaskGuard",
+        "CoachRepeatGuard"
+      ],
+      "refs": [
+        "RepeatGateWrite",
+        "CarryoverGuard",
+        "ReaskGuard",
+        "CoachRepeatGuard"
+      ],
+      "why": "重複或重列，拒寫"
+    },
+    {
+      "id": "SH10",
+      "when": "中心 plain（pareto 範本）要寫派送去向、自身限制、只有進度沒結果的句子、未落實標籤、空項目、或轉述他卡未回待裁的標題",
+      "then": "這些話不寫進中心白話（寫入閘擋下；空 T 節整節不寫）",
+      "labels": [
+        "DispatchRouteGate",
+        "派送去向",
+        "SelfLimitGate",
+        "自身限制",
+        "NoResultProgressGate",
+        "無結果進度句",
+        "UnfulfilledTagGate",
+        "未落實標籤",
+        "EmptyItemLaw",
+        "空項目",
+        "HubRelayHeadGate",
+        "他卡待裁轉述"
+      ],
+      "refs": [
+        "DispatchRouteGate",
+        "SelfLimitGate",
+        "NoResultProgressGate",
+        "UnfulfilledTagGate",
+        "EmptyItemLaw",
+        "HubRelayHeadGate"
+      ],
+      "why": "白話範本不寫這類空話"
+    },
+    {
+      "id": "SH11",
+      "when": "中心為子卡回報寫 plain 時照抄子卡、太長、漏 D／T 編號，或 item 與近期檔重複",
+      "then": "擋下不寫（整份重複拒寫、部分重複擋該 item）；卷軸上既有白話回溯重驗，不過關列重寫候選",
+      "labels": [
+        "HubCopyGate",
+        "照抄／太長／漏 D／T",
+        "ItemDupGate",
+        "HubTrimSweep"
+      ],
+      "refs": [
+        "HubCopyGate",
+        "ItemDupGate",
+        "HubTrimSweep"
+      ],
+      "why": "中心白話照抄、太長或重複，擋下重寫"
+    },
+    {
+      "id": "SH12",
+      "when": "單位不成形：只剩總結或空殼標題、認領佔位或空檔、舊輪摘要殘留行、不合七類格式、或通知還沒有結果",
+      "then": "不建單位、不畫（渲染時剔除；格式不合者投遞中心補件後再顯示，無結果通知不補件）",
+      "labels": [
+        "SummaryOut",
+        "總結",
+        "HollowS",
+        "PlainClaimSkip",
+        "NoDigestLine",
+        "FormGateShape",
+        "結構補件",
+        "FormGateNoResult",
+        "無結果"
+      ],
+      "refs": [
+        "SummaryOut",
+        "HollowS",
+        "PlainClaimSkip",
+        "NoDigestLine",
+        "FormGateShape",
+        "FormGateNoResult"
+      ],
+      "why": "不成形的單位，不畫"
+    }
+  ]
+}

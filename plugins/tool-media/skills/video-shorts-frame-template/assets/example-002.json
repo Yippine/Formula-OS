@@ -1,0 +1,28 @@
+{
+  "src": "~/.ai-core/videos/experiment/resources/260101-demo-70e166/out/260101-demo-70e166.mp4",
+  "out_name": "002-whale-fall-city.vertical",
+  "crop": "1920:806:0:138",
+  "kicker": "A I   B R A I N",
+  "hero": [
+    "NO CAMERA.",
+    "JUST CODE."
+  ],
+  "hero_zh": "沒有鏡頭，全是程式",
+  "top_spec": [
+    "CLAUDE FABLE 5.2",
+    "EFFORT · MEDIUM"
+  ],
+  "bottom_rows": [
+    ["PROD ≈ 1H 16M", "製作約 1 小時 16 分"],
+    ["TOKENS ≈ 16.2M", "約 1,620 萬 tokens"],
+    ["COST ≈ US$29", "估算費用約 US$29"],
+    ["ZERO FOOTAGE", "零素材"],
+    ["100% CODE RENDER", "畫面 100% 程式碼"]
+  ],
+  "badge": {
+    "en": "ONE SHOT",
+    "zh": "一次生成"
+  },
+  "still_ts": 30.0,
+  "contact_ts": [5, 15, 35, 45, 55, 58.5]
+}

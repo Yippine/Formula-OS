@@ -1,0 +1,87 @@
+id: review-lesson-cases
+title: 審片律案例
+desc: 跨片審片律逐條案例（原話／日期／出處／抽查欄）流水帳
+purpose: 回答使用者審片時何時說過哪句跨片意見、那條意見的機械抽查欄（forbid／require／gate）與適用範圍；流水帳，只追加。永久：審稿包 `## 審片帳對照` 以案例 id（XL:X{nn}）逐條對帳，L5 以 at 判新舊，收掉舊案例會讓既有審稿包對帳失據
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: review_lessons.py
+readers:
+- review_lessons.py
+- review_pack_gate
+- lesson_gate
+- video-review-template
+- ledger-read
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+  required:
+  - cid
+  - rule
+  properties:
+    cid:
+      type: string
+      pattern: ^X[0-9]+$
+    at:
+      type: string
+      pattern: ^[0-9]{6}$
+    rule:
+      type: string
+    quote:
+      type: string
+    source:
+      type: string
+    channels:
+      type: array
+      items:
+        type: string
+    genres:
+      type: array
+      items:
+        enum:
+        - lesson
+        - story
+    from_slug:
+      type: string
+    except:
+      type: array
+      items:
+        type: string
+    forbid:
+      type: string
+    require:
+      type: string
+    gate:
+      type: string
+    when:
+      type: string
+    names:
+      type: array
+      items:
+        type: string
+    retired:
+      type: boolean
+    superseded_by:
+      type: string
+    retired_reason:
+      type: string
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+note: 261129由 review-lessons 規則帳的 items 拆出（KindLaw：規則帳不收案例；同 lesson-cases 先例 3a5f4493）。一列＝一次事件：op=add 新增案例（v＝整條原樣，案例 id 存 v.cid）｜op=obs 修訂（promote 補 gate、retire 寫 retired＋superseded_by／retired_reason；v＝修訂後整條）；讀取＝同 cid 取最後一列（review_lessons.load）。寫入恆經 video-audit scripts/review_lessons.py → ledger_store.append；規則帳 review-lessons 每條以 refs 指向本帳 cid。
+iteration: converge
+updated: '2026-11-29T19:40:00+08:00'

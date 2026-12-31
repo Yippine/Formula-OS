@@ -1,0 +1,16 @@
+# StackPack 宣告（system-sphere-contract §五 StackPackLaw）：系統球偵測到本技術棧時據此掛載
+stack: web
+detect:            # 任一命中＝此專案用到 web（FSD 前端＋Zod／Prisma／Drizzle／Supabase 資料層）
+  - "package.json contains '\"vue\"' or '\"react\"' or '\"next\"'"
+  - "src/{app,pages,widgets,features,entities,shared}/"   # FSD 分層目錄
+  - "prisma/schema.prisma"
+  - "drizzle.config.*"
+  - "supabase/config.toml"
+entry: web-architecture-audit                 # 唯一入口（檢查失敗觸發）
+contract: web-contract
+mount_table: references/ss-mount-table.md
+checks: references/checks.yaml
+telemetry: "stack_usage.py --prefix web-"   # 相對 system-sphere-contract/scripts；stack_detect.py 解析成絕對路徑，h22 命中棧時自動背景落帳（24h 節流）
+retire: {zero_call_months: 6, protect_if_referenced_by: checks}
+baseline: {date: 2026-10-20}
+exclude: [web-fetch-dynamic, web-fetch-browser]   # 名為 web- 但屬網頁抓取工具，非 web 開發技術棧，不掛格

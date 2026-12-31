@@ -1,0 +1,91 @@
+id: user
+title: 使用者
+desc: 使用者人格帳本：個性、身體、心情、近期在想、任務、目標、話題、專案；回覆與覆盤即時養
+purpose: 回答使用者現在的個性、近況、目標與專案；狀態帳，覆寫現值
+kind: state
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: persona_ledger.py
+readers:
+- persona_ledger.py
+- h34_on_track_guard
+- persona-read
+- ledger-read
+audience: user-hubs
+edit: free
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+  required:
+  - id
+  - section
+  - text
+  properties:
+    id:
+      type: string
+      pattern: ^[^\]\n]+$
+    section:
+      type: string
+      pattern: ^\S+$
+    text:
+      type: string
+    since:
+      type: string
+    until:
+      type: string
+    valid_to:
+      type: string
+    bounds:
+      type: string
+    ref:
+      type: string
+    quote:
+      type: string
+    src:
+      type: string
+    hub_of_ref:
+      type: string
+retention: forever
+status: active
+limits:
+  budget_chars: 1200
+  max_items: null
+class_scope:
+- user
+layout:
+  sections:
+  - personality
+  - body
+  - mood
+  - mind
+  - tasks
+  - goals
+  - topics
+  - projects
+  pinned: true
+  id_prefix:
+    personality: P
+    body: BD
+    mood: MD
+    mind: I
+    tasks: K
+    goals: GL
+    topics: TP
+    projects: PJ
+  require_ref: true
+  overflow: expire-oldest
+legacy_path: personas/*/ledgers/user.md
+legacy_format: md
+note: 所有中心人格共同維護（free 免 quote，但每筆必帶 {acs}:{NNN} 來源 turn；超限把最舊條標失效）；各中心 show／PACK 唯讀引用；body 段（261113 D137.3）＝身體狀態只存短標籤（例：感冒、肩頸痠痛），詳情留來源 turn
+iteration: converge
+updated: '2026-11-12T16:24:32+08:00'

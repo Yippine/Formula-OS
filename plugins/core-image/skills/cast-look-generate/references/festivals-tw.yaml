@@ -1,0 +1,72 @@
+# 節慶旗標（台灣常過的本土＋國外節日；cast_gen.py 讀本檔）
+# rule.type：solar（國曆 MM-DD）｜lunar（查 lunar_table 鍵）｜nth_weekday（月、星期 0=一…6=日、第 n 個）｜term（節氣：qingming｜dongzhi）｜children_qingming（4/4＋清明合併）
+# span：[起, 迄] 相對主日的天數＝造型換上期間（含前夕）；holiday_offsets：span 中屬國定放假日者（算連假用；省略＝不放假）
+# 連假判定：放假日逢週六→前一日（五）補假、逢週日→後一日（一）補假；春節逢例假日→順延到春節後上班日；再向前後吞併相連週末＝連假窗
+#   依 114.05.28《紀念日及節日實施條例》與人事總處 2025 說明；彈性放假／補班以人事總處當年行事曆為準（本檔不推）
+# tier：A＝大節必生｜B＝常過｜C＝小節可略；enabled: false＝不換造型（只列出連假）
+# lead：提前生成提醒窗（天），預設 [14, 7]＝造型換上首日前 14～7 天之間生成
+# 每節慶每角色限 1 張 pose＋1 張 actexp（FestivalQuota）；同節慶跨年預設沿用，換新加 --renew
+lead_default: [14, 7]
+festivals:
+  - {id: new-year, name: 跨年／元旦, origin: 國外, tier: A, rule: {type: solar, md: '01-01'}, span: [-1, 0], holiday_offsets: [0],
+     outfit: 派對尖帽或亮片外套, props: 倒數煙火、彩帶、2 位數年份氣球, palette: 金＋黑＋香檳, mood: 興奮倒數}
+  - {id: lunar-new-year, name: 春節（小年夜～初三）, origin: 本土, tier: A, rule: {type: lunar, key: spring}, span: [-2, 2], holiday_offsets: [-2, -1, 0, 1, 2],
+     outfit: 紅色唐裝或紅毛衣, props: 紅包、春聯、鞭炮、橘子, palette: 正紅＋金, mood: 拜年喜氣}
+  - {id: lantern, name: 元宵節, origin: 本土, tier: B, rule: {type: lunar, key: lantern}, span: [0, 0],
+     outfit: 日常＋紅圍巾, props: 花燈、湯圓、燈謎紙條, palette: 暖橘＋紅, mood: 提燈夜遊}
+  - {id: valentines, name: 西洋情人節, origin: 國外, tier: A, rule: {type: solar, md: '02-14'}, span: [0, 0],
+     outfit: 襯衫或粉色系針織, props: 玫瑰、愛心巧克力、情書, palette: 粉＋紅＋白, mood: 害羞甜蜜}
+  - {id: peace-memorial, name: 和平紀念日（228）, origin: 本土, tier: C, enabled: false, rule: {type: solar, md: '02-28'}, span: [0, 0], holiday_offsets: [0],
+     note: 紀念日性質莊重，不做節慶造型；只供連假提示}
+  - {id: april-fools, name: 愚人節, origin: 國外, tier: B, rule: {type: solar, md: '04-01'}, span: [0, 0],
+     outfit: 日常, props: 整人玩具、假鼻子眼鏡、彈簧盒, palette: 原色撞色, mood: 惡作劇壞笑}
+  - {id: children-qingming, name: 兒童節＋清明連假, origin: 本土, tier: B, rule: {type: children_qingming}, span: [0, 1], holiday_offsets: [0, 1],
+     outfit: 春季輕便外套, props: 風箏、潤餅、草仔粿, palette: 嫩綠＋天藍, mood: 踏青童趣}
+  - {id: labor-day, name: 勞動節, origin: 國外, tier: C, rule: {type: solar, md: '05-01'}, span: [0, 0], holiday_offsets: [0],
+     outfit: 工作服或吊帶褲, props: 安全帽、扳手, palette: 工裝藍＋黃, mood: 放假躺平}
+  - {id: mothers-day, name: 母親節, origin: 國外, tier: B, rule: {type: nth_weekday, month: 5, weekday: 6, n: 2}, span: [0, 0],
+     outfit: 日常, props: 康乃馨、卡片、蛋糕, palette: 粉紅＋米白, mood: 溫暖感謝}
+  - {id: dragon-boat, name: 端午節, origin: 本土, tier: A, rule: {type: lunar, key: dragon}, span: [0, 0], holiday_offsets: [0],
+     outfit: 運動背心或划槳隊服, props: 粽子、龍舟槳、香包, palette: 竹葉綠＋紅, mood: 划龍舟熱血}
+  - {id: fathers-day, name: 父親節（88）, origin: 本土, tier: B, rule: {type: solar, md: '08-08'}, span: [0, 0],
+     outfit: 襯衫領帶, props: 領帶禮盒、卡片, palette: 藏青＋白, mood: 穩重感謝}
+  - {id: qixi, name: 七夕情人節, origin: 本土, tier: B, rule: {type: lunar, key: qixi}, span: [0, 0],
+     outfit: 淺色襯衫, props: 鵲橋、星空、紅線, palette: 星空藍＋粉, mood: 浪漫仰望}
+  - {id: ghost-festival, name: 中元普渡, origin: 本土, tier: B, rule: {type: lunar, key: ghost}, span: [0, 0],
+     outfit: 日常, props: 普渡供品（零食飲料）、水燈, palette: 夜藍＋燭光橘, mood: 有點毛毛但可愛}
+  - {id: moon-festival, name: 中秋節, origin: 本土, tier: A, rule: {type: lunar, key: moon}, span: [0, 0], holiday_offsets: [0],
+     outfit: 日常＋柚子帽, props: 月餅、柚子、烤肉夾、滿月, palette: 月黃＋夜藍, mood: 烤肉賞月}
+  - {id: teachers-day, name: 教師節, origin: 本土, tier: C, rule: {type: solar, md: '09-28'}, span: [0, 0], holiday_offsets: [0],
+     outfit: 襯衫＋教鞭, props: 黑板、粉筆、書本, palette: 黑板綠＋白, mood: 上課點名}
+  - {id: double-ninth, name: 重陽節, origin: 本土, tier: C, rule: {type: lunar, key: double9}, span: [0, 0],
+     outfit: 登山裝, props: 登山杖、茱萸、菊花茶, palette: 秋菊黃＋棕, mood: 登高敬老}
+  - {id: national-day, name: 國慶日, origin: 本土, tier: B, rule: {type: solar, md: '10-10'}, span: [0, 0], holiday_offsets: [0],
+     outfit: 日常, props: 煙火、小國旗手旗, palette: 紅＋藍＋白, mood: 看煙火歡呼}
+  - {id: retrocession-day, name: 臺灣光復節, origin: 本土, tier: C, rule: {type: solar, md: '10-25'}, span: [0, 0], holiday_offsets: [0],
+     outfit: 日常, props: 無特定, palette: 日常, mood: 連假出遊, note: 114 年新列放假日；造型可沿用日常＋出遊道具}
+  - {id: halloween, name: 萬聖節, origin: 國外, tier: A, rule: {type: solar, md: '10-31'}, span: [-1, 0],
+     outfit: 吸血鬼披風／巫師帽等變裝, props: 南瓜燈、糖果桶、蝙蝠, palette: 橘＋黑＋紫, mood: 不給糖就搗蛋}
+  - {id: winter-solstice, name: 冬至, origin: 本土, tier: B, rule: {type: term, term: dongzhi}, span: [0, 0],
+     outfit: 厚毛衣＋毛帽, props: 一碗湯圓、熱氣, palette: 奶白＋粉紅, mood: 暖呼呼}
+  - {id: christmas, name: 聖誕節（行憲紀念日）, origin: 國外, tier: A, rule: {type: solar, md: '12-25'}, span: [-1, 0], holiday_offsets: [0],
+     outfit: 聖誕毛衣或聖誕帽, props: 禮物盒、聖誕樹、雪花, palette: 紅＋綠＋白, mood: 交換禮物}
+  - {id: weiya, name: 尾牙, origin: 本土, tier: B, rule: {type: lunar, key: weiya}, span: [0, 0],
+     outfit: 西裝外套或紅色系, props: 抽獎箱、紅包、刈包, palette: 紅＋金, mood: 抽中大獎}
+# 農曆主日（國曆日期），由 lunardate 0.2.2 一次生成並人工抽驗 2026 春節 02-17／端午 06-19／中秋 09-25；超出範圍 cast_gen 會報錯請補表
+lunar_table:
+  2025: {spring: '2025-01-29', lantern: '2025-02-12', dragon: '2025-05-31', qixi: '2025-08-29', ghost: '2025-09-06', moon: '2025-10-06', double9: '2025-10-29', weiya: '2026-02-03'}
+  2026: {spring: '2026-02-17', lantern: '2026-03-03', dragon: '2026-06-19', qixi: '2026-08-19', ghost: '2026-08-27', moon: '2026-09-25', double9: '2026-10-18', weiya: '2027-01-23'}
+  2027: {spring: '2027-02-06', lantern: '2027-02-20', dragon: '2027-06-09', qixi: '2027-08-08', ghost: '2027-08-16', moon: '2027-09-15', double9: '2027-10-08', weiya: '2028-01-12'}
+  2028: {spring: '2028-01-26', lantern: '2028-02-09', dragon: '2028-05-28', qixi: '2028-08-26', ghost: '2028-09-03', moon: '2028-10-03', double9: '2028-10-26', weiya: '2029-01-30'}
+  2029: {spring: '2029-02-13', lantern: '2029-02-27', dragon: '2029-06-16', qixi: '2029-08-16', ghost: '2029-08-24', moon: '2029-09-22', double9: '2029-10-16', weiya: '2030-01-19'}
+  2030: {spring: '2030-02-03', lantern: '2030-02-17', dragon: '2030-06-05', qixi: '2030-08-05', ghost: '2030-08-13', moon: '2030-09-12', double9: '2030-10-05', weiya: '2031-01-09'}
+  2031: {spring: '2031-01-23', lantern: '2031-02-06', dragon: '2031-06-24', qixi: '2031-08-24', ghost: '2031-09-01', moon: '2031-10-01', double9: '2031-10-24', weiya: '2032-01-28'}
+  2032: {spring: '2032-02-11', lantern: '2032-02-25', dragon: '2032-06-12', qixi: '2032-08-12', ghost: '2032-08-20', moon: '2032-09-19', double9: '2032-10-12', weiya: '2033-01-16'}
+  2033: {spring: '2033-01-31', lantern: '2033-02-14', dragon: '2033-06-01', qixi: '2033-08-01', ghost: '2033-08-09', moon: '2033-09-08', double9: '2033-10-01', weiya: '2034-02-04'}
+  2034: {spring: '2034-02-19', lantern: '2034-03-05', dragon: '2034-06-20', qixi: '2034-08-20', ghost: '2034-08-28', moon: '2034-09-27', double9: '2034-10-20', weiya: '2035-01-24'}
+  2035: {spring: '2035-02-08', lantern: '2035-02-22', dragon: '2035-06-10', qixi: '2035-08-10', ghost: '2035-08-18', moon: '2035-09-16', double9: '2035-10-09', weiya: '2036-01-13'}
+  2036: {spring: '2036-01-28', lantern: '2036-02-11', dragon: '2036-05-30', qixi: '2036-08-28', ghost: '2036-09-05', moon: '2036-10-04', double9: '2036-10-27', weiya: '2037-01-31'}
+  2037: {spring: '2037-02-15', lantern: '2037-03-01', dragon: '2037-06-18', qixi: '2037-08-17', ghost: '2037-08-25', moon: '2037-09-24', double9: '2037-10-17', weiya: '2038-01-20'}
+  2038: {spring: '2038-02-04', lantern: '2038-02-18', dragon: '2038-06-07', qixi: '2038-08-07', ghost: '2038-08-15', moon: '2038-09-13', double9: '2038-10-07', weiya: '2039-01-10'}
+  2039: {spring: '2039-01-24', lantern: '2039-02-07', dragon: '2039-05-27', qixi: '2039-08-26', ghost: '2039-09-03', moon: '2039-10-02', double9: '2039-10-26', weiya: '2040-01-29'}
+  2040: {spring: '2040-02-12', lantern: '2040-02-26', dragon: '2040-06-14', qixi: '2040-08-14', ghost: '2040-08-22', moon: '2040-09-20', double9: '2040-10-14', weiya: '2041-01-18'}

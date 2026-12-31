@@ -1,0 +1,18 @@
+{
+  "name": "readable-autoformat",
+  "displayName": "Readable Autoformat",
+  "description": "~/.ai-core/tmp/READABLE.md 貼上後約 1 秒在編輯器內自動排版；ACS 卷軸 SCROLL.md 編輯中（未存或最近 3 秒有按鍵）掛標記擋腳本寫盤；磁碟被改自動重載或三方合併（DiskSync）、於編輯器內接尾（皆不寫磁碟，不撞存檔衝突）",
+  "publisher": "aicore",
+  "version": "0.6.0",
+  "engines": { "vscode": "^1.80.0" },
+  "main": "./extension.js",
+  "extensionKind": ["workspace"],
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "readable.enable", "title": "Readable: 啟用自動排版" },
+      { "command": "readable.disable", "title": "Readable: 停用自動排版" },
+      { "command": "readable.formatNow", "title": "Readable: 立即排版" }
+    ]
+  }
+}

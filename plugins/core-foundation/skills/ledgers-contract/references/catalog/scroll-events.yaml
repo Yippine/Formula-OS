@@ -1,0 +1,45 @@
+id: scroll-events
+title: scroll-events
+desc: session 帳：卷軸單位事件帳（UnitEventLog，append-only 真相，出現次數／狀態由事件推導）
+purpose: 回答卷軸各單位何時發生什麼事件；流水帳，只追加，永久
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/SCROLL-events.ndjson
+owner: persona:fos
+origin: package
+writer: scroll_events.py
+readers:
+- scroll_state
+- scroll_hub
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 512KB
+legacy_path: sessions/*/SCROLL-events.ndjson
+legacy_format: ndjson
+legacy_owner: session
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- scroll_state
+- scroll_hub
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'
+note: UnitEventLog；寫入一律經 scroll_store（I44 單一寫入口）→ scroll_events.flush；>512KB 或 >30 天摺 rollup；擁有卡 260101-demo-0e386e

@@ -1,0 +1,10 @@
+# runtime venv: ~/.venvs/fbcrop   (python3 -m venv ~/.venvs/fbcrop && ~/.venvs/fbcrop/bin/pip install -r requirements.txt)
+# torch/torchvision: pick the wheel index that matches the GPU (RTX 5080 / sm_120 verified with cu128):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# versions below = the set the pipeline was verified with (2026-10)
+numpy>=2.0
+scipy>=1.14
+opencv-python-headless>=4.10
+ultralytics>=8.3
+open_clip_torch>=2.30
+pillow>=10

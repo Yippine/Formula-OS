@@ -1,0 +1,5 @@
+{
+  "name": "os-windows",
+  "description": "Windows 平台技術棧封裝（heartbeat/windows-mcp）",
+  "version": "0.1.3"
+}

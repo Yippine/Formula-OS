@@ -1,0 +1,30 @@
+# video-script-template 機械規則（templates-contract SkillTemplateLaw）：自媒體文案／劇本／旁白 6 份（製作聖經 v5 §11.2 G3）
+id: video-script
+title: 自媒體影片講稿與發布包裝
+audience: 寫稿與審稿的 AI（史詩導演／教學導演）＋使用者
+applies_to: ["**/.ai-core/videos/*/resources/*/design/script.md", "**/.ai-core/videos/*/resources/*/publish/metadata.md"]
+rules: {}
+inputs: [file, stdin]
+writer: null
+render: ai
+post: []
+h23: false   # 261114 前的 12 份舊講稿用「# 一句話主旨」等舊標題，寫檔當下不提示；新稿經 /text-to-template video-script 套用時強制 lint
+variants:
+  script:
+    applies_to: ["**/.ai-core/videos/*/resources/*/design/script.md"]
+    rules:
+      need_all_re: ['^#{1,2} .*主旨', '^#{1,2} .*能量表', '^#{1,2} .*五元素檢查']
+    note: 講稿（script.md）通則；內容骨架依片種選下列純骨架變體
+  publish:
+    applies_to: ["**/.ai-core/videos/*/resources/*/publish/metadata.md"]
+    skeleton: references/publish.md
+    rules:
+      need_all_re: ['^## 標題', '^## 說明欄', '^## 配樂署名', '^## AI 標示']
+    note: ⑤ 發布包裝（標題、封面字、說明欄、署名、AI 標示）；video-package 讀它組 YouTube 說明欄
+  explainer: {skeleton: references/explainer.md, note: ① 教學講稿（六步＋TruthFrame）；AI 大腦教學、心靈非命理講解}
+  mind: {skeleton: references/mind.md, note: ② 心靈講解（誤解→實證→真理，含命理口徑）}
+  story: {skeleton: references/story.md, note: ③ 故事劇本（能量表→對比→主旨→史詩→節奏）}
+  montage: {skeleton: references/montage.md, note: ④ 生活記事照片腳本（介紹／抒情／快速拼貼三選一）}
+iteration: converge
+status: active
+enforced_by: text-to-template apply（template_lint）；agent-role-epic-director／agent-role-teach-director 審稿表

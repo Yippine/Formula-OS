@@ -1,0 +1,41 @@
+id: index-wal-home
+title: index-wal-home
+desc: fos 帳：h6_index_wal.py 寫、omega_index 讀
+purpose: 讓每個記住你的偏好或狀態的檔有主人、有讀者、不重複
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/index-wal.jsonl'
+owner: persona:fos
+origin: package
+writer: h6_index_wal.py
+readers:
+- omega_index
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 1MB
+legacy_path: '{home_state}/index-wal.jsonl*'
+legacy_format: jsonl
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- omega_index
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: size:1MB
+updated: '2026-11-12T16:24:32+08:00'

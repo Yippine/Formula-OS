@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Formula OS Web Fetch",
+  "version": "1.7.0",
+  "description": "擷取 Google AI 模式分享對話、知乎回答／文章／想法、商工登記公示公司頁。",
+  "permissions": [
+    "webNavigation",
+    "scripting",
+    "storage",
+    "tabs",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://share.google/*",
+    "https://*.google.com/*",
+    "https://*.google.com.tw/*",
+    "https://www.zhihu.com/*",
+    "https://zhuanlan.zhihu.com/*",
+    "https://*.zhimg.com/*",
+    "https://findbiz.nat.gov.tw/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Formula OS Web Fetch：點一下＝立即向本機橋取指令；紅色角標＝這頁沒抓到",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

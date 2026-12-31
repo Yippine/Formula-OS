@@ -1,0 +1,13 @@
+{
+  "_doc": "ConfigLayerLaw L0（i68 R5）：session 設定程式預設唯一 SSOT；hook 端 aicore_paths.load_session_config 與 skill 端 session_views.load_config 共讀。疊加序：本檔 ≺ 使用者層 ~/.ai-core/personas/fos/ledgers/session.json ≺ ~/.ai-core/personas/fos/secrets/session.local.json ≺ 專案 .ai-core/config/session.json ≺ 專案 .ai-core/config/session.local.json（深合併；使用者層只有新址沒檔時才讀舊址 ~/.ai-core/config/）。roles.{role}.effort（low|medium|high|xhigh|max）選填，沒寫＝開窗不帶 --effort。spawn.permission_flag 空＝自動開的窗照安裝者自己的 Claude 權限設定逐次確認；要跳過，由使用者在使用者層 session.json 自己寫旗標（專案層寫了不算）。規格：ai-core-contract/references/plugin-layout-law.formula.md §三",
+  "roles": {"develop": {"models": ["opus"]}, "discuss": {"models": ["sonnet"]}},
+  "ctx_threshold": {"develop": {"tokens": 200000, "pct": 20}, "discuss": {"tokens": 200000, "pct": 20}},
+  "ctx_stale_seconds": 600,
+  "ctx_window": {"default": 1000000},
+  "model_letter": {"haiku": "H", "sonnet": "S", "opus": "O", "fable": "F"},
+  "spawn": {"permission_flag": "",
+            "color": {"develop": "pink", "discuss": "cyan"},
+            "max_parallel": 2},
+  "prod": {"auto": true},
+  "relay": {"max_auto": 5}
+}

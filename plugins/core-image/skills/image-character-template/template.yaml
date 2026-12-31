@@ -1,0 +1,19 @@
+# image-character-template 機械規則（templates-contract SkillTemplateLaw）：角色造型卡＝穿搭 × 形象 × 髮型 × 表情 × 姿勢＋可替換素材路徑（製作聖經 v6 §4、i29 truth §二）
+id: image-character
+title: 角色造型卡（穿搭、形象、髮型、表情、姿勢、素材路徑）
+audience: 生圖與合成的 AI（image-create、video-assets、video-create）＋使用者審造型
+applies_to: ["**/.ai-core/videos/**/design/cast.md", "**/*.cast.md"]
+rules:
+  need_all_re: ['^## 角色', '^### ', '穿搭', '[髮发]型', '[頭头]像']
+  line_fields:
+    - line_re: '^\| *([頭头]像|avatar)'
+      all: ['/']
+inputs: [file, stdin]
+writer: null
+render: ai
+post: []
+h23: true
+iteration: converge
+status: active
+enforced_by: text-to-template apply（template_lint）；video-create 合成時頭像一律取 cast.md 路徑
+note: 2026-11-14 i29 新建；261118 加 CastFileLaw（真人角色審美另立使用者層 *.cast.md，本模板不寫真人長相）；i34 加身形設定（BodyLaw）、穿搭主軸機能工裝、FaceBaseLaw、OriginalLaw、簽名照／狀態欄；預設值＝使用者層 personas/ray/ledgers/creator-profile.md 的 cast 表；C1 穿搭由 styles-contract/references/style-templates.md 搬來

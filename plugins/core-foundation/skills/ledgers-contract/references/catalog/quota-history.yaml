@@ -1,0 +1,51 @@
+id: quota-history
+title: 額度用量歷史帳
+desc: 每個額度窗（5 小時、7 天）各時點的用量百分比，整台機器一份
+purpose: 回答各家額度過去各時點用到幾 %、何時重置，供估算與回測；流水帳，只追加
+tags: [quota]
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/quota-history.ndjson'
+owner: persona:fos
+origin: package
+writer: quota_guard.py
+readers:
+- quota_guard.py
+- quota_plan.py
+- quota_usage.py
+- quota_backtest.py
+- quota_pace.py
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+fields:
+  type: object
+  required: [window, ts, used, resets_at]
+retention: {keep: 180d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: '{home_state}/quota-history.ndjson'
+legacy_format: ndjson
+legacy_owner: fos
+legacy_scope: fos
+legacy_readers:
+- quota_guard.py
+- quota_plan.py
+- quota_usage.py
+- quota_backtest.py
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+iteration: converge
+note: 實際落點＝家目錄 ~/.claude/state（legacy_path；登記寫法同 secret-guard）；ts、resets_at 為 epoch 秒；window 帶前綴（codex:seven_day、agy:seven_day）＝別家的每週用量，沒前綴＝Claude；與 quota-mode（現在怎麼管額度）分開
+updated: '2026-12-26T22:50:00+08:00'

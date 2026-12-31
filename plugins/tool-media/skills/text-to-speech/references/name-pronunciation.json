@@ -1,0 +1,5 @@
+{
+  "about": "NameReadingLaw（261125 i265）：品牌拼法與讀音不同的專名，TTS 預設一律換字（不靠各片鏈腳本記得帶 --lexicon）。此為包內通用範例（`_example` 鍵不會被載入，正式鍵 `lexicon` 留空）；實際專名寫在使用者層 ~/.ai-core/personas/ray/ledgers/name-pronunciation.json（同格式，同名鍵覆寫本檔）。只改送去合成的字，時間軸與字幕仍寫原名。片內 --lexicon 同名鍵可覆寫。",
+  "_example": {"Alex": "Al-ex"},
+  "lexicon": {}
+}

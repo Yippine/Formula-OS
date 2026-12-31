@@ -1,0 +1,32 @@
+{
+  "_doc": "agy_delegate.py --provider codex 的宣告（261223 i54；Codex 0.179 實測）。強度走 -c model_reasoning_effort（官方沒有專用旗標）；提示走 stdin；機敏檔由外層 bwrap 遮罩，登入檔由 Codex permission profile 禁讀，故沒有 bwrap 就拒派。",
+  "persona": "fos",
+  "driver": "codex",
+  "bin": "codex",
+  "bin_candidates": ["~/.npm-global/bin/codex"],
+  "bin_skip_dirs": ["~/.local/acct-bin"],
+  "stdin": "prompt",
+  "require_bwrap": true,
+  "login_file": "auth.json",
+  "account_env_var": "CODEX_HOME",
+  "version_args": ["--version"],
+  "account_routes": ["~/.account-routes", "~/.gh-accounts/routes"],
+  "accounts_root": "~/.codex-accounts",
+  "self_home": "~/.codex",
+  "self_login": "codex login",
+  "default_timeout_s": 1800,
+  "modes": {"plan": ":read-only", "edit": ":workspace"},
+  "models": {
+    "auto": {"plan": null, "edit": null},
+    "allowed_prefixes": ["gpt-"],
+    "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+    "effort_as_suffix": false
+  },
+  "error_patterns": {
+    "usage_limit": ["usage limit", "rate limit", "quota", "limit reached"],
+    "auth_required": ["not logged in", "unauthorized", "401", "please log in", "codex login", "refresh token"],
+    "cli_flag_error": ["unexpected argument", "invalid_enum_value", "error loading config"],
+    "model_unavailable": ["model is not supported", "is not supported when using codex", "model not found", "does not exist"]
+  },
+  "success_status": ["SUCCESS"]
+}

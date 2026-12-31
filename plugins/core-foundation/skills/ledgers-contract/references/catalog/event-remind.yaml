@@ -1,0 +1,29 @@
+id: event-remind
+title: 事件自動提醒設定
+desc: 事件自動提醒設定：event_wake 讀取的 rules 與相容回退鍵
+purpose: 回答「現在是什麼」：事件自動提醒設定：event_wake 讀取的 rules 與相容回退鍵
+shape: config
+format: json
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ledger-update
+readers:
+- event-sync
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+format_reason: 既有設定檔格式由讀取腳本固定，維持原格式
+updated: '2026-11-29T20:14:58+08:00'
+kind: state

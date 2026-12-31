@@ -1,0 +1,475 @@
+{
+  "_doc": "模型帳本 FOS 預設（ModelChoiceLaw）。人格覆寫：personas/{ray|hub-*}/ledgers/model-choice.yaml 只寫要改的鍵（classes 逐類合併）。讀序＝本檔 ≺ fos ≺ ray（使用者本人習慣）≺ 本窗人格；使用者原話指定模型 ≻ workflow 節點定義 ≻ 帳本類別 ≻ default。三家共用本檔：models＝每個型號一筆；classes.route＝這類工作依序派誰（{家}:{型號}@{強度}，第一個能用的先派）；seats＝三家座位。查詢＝model_choice.py pick {類別}／route。SSOT 說明＝model-fit.formula.md。",
+  "version": 3,
+  "default": "sonnet",
+  "opus_requires_class": true,
+  "stage_cap": {
+    "calls": 60,
+    "ctx_k": 150,
+    "_why": "11/14–16 實測：子代理每次呼叫上下文平均長 2.5k、開局 53k；最省成本的單段長度約 40–70 次呼叫（約 150k 上下文），超過就該拆段交接（quota-audit 報表 §八）。"
+  },
+  "models": {
+    "_doc": "型號帳。status：active＝帳本會派｜legacy＝還能用但不主動派，使用者點名才派｜unverified＝還沒在本機核對到代號，不派。effort＝這個型號的起手強度。not_for＝實測不行、不可派的類別。price＝每百萬 token［輸入, 輸出］，單位看 _price_unit。異動檢查＝model_choice.py audit。",
+    "_checked": "2026-12-27",
+    "_src": {
+      "claude": ["https://platform.claude.com/docs/en/about-claude/models/overview", "https://platform.claude.com/docs/en/build-with-claude/effort"],
+      "codex": ["codex app-server model/list（0.180.0）", "https://learn.chatgpt.com/docs/models", "https://developers.openai.com/api/docs/pricing"],
+      "agy": ["agy models（1.6.4）", "https://antigravity.google/docs/models", "https://aistudio.google.com/docs/pricing"]
+    },
+    "_price_unit": {
+      "claude": "美元",
+      "codex": "美元",
+      "agy": "美元（輸出含思考）"
+    },
+    "_effort_manual": ["ultra", "persistent"],
+    "_effort_manual_why": "ultra 會自己開子代理、persistent 會長跑，用量不可預期；使用者點名才用。",
+    "claude": {
+      "haiku": {
+        "use": "大量、低延遲、機械性工作",
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "effort": "medium",
+        "price": [0.1, 0.5],
+        "status": "active",
+        "id": "claude-haiku-5-5"
+      },
+      "sonnet": {
+        "use": "速度與能力最平衡，多數子代理的起點",
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "effort": "medium",
+        "price": [2, 10],
+        "status": "active",
+        "id": "claude-sonnet-5-6"
+      },
+      "opus": {
+        "use": "長時間代理寫程式、架構與綜合判斷",
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "effort": "medium",
+        "price": [4, 20],
+        "status": "active",
+        "id": "claude-opus-5-6"
+      },
+      "fable": {
+        "use": "高難推理與創作；週用量上限另計，最多占一半",
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "effort": "high",
+        "price": [8, 40],
+        "status": "active",
+        "id": "claude-fable-5-2"
+      }
+    },
+    "codex": {
+      "gpt-6.3-astra": {
+        "use": "旗艦，最難的工作、長任務",
+        "efforts": ["low", "medium", "high", "xhigh", "max", "ultra", "persistent"],
+        "effort": "medium",
+        "price": [8, 40],
+        "not_for": ["security"],
+        "status": "active"
+      },
+      "gpt-6.2-astra": {
+        "use": "前一代旗艦",
+        "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+        "effort": "medium",
+        "price": [8, 40],
+        "status": "legacy"
+      },
+      "gpt-6-astra": {
+        "use": "更早的旗艦",
+        "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+        "effort": "medium",
+        "price": [10, 50],
+        "status": "legacy"
+      },
+      "gpt-6.2-sol": {
+        "use": "日常主力：寫程式、調研",
+        "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+        "effort": "medium",
+        "price": [2, 10],
+        "not_for": ["security"],
+        "status": "active"
+      },
+      "gpt-6.1-sol": {
+        "use": "前一代主力，與 6.2-sol 同價",
+        "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+        "effort": "medium",
+        "price": [2, 10],
+        "status": "legacy"
+      },
+      "gpt-6-sol": {
+        "use": "更早的主力",
+        "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+        "effort": "medium",
+        "price": [2, 10],
+        "status": "legacy"
+      },
+      "gpt-6.1-terra": {
+        "use": "看圖、操作電腦、寫作，快而省",
+        "efforts": ["low", "medium", "high", "xhigh", "max", "ultra"],
+        "effort": "medium",
+        "price": [1, 5],
+        "not_for": ["security"],
+        "status": "active"
+      },
+      "gpt-6-luna": {
+        "use": "大量、範圍明確的瑣事，最便宜",
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "effort": "high",
+        "price": [0.1, 0.5],
+        "not_for": ["review", "security"],
+        "_not_for_why": "第三方程式審查只抓到 4.4% 的錯；本機實測只找到 2 例",
+        "status": "active"
+      },
+      "gpt-5.6-luna": {
+        "use": "舊款瑣事型號，比 6-luna 貴",
+        "efforts": ["low", "medium", "high", "xhigh", "max"],
+        "effort": "high",
+        "price": [0.2, 1.2],
+        "status": "legacy"
+      }
+    },
+    "agy": {
+      "gemini-4-carbon": {
+        "use": "Gemini 最強推理：難除錯、長任務；最耗額度",
+        "efforts": ["low", "medium", "high"],
+        "effort": "high",
+        "price": [4, 20],
+        "status": "active"
+      },
+      "gemini-4-neon": {
+        "use": "Gemini 均衡主力：深度與效率兼顧",
+        "efforts": ["low", "medium", "high", "xhigh"],
+        "effort": "high",
+        "price": [3, 15],
+        "status": "active"
+      },
+      "gemini-4-hydrogen": {
+        "use": "Gemini 日常款：讀檔、樣板、文件",
+        "efforts": ["low", "medium", "high", "xhigh"],
+        "effort": "medium",
+        "price": [1.5, 7.5],
+        "status": "active"
+      },
+      "gemini-helium": {
+        "use": "快速執行、平行子代理，輸出較省",
+        "efforts": ["low", "medium", "high", "xhigh"],
+        "effort": "high",
+        "price": [1.5, 7.5],
+        "status": "active"
+      },
+      "gemini-pro-orchestrator": {
+        "use": "Carbon 自己指揮多個子代理，用量不可預期",
+        "efforts": [],
+        "price": [4, 20],
+        "status": "legacy"
+      },
+      "gemini-pro-orchestrator-neon": {
+        "use": "Neon 自己指揮多個子代理，用量不可預期",
+        "efforts": [],
+        "price": [3, 15],
+        "status": "legacy"
+      },
+      "claude-opus-5-5": {
+        "use": "agy 內的 Claude，額度與 Gemini 分開算；Claude 額度吃緊時的備援",
+        "efforts": ["low", "medium", "high"],
+        "effort": "medium",
+        "_price_why": "吃 agy 訂閱額度，agy 沒公布單價",
+        "status": "active"
+      },
+      "claude-sonnet-5-5": {
+        "use": "同上，Sonnet 級",
+        "efforts": ["low", "medium", "high"],
+        "effort": "medium",
+        "_price_why": "吃 agy 訂閱額度，agy 沒公布單價",
+        "status": "active"
+      }
+    }
+  },
+  "seats": {
+    "_doc": "三家座位（開窗）預設型號與強度，寫法 {型號}@{強度}。Claude 實際開窗讀序＝薄殼綁定 ≻ ACS SESSION.md ≻ PERSONA.md ≻ session.json roles（sv_config.role_models／role_effort）；Codex、agy 開窗讀這裡。shell_*＝Claude 當外殼、大腦交給 agy 的舊做法。",
+    "discuss": {
+      "claude": "sonnet@medium",
+      "codex": "gpt-6.2-sol@medium",
+      "agy": "gemini-4-hydrogen@high",
+      "why": "討論端以讀卡、白話、轉交為主，用各家日常主力",
+      "shell_seat": "sonnet",
+      "shell_brain": "gemini-4-hydrogen-high"
+    },
+    "develop": {
+      "claude": "opus@medium",
+      "codex": "gpt-6.3-astra@medium",
+      "agy": "gemini-4-neon@high",
+      "why": "開發端要扛長任務與取捨；Claude、Codex 用旗艦從 medium 起，agy 週額度小，用均衡款，卡關才換 carbon@high",
+      "shell_seat": "sonnet",
+      "shell_brain": "gemini-4-neon-high"
+    }
+  },
+  "classes": {
+    "mech": {
+      "model": "haiku",
+      "desc": "搜尋、讀檔摘要、搬檔、格式化、機械篩選",
+      "route": ["codex:gpt-6-luna@high", "agy:gemini-helium@medium", "claude:haiku@medium"],
+      "why": "最便宜的型號就夠"
+    },
+    "bulk-read": {
+      "model": "haiku",
+      "desc": "海量閱讀抽取成固定格式（不需深度判斷）",
+      "route": ["agy:gemini-4-hydrogen@medium", "codex:gpt-6-luna@high", "claude:haiku@medium"],
+      "why": "量大、判斷少；agy 週額度靠這類平均用掉"
+    },
+    "impl": {
+      "model": "sonnet",
+      "desc": "規格已定、可測、範圍明確的實作／修 bug／補測試／重構",
+      "route": ["codex:gpt-6.2-sol@medium", "claude:sonnet@medium", "agy:gemini-4-neon@high", "agy:claude-sonnet-5-5@medium"],
+      "why": "有測試可驗收，外包風險低；Codex 額度優先花在這。本機實測 Sol 中、高強度同分（49／56，Sonnet 50），用中強度"
+    },
+    "produce": {
+      "model": "sonnet",
+      "desc": "依既定流程的長序列產製（影片渲染組裝、批次產檔、跑既定 pipeline），中途判斷依規格",
+      "route": ["claude:sonnet@medium", "codex:gpt-6.2-sol@medium", "agy:claude-sonnet-5-5@medium"],
+      "why": "流程綁 FOS 的 skill 與守門，先留在 Claude"
+    },
+    "research": {
+      "model": "sonnet",
+      "desc": "網路／原始碼調研、事實查證、truth／research 每輪蒐證子代理",
+      "route": ["codex:gpt-6.2-sol@medium", "agy:gemini-4-hydrogen@high", "claude:sonnet@medium", "agy:claude-sonnet-5-5@medium"],
+      "why": "來源可回查，外包風險低"
+    },
+    "copy": {
+      "model": "sonnet",
+      "desc": "使用者可見文字改寫、翻譯、摘要",
+      "route": ["claude:sonnet@medium", "agy:gemini-4-hydrogen@high", "codex:gpt-6.1-terra@medium", "agy:claude-sonnet-5-5@medium"],
+      "why": "使用者直接看的繁中文字，先用已在用的 Claude"
+    },
+    "review": {
+      "model": "sonnet",
+      "desc": "依清單逐項檢查（lint 式審查、測試覆核、格式驗收）",
+      "route": ["codex:gpt-6.2-sol@high", "claude:sonnet@medium", "agy:gemini-4-neon@high"],
+      "why": "作者多半是 Claude，換一家看較不會漏同樣的錯"
+    },
+    "arch": {
+      "model": "opus",
+      "fixed_order": true,
+      "desc": "跨多模組／架構／公開介面設計與裁決，方案相剋要取捨",
+      "route": ["claude:opus@medium", "codex:gpt-6.3-astra@high", "agy:claude-opus-5-5@high"],
+      "why": "定案留 Claude；Codex 出獨立第二案"
+    },
+    "synthesis": {
+      "model": "opus",
+      "fixed_order": true,
+      "desc": "多來源矛盾證據的綜合判斷（truth 綜述、strategy-tree 判斷節點）",
+      "route": ["claude:opus@high", "codex:gpt-6.3-astra@high", "agy:claude-opus-5-5@high"],
+      "why": "定案留 Claude；Codex 出獨立第二案"
+    },
+    "aesthetic": {
+      "model": "opus",
+      "desc": "審美／設計品味判斷、QG7 獨立終檢、人像保臉自評",
+      "route": ["claude:opus@medium"],
+      "why": "沒有可評分的實測，暫不外包"
+    },
+    "security": {
+      "model": "opus",
+      "fixed_order": true,
+      "desc": "安全審查、不可逆風險評估",
+      "route": ["claude:opus@high", "agy:gemini-4-neon@high", "agy:claude-opus-5-5@high"],
+      "why": "本機實測找守門漏洞：Opus、Sonnet、Neon、Hydrogen 各 15 例全屬實；Codex 旗艦與主力拒給可重現的指令。合併前審查閘仍只認 Opus"
+    },
+    "fos-law": {
+      "model": "opus",
+      "desc": "撰寫或改寫 FOS SKILL.md／*.formula.md 的規則本體",
+      "route": ["claude:opus@medium"],
+      "why": "改規則本體要通讀全套律文，暫不外包"
+    },
+    "video-asset": {
+      "model": "fable",
+      "desc": "影片小素材（人物／場景／小物件／3D／短音樂）；組裝仍走 produce；其他用途須使用者點名（261210 D1.1）",
+      "route": ["claude:fable@high"],
+      "why": "使用者定案 261210 D1.1"
+    },
+    "hard-impl": {
+      "model": "opus",
+      "desc": "難除錯、跨很多檔、長任務實作（一般派法試過不行，或明顯超出規格已定的範圍）",
+      "route": ["codex:gpt-6.3-astra@medium", "claude:opus@medium", "agy:gemini-4-carbon@high", "agy:claude-opus-5-5@medium"],
+      "why": "最吃能力的實作，用旗艦；本機實測 Astra 中強度 51／56、5 分鐘，分數最高也最快"
+    },
+    "visual": {
+      "model": "sonnet",
+      "desc": "看截圖核對畫面、操作網頁或桌面程式",
+      "route": ["codex:gpt-6.1-terra@medium", "claude:sonnet@medium", "agy:gemini-4-neon@high", "agy:claude-sonnet-5-5@medium"],
+      "why": "Terra 官方定位就是看圖與操作電腦"
+    }
+  },
+  "ext": {
+    "_doc": "外部模型（非 Claude，經 agy-delegate 等外部 CLI）派工開關。h31 對外部派工要求「ModelFit: ext:{型號}｜{類別}｜{理由}」。auto＝不用使用者逐次點名就能照 classes.route 派的家（FOS 預設空，使用者有訂閱才在 personas/ray 覆寫打開）；allowed／forbidden＝哪些類別可外包。型號清單在 models。",
+    "tier_map": {
+      "_doc": "Claude 等級換到另外兩家的對照（使用者說「改用某家」而沒點型號時用；點名型號優先）。",
+      "codex": {
+        "haiku": "gpt-6-luna@high",
+        "sonnet": "gpt-6.2-sol@medium",
+        "opus": "gpt-6.3-astra@medium",
+        "fable": "gpt-6.3-astra@xhigh"
+      },
+      "agy": {
+        "haiku": "gemini-4-hydrogen@low",
+        "sonnet": "gemini-4-hydrogen@high",
+        "opus": "gemini-4-neon@high",
+        "fable": "gemini-4-carbon@high"
+      }
+    },
+    "allowed": ["research", "bulk-read", "impl", "mech", "copy", "review", "hard-impl", "visual", "produce", "arch", "synthesis", "security"],
+    "forbidden": ["fos-law", "aesthetic"],
+    "auto": []
+  },
+  "free_routes": {
+    "_doc": "僅供人工查表，只派公開資料。私人與機敏內容（提示、附件、工作目錄、工具輸出）一律不外送。免費路由不進自動派工，pick 與 ext.auto 完全不讀它。2026-12-28（台北）已用公開短句 Reply OK. 實跑部分路由，availability 記錄可用性，probed 記錄實測日期。public＝可派公開資料，confirm＝需先確認，no＝不可派。— 表示未記載。OpenCode 為代理式工具，預設會載入並讀取本機檔案，只有在空目錄執行且關閉讀檔工具與指示檔後才可派。",
+    "ollama": {
+      "name": "Ollama 本機", "cmd": "ollama run", "limit": "無服務配額，上限依硬體、模型與設定",
+      "training": "純本機模式不外送提示與回覆，供應商無內容可用於訓練", "status": "public", "use": "機械批次、離線閱讀",
+      "availability": "unreachable", "probed": "2026-12-28", "note": "本機服務未啟動，連線遭拒。純本機模式的提示與回覆不由供應商留存，本機 CLI 歷史與日誌另計。來源：https://docs.ollama.com/faq、https://registry.ollama.com/privacy"
+    },
+    "groq": {
+      "name": "Groq", "cmd": "Groq API", "limit": "依模型與組織。免費組織的 openai/gpt-oss-120b 為 10 次／分、100 次／日、8K token／分、200K token／日",
+      "training": "不拿去訓練", "status": "public", "use": "機械批次",
+      "availability": "auth_failed", "probed": "2026-12-28", "note": "測試 openai/gpt-oss-120b 時收到 HTTP 401，金鑰無效。一般推論預設不留存，特定安全日誌最長 30 天，依法可延長，批次及微調另計。來源：https://console.groq.com/docs/rate-limits、https://console.groq.com/docs/your-data、https://trust.groq.com/faq"
+    },
+    "openrouter": {
+      "name": "OpenRouter :free", "cmd": "OpenRouter API", "limit": "20 次／分、零購額 50 次／UTC 日，購額達官方門檻可升至 1,000 次／UTC 日",
+      "training": "依上游端點。透過 OpenRouter 呼叫 Google AI Studio 公開端點時不訓練", "status": "public", "use": "抽取、分類",
+      "availability": "ok", "probed": "2026-12-28", "note": "google/gemma-4-26b-a4b-it:free 收到 HTTP 200 並回覆 OK。依上游端點留存，Google AI Studio 公開端點可能留存提示，固定期限：—。OpenRouter 另有選擇性紀錄及安全留存例外。來源：https://openrouter.ai/docs/api_reference/limits、https://www.openrouter.ai/docs/guides/privacy/data-collection、https://openrouter.ai/provider/google-ai-studio"
+    },
+    "opencode": {
+      "name": "OpenCode 的 DeepSeek 免費款", "cmd": "opencode run", "limit": "限時免費，請求與 token 上限：—",
+      "training": "官方稱零留存、不訓練（未另查證）", "status": "public", "use": "長文分段",
+      "availability": "ok", "probed": "2026-12-28", "note": "deepseek-v4.1-flash-free 回覆 OK。官方零留存政策指上游推論，本機會話另計。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_mimo_v2_6_flash_free": {
+      "name": "OpenCode mimo-v2.6-flash-free", "cmd": "opencode run", "limit": "限時免費，請求與 token 上限：—",
+      "training": "依 Console 一般政策，上游推論資料不訓練。官方收集回饋，是否包含推論內容：—", "status": "confirm",
+      "availability": "ok", "probed": "2026-12-28", "note": "模型回覆 OK，資料政策尚未查證。盤點列 Console 上游推論零留存，本機會話另計。回饋留存期限：—。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_big_pickle": {
+      "name": "OpenCode big-pickle", "cmd": "opencode run", "limit": "限時免費，請求與 token 上限：—",
+      "training": "資料可能用於改善模型", "status": "confirm",
+      "availability": "ok", "probed": "2026-12-28", "note": "模型回覆 OK，實測時工具自行讀取並送出一份本機常駐規範檔，檔內無金鑰。上游固定留存期限：—。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_iceman_free": {
+      "name": "OpenCode iceman-free", "cmd": "opencode run", "limit": "限時免費，請求與 token 上限：—",
+      "training": "留存的資料用於改善模型", "status": "confirm",
+      "availability": "unverified", "note": "這個型號尚未個別實測。上游固定留存期限：—。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_nemotron_3_5_super_vl_free": {
+      "name": "OpenCode nemotron-3.5-super-vl-free", "cmd": "opencode run", "limit": "限時免費，請求與 token 上限：—",
+      "training": "是否用於模型訓練：—", "status": "confirm",
+      "availability": "unverified", "note": "這個型號尚未個別實測。NVIDIA 試用紀錄用於安全及改善產品與服務，固定留存期限：—。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_jev_1_13_free": {
+      "name": "OpenCode jev-1.13-free", "cmd": "opencode run", "limit": "限時免費，請求與 token 上限：—",
+      "training": "依 Console 一般政策，上游推論資料不訓練", "status": "confirm",
+      "availability": "unverified", "note": "這個型號尚未個別實測。依 Console 一般政策，上游推論零留存，本機會話另計。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_nemotron_3_5_lightning_free": {
+      "name": "OpenCode nemotron-3.5-lightning-free", "cmd": "opencode run", "limit": "限時免費，請求與 token 上限：—",
+      "training": "是否用於模型訓練：—", "status": "confirm",
+      "availability": "unverified", "note": "這個型號尚未個別實測。NVIDIA 試用紀錄用於安全及改善產品與服務，固定留存期限：—。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_hy4_flash_free": {
+      "name": "OpenCode hy4-flash-free", "cmd": "opencode run", "limit": "限時免費，請求與 token 上限：—",
+      "training": "上游推論資料不訓練", "status": "confirm",
+      "availability": "unverified", "note": "這個型號尚未個別實測。上游推論零留存，本機會話另計。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_muse_ember_1_1_free": {
+      "name": "OpenCode muse-ember-1.1-free", "cmd": "opencode run", "limit": "部分地區限時免費，請求與 token 上限：—",
+      "training": "不訓練", "status": "confirm",
+      "availability": "unverified", "note": "這個型號尚未個別實測。上游留存 30 天。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_flint_v1_1_free": {
+      "name": "OpenCode flint-v1.1-free", "cmd": "opencode run", "limit": "限時免費，請求與 token 上限：—",
+      "training": "資料可能用於改善模型", "status": "confirm",
+      "availability": "unverified", "note": "這個型號尚未個別實測。上游留存 30 天。來源：https://opencode.ai/docs/console/models/"
+    },
+    "opencode_tidepool_alpha": {
+      "name": "OpenCode tidepool-alpha", "cmd": "opencode run", "limit": "限時免費，盤點所列官方免費 ID 為 tidepool-alpha-free，請求與 token 上限：—",
+      "training": "留存的資料用於改善模型", "status": "confirm",
+      "availability": "unverified", "note": "這個型號尚未個別實測。上游固定留存期限：—。來源：https://opencode.ai/docs/console/models/"
+    },
+    "antigravity": {
+      "name": "Antigravity", "cmd": "agy -p", "limit": "個人免費層的 Gemini Helium（預設）與 Gemini Hydrogen 共用每週基礎額度，數值：—",
+      "training": "可用於改進模型（可退出）", "status": "public", "use": "文件初讀",
+      "availability": "unverified", "note": "尚未實測，免費登入狀態待確認。Google 記錄互動並提供刪除方式，固定留存期限：—。來源：https://antigravity.google/docs/models/、https://antigravity.google/pricing/、https://antigravity.google/terms/"
+    },
+    "gemini_api": {
+      "name": "Google Gemini API 免費層", "cmd": "Gemini API", "limit": "依專案、模型與層級限制每分鐘請求、每分鐘輸入 token、每日請求。日額度於太平洋時間午夜重置，數值依 AI Studio",
+      "training": "一般免費條款允許以輸入與輸出改善機器學習技術及進行人工審查，部分地區或帳戶例外", "status": "public", "use": "摘要抽取",
+      "availability": "unverified", "note": "本次未實測。供改善用途的免費層內容固定留存期限：—。來源：https://aistudio.google.com/docs/rate-limits、https://aistudio.google.com/docs/terms"
+    },
+    "copilot": {
+      "name": "Copilot", "cmd": "copilot -p", "limit": "Free CLI 每月 GitHub AI Credits 依模型及 token 扣抵，UTC 每月 1 日重置，固定點數：—。免費方案另有每月 2,000 次程式碼補全",
+      "training": "個人互動可用於訓練，可退出", "status": "public", "use": "短批次",
+      "availability": "unverified", "note": "尚未實測，免費登入狀態待確認。留存依介面及用途，Free CLI 統一期限：—。來源：https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing、https://blog.github.com/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/、https://github.com/features/copilot"
+    },
+    "cursor_agent": {
+      "name": "Cursor Agent", "cmd": "cursor-agent", "limit": "免費方案有 Composer 與有限月額度，固定請求數：—",
+      "training": "Privacy Mode 開啟時不訓練，關閉時內容可用於訓練", "status": "confirm",
+      "availability": "unverified", "note": "本次未實測。Privacy Mode 開啟時上游零留存，Cursor 仍可能暫存加密檔案內容。關閉時可儲存內容，固定留存期限：—。來源：https://cursor.com/blog/cursor-start-india、https://cursor.com/en-US/cli、https://cursor.com/data-use"
+    },
+    "grok": {
+      "name": "Grok", "limit": "Grok Build CLI／TUI 免費方案有限 Agent 請求，數值：—",
+      "training": "TUI 可設定是否提供資料以改善產品和模型", "status": "confirm",
+      "availability": "unverified", "note": "本次未實測。啟用零資料留存（ZDR）時不留存追蹤或程式碼資料，免費登入路徑的統一期限：—。來源：https://grok.com/pricing、https://docs.grok.com/developers/faq/security"
+    },
+    "devin": {
+      "name": "Devin", "limit": "免費 CLI 有日、週額度，數值：—。限免模型依當期選單",
+      "training": "個人內容可依適用條款用於訓練或微調", "status": "confirm",
+      "availability": "unverified", "note": "本次未實測。依提供服務、法規等需要保存，免費 CLI 固定留存期限：—。來源：https://docs.devin.ai/desktop/accounts/quota、https://cognition.com/legal/privacy-policy"
+    },
+    "droid": {
+      "name": "Droid", "limit": "Factory Droid Free 自帶推論，模型與額度依上游方案",
+      "training": "依實際上游，Factory 對個人免費請求的統一承諾：—", "status": "confirm",
+      "availability": "unverified", "note": "本次未實測。Factory 會處理內容，個人版請求內容固定留存期限：—。來源：https://docs.factory.com/pricing/individuals、https://factory.com/legal/privacy-policy"
+    },
+    "nvidia_nim": {
+      "name": "NVIDIA NIM", "limit": "託管端點可供開發者免費做原型試用，條款允許限制次數、期限或點數，端點固定額度：—",
+      "training": "試用條款允許記錄並用於改善產品與服務，是否用於模型訓練：—", "status": "confirm",
+      "availability": "ok", "probed": "2026-12-28", "note": "nemotron-3.5-lightning-30b-a3b 收到 HTTP 200，但回覆空白，可能是推理用完 64 個 token，尚未複測。固定留存期限：—。來源：https://docs.api.nvidia.com/nim/docs/product、https://build.nvidia.com/nvidia/nemotron-3.5-lightning-30b-a3b、https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf"
+    },
+    "openclaude": {
+      "name": "OpenClaude", "limit": "模型與額度依自帶後端",
+      "training": "依自帶後端", "status": "confirm",
+      "availability": "unverified", "note": "本次未實測。供應商留存依後端，工具可在本機保存會話，統一留存期限：—。來源：https://openclaude.twigpine.com/"
+    },
+    "codex_free": {
+      "name": "Codex CLI／ChatGPT Free", "cmd": "codex", "limit": "有限試用與有限旗艦模型，固定次數及逐型號清單：—",
+      "training": "依個人 ChatGPT 帳戶的訓練設定", "status": "confirm", "use": "公開資料試用",
+      "availability": "unverified", "note": "未實測。帳戶中保留的會話可存至刪除，一般於刪除後 30 天內清除，有例外。來源：https://chatgpt.com/codex/pricing/、https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan、https://help.openai.com/en/articles/20001333-archiving-and-deleting-codex-chats-in-the-chatgpt-app（留存來源適用 ChatGPT app 中的 Codex 聊天，CLI 專屬固定期限：—）"
+    },
+    "gemini_cli": {
+      "name": "Gemini CLI 個人免費入口", "cmd": "gemini", "limit": "2026-06-18 停用個人登入入口，免費額度為零",
+      "training": "已停用的入口不適用，另行配置的後端依其條款", "status": "no",
+      "availability": "unverified", "note": "本次未實測，調研指出個人免費入口已停用。留存政策不適用於已停用入口，另行配置的後端依其條款。來源：https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
+    },
+    "command_code": {
+      "name": "Command Code", "limit": "flint-v1.1:free 等活動模型上限 1,000 次／UTC 日，開始會話須至少有 US$1 點數",
+      "training": "免費模型會話可能用於改善模型", "status": "no",
+      "availability": "unverified", "note": "本次未實測。請求內容一般最多留存 30 天，啟用零資料留存（ZDR）或另有條款時例外。來源：https://commandcode.ai/docs/resources/pricing-limits、https://commandcode.ai/privacy"
+    },
+    "kimi_code": {
+      "name": "Kimi Code", "limit": "CLI 納入會員共享額度，獨立免費額度：—",
+      "training": "輸入與輸出可用於模型最佳化", "status": "no",
+      "availability": "unverified", "note": "本次未實測。依服務需要保存，固定留存期限：—。來源：https://www.kimi.com/code/docs/en/kimi-code/membership.html、https://www.kimi.com/user/agreement/userPrivacy?lang=en-US&version=v2"
+    },
+    "mistral_api": {
+      "name": "Mistral 免費 API", "cmd": "Mistral API", "limit": "Free mode 通用推論 0 次／分",
+      "training": "Free mode 通用推論路徑不適用", "status": "no",
+      "availability": "paid_only", "probed": "2026-12-28", "note": "測試 mistral-small-latest 時收到 HTTP 402，需訂閱。Free mode 通用推論路徑的留存政策不適用。來源：https://docs.mistral.ai/admin/billing-usage/usage-limits"
+    },
+    "mistral_vibe": {
+      "name": "Mistral Vibe CLI", "cmd": "vibe", "limit": "Free mode 有獨立月額度，數值：—",
+      "training": "內容可能依適用條款用於訓練，退出方式依帳戶設定", "status": "confirm", "use": "公開資料試用",
+      "availability": "unverified", "note": "未實測。Free CLI 固定留存期限：—。來源：https://docs.mistral.ai/vibe/code/cli/api-keys-profiles、https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training、https://legal.mistral.ai/terms/privacy-policy/"
+    },
+    "anthropic_api": {
+      "name": "Anthropic API", "limit": "按量付費，官方列新戶試用點數，固定點數與常設免費額度：—",
+      "training": "商用 API 預設不訓練，另有主動提供回饋等例外", "status": "no",
+      "availability": "unverified", "note": "本次未實測。一般輸入及輸出於 30 天內刪除，有條款例外。來源：https://platform.claude.com/docs/en/about-claude/pricing、https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training、https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+    }
+  }
+}

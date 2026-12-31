@@ -1,0 +1,39 @@
+id: scroll-units
+title: scroll-units
+desc: 卷軸大帳本：每個 acs|turn|item 單位的狀態、原因、版面序，送出／刪除只留去重墓碑
+purpose: 回答卷軸各單位現在的狀態、原因與版面序；狀態帳，覆寫現值
+tags: [hub, scroll, unit]
+kind: state
+shape: state
+format: json
+format_reason: 引擎前既有大帳本（scroll_store 單一存檔關口，持鎖高頻寫）；SCROLL.md 是它的顯示層
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/SCROLL.json
+owner: persona:fos
+origin: package
+writer: scroll_store.py
+readers:
+- session-scroll-update
+- session-reply
+- hub-scroll-ledger
+- scroll_hub
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+limits:
+  budget_chars: null
+  max_items: 5000
+legacy_path: sessions/*/SCROLL.json
+iteration: converge
+note: 狀態轉移表＝scroll_state.TABLE；單位級刪除＝送出（/session-reply、scroll unit seen）或 scroll unit purge，正本移出、只留 sent_book 墓碑＋SCROLL-sent 行雜湊
+updated: '2026-11-13T17:30:00+08:00'

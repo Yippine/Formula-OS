@@ -1,0 +1,36 @@
+id: awareness
+title: 覺察
+desc: 喚起、窗、今日偏離、焦點的當下快照
+purpose: 回答人格當下喚起、今日偏離與焦點為何；狀態帳，覆寫現值
+kind: state
+shape: snapshot
+format: json
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: emotion_state.py
+readers:
+- h34_on_track_guard
+- persona_pack
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+core: true
+class_scope:
+- hub
+- fos
+legacy_path: self/STATE.json
+note: STATE.json 內覺察欄
+iteration: converge
+updated: '2026-11-11T21:42:16+08:00'

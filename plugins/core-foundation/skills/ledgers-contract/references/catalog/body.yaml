@@ -1,0 +1,60 @@
+id: body
+title: 身體狀態
+desc: 使用者身體狀態事件流：部位＋短標籤＋狀態（新發／持續／好轉／痊癒），附原話出處；現況＝每標籤最新一筆
+purpose: 永久：稽核軌跡，身體狀態長期趨勢需永久可查；回答使用者身體何時出現什麼狀態、現況為何；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ledger-update
+readers:
+- body-ledger
+- h34_on_track_guard
+- ledger-read
+audience: user-hubs
+edit: ref
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+  required:
+  - key
+  - part
+  - label
+  - status
+  properties:
+    key:
+      type: string
+      pattern: ^[a-z0-9-]+$
+      maxLength: 32
+    part:
+      type: string
+      maxLength: 8
+    label:
+      type: string
+      maxLength: 24
+    status:
+      enum:
+      - onset
+      - ongoing
+      - better
+      - healed
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+core: false
+class_scope:
+- user
+note: 261114 D137.3自 ray/user 的 body 段拆出；只存短標籤，詳情留 turn；政策見 body-ledger skill
+iteration: converge
+updated: '2026-11-14T22:30:00+08:00'

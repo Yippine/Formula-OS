@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "agy-bridge",
+  "version": "0.1.0",
+  "description": "Antigravity (agy) only: brings FormulaOS reminders on message send, after tool use and at session start. Needs core-foundation installed."
+}

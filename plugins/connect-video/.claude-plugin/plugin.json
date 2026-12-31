@@ -1,0 +1,5 @@
+{
+  "name": "connect-video",
+  "description": "影片平台內容匯入接口封裝（YouTube／Bilibili → videos 實體）",
+  "version": "0.3.8"
+}

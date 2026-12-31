@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<!-- i30 v6 合成模板（BackdropByContent：sofa／html／image／clip；SpeakerGate；NameCard；CastPath）。內容全由 data/*.js 驅動，本檔跨片共用。 -->
+<!-- fonts: OFL only (Google Fonts) -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Caveat:wght@600&display=block" rel="stylesheet">
+<link rel="stylesheet" href="v6-engine.css">
+</head>
+<body>
+<div id="stage">
+<canvas id="bg" class="abs" width="1920" height="1080" style="left:0;top:0"></canvas>
+<div id="wl" class="abs" style="left:0;top:0;width:1920px;height:1080px"></div>
+<div id="chap" class="abs t"></div>
+<div id="av-host" class="abs t av"><img></div>
+<div id="av-pet" class="abs t av pet"><img></div>
+<div id="nc-host" class="abs t nc"></div>
+<div id="nc-pet" class="abs t nc pet"></div>
+<div id="sub" class="abs" data-fos-sub><div class="box"><div id="sub1"></div><div id="sub2"></div></div></div>
+</div>
+<script src="fos-motion.js"></script>
+<script src="data/timeline.js"></script>
+<script src="data/cast.js"></script>
+<script src="data/spec.js"></script>
+<script src="namecard-events.js"></script>
+<script src="clip-plan.js"></script>
+<script src="teach-plan.js"></script>
+<script src="data/room.js"></script>
+<script>window.ROOM_EMBED = true;</script>
+<script src="room-engine.js"></script>
+<script src="gantt-fit.js"></script>
+<script src="v7-kit.js"></script>
+<script src="v7-stage.js"></script>
+<script src="v7-render.js"></script>
+<script src="v6-engine.js"></script>
+</body></html>

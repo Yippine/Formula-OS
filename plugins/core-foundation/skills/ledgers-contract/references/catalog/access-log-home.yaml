@@ -1,0 +1,45 @@
+id: access-log-home
+title: access-log-home
+desc: 無 repo state 目錄時的落點
+purpose: 回答無 repo state 目錄時存取了哪些實體、何時；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/access-log.jsonl'
+owner: persona:fos
+origin: package
+writer: h9_access_log.py
+readers:
+- depth_engine
+- h13_startup_check
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 180d, then: archive}
+status: active
+rotate:
+  max_bytes: 1MB
+legacy_path: '{home_state}/access-log.jsonl*'
+legacy_format: jsonl
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+note: 無 repo state 目錄時的落點
+legacy_readers:
+- depth_engine
+- h13_startup_check
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: size:1MB
+updated: '2026-11-12T16:24:32+08:00'

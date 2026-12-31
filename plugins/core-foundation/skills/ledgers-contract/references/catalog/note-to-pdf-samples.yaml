@@ -1,0 +1,33 @@
+id: note-to-pdf-samples
+title: note-to-pdf 回歸樣本清單
+desc: note-to-pdf 全量回歸樣本：一行一路徑，僅路徑不含內容
+purpose: 回答「現在是什麼」：note-to-pdf 全量回歸樣本：一行一路徑，僅路徑不含內容
+shape: config
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ledger-update
+readers:
+- note-to-pdf
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+  properties:
+    paths:
+      type: array
+      items:
+        type: string
+retention: forever
+status: active
+updated: '2026-11-29T20:16:12+08:00'
+kind: state

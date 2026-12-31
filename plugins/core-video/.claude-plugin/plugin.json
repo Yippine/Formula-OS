@@ -1,0 +1,5 @@
+{
+  "name": "core-video",
+  "description": "videos 實體 CRUD 封裝（video-* 6 件 + videos-contract）",
+  "version": "0.22.20"
+}

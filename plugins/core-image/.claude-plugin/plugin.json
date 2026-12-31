@@ -1,0 +1,5 @@
+{
+  "name": "core-image",
+  "description": "images 實體 CRUD 封裝（image-* 5 件 + images-contract；image-create 仍在 tool-dev）",
+  "version": "0.7.18"
+}

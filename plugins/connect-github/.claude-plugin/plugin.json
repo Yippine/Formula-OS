@@ -1,0 +1,5 @@
+{
+  "name": "connect-github",
+  "description": "GitHub repo 操作外部服務接口封裝",
+  "version": "0.1.2"
+}

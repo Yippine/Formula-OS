@@ -1,0 +1,5 @@
+{
+  "name": "core-repo",
+  "description": "repo 實體 CRUD 封裝（repo-* 8 件 + repos-contract）",
+  "version": "0.2.19"
+}

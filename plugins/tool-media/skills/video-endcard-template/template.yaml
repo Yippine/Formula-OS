@@ -1,0 +1,17 @@
+# video-endcard-template 機械規則（templates-contract SkillTemplateLaw）：單片片尾卡設定＝變體 × 頻道 × 覆蓋參數；渲染＝scripts/render_endcard.py
+id: video-endcard
+title: 影片片尾卡（簽名照＋AI 搭檔噴發物＋頻道簽名標語＋音效）
+audience: 合成的 AI（video-create）＋使用者改參數、發想新變體
+applies_to: ["**/.ai-core/videos/**/design/endcard.yaml"]
+rules:
+  need_all_re: ['^(variant|channel):']
+  forbid_re: ['^tagline_lines:', '/home/[^/]+/', '[A-Za-z]:\\\\']
+inputs: [file, stdin]
+writer: null
+render: script
+post: []
+h23: true
+iteration: converge
+status: active
+enforced_by: text-to-template apply（template_lint）；video-create 片尾段跑 render_endcard.py --spec design/endcard.yaml
+note: 2026-11-20 i101 加片尾段（render_outro.py／splice_outro.py，spec 新欄 pits／credit／zoom）；2026-11-15 i34 r12 新建（r9–r11 片尾噴錢卡抽象化）；金幣預設、紙鈔講錢／創業題材；個人素材與座標在 creator-profile「片尾卡」段，單片不得自改標語、不寫絕對路徑

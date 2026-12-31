@@ -1,0 +1,17 @@
+# video-shot-template 機械規則（templates-contract SkillTemplateLaw）：每幕鏡頭卡＝背景模式 × 元素 × 運鏡 × 元素動作（製作聖經 v6 §3、i29 truth）
+id: video-shot
+title: 影片鏡頭卡（每幕背景模式、元素、運鏡、動作）
+audience: 合成與備素材的 AI（video-create、video-assets、video-clip）＋審稿導演＋使用者抽查
+applies_to: ["**/.ai-core/videos/**/design/shots.md"]
+rules:
+  need_all_re: ['^## 背景配比', '^## 鏡頭卡', '^## 說話者與介紹卡', '^\| *[A-Za-z]{1,2}[0-9]+ *\|']
+  forbid_re: ['常駐右下', '全片\s*AI\s*圖']
+inputs: [file, stdin]
+writer: null
+render: ai
+post: []
+h23: true
+iteration: converge
+status: active
+enforced_by: text-to-template apply（template_lint）；video-create Step「ShotPlan」讀 shots.md 決定每幕背景模式
+note: 2026-11-14 i29 新建；四維度是同一張卡的四個欄位，不拆 skill（i29 truth §一）；i34 加 LoopClip／CamEnergy／Glance／TalkMouth／SofaGate、介紹卡「角色 · 名字」

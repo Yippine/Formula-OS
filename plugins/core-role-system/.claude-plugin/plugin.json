@@ -1,0 +1,5 @@
+{
+  "name": "core-role-system",
+  "description": "系統球角色家族（agent-role-ss-* 16 + workflow-role-ss-build/dev 2）",
+  "version": "0.2.4"
+}

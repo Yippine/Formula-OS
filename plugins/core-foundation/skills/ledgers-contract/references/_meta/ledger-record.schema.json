@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fos:ledger-record@1",
+  "title": "事件型記錄信封（NDJSON 一列；ledgers-contract L5 EnvelopeLaw；r5 §3.2）",
+  "type": "object",
+  "required": ["id", "ts", "sv", "op", "by", "ref", "v"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"},
+    "ts": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[+-][0-9]{2}:[0-9]{2}$"},
+    "sv": {"type": "integer", "minimum": 1},
+    "op": {"enum": ["add", "obs", "expire", "undo", "checkpoint", "rollup", "meta"]},
+    "by": {"type": "string", "pattern": "^(persona|mech):[^\\s]+$"},
+    "ref": {"type": "string", "pattern": "^([a-z0-9][a-z0-9-]*:[0-9]+|mech:[^\\s]+|entity:[^\\s]+)$"},
+    "v": {"type": "object"},
+    "writer_host": {"enum": ["claude", "codex", "agy"]},
+    "writer_session": {"type": "string", "minLength": 1},
+    "quote": {"type": "string", "minLength": 1},
+    "item": {"type": "string"},
+    "valid_from": {"type": "string"},
+    "valid_to": {"type": "string"},
+    "target": {"type": "string", "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"},
+    "w": {"type": "number"},
+    "conf": {"type": "number", "minimum": 0, "maximum": 1},
+    "source": {"enum": ["live", "batch", "backfill"]}
+  },
+  "allOf": [
+    {"if": {"properties": {"op": {"enum": ["expire", "undo"]}}}, "then": {"required": ["target"]}}
+  ]
+}

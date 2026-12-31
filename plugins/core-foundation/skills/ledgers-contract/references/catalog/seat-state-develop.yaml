@@ -1,0 +1,43 @@
+id: seat-state-develop
+title: seat-state-develop
+desc: SeatMoodLaw
+purpose: 回答開發端席位現在的心境狀態；狀態帳，覆寫現值
+kind: state
+shape: snapshot
+format: json
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: emotion_state.py
+readers:
+- h34_on_track_guard
+- session-hub-develop
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+legacy_path: self/seats/{hub.seats.develop}/STATE.json
+legacy_format: json
+legacy_owner: persona:{hub.seats.develop}
+legacy_scope: per-hub
+iteration: converge
+note: SeatMoodLaw座位人格狀態帳＝mood（PAD 心情，錨＝SOUL b_trait＋人格 pad）＋awareness（喚起／窗／今日偏離／焦點）；事件由本窗座位推得；全域 self/STATE.json 照舊為彙總
+legacy_readers:
+- h34_on_track_guard
+- '{hub.seats.develop}'
+legacy_layer: user
+legacy_extra:
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'
+class_scope:
+- hub

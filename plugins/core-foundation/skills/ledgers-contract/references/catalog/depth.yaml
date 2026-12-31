@@ -1,0 +1,35 @@
+id: depth
+title: 深度
+desc: 對各實體的認知足跡快照
+purpose: 回答對各實體的認知足跡現在多深；狀態帳，覆寫現值
+kind: state
+shape: snapshot
+format: json
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: depth_engine.py
+readers:
+- emotion_state
+- h7_attention_inject
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+core: true
+class_scope:
+- hub
+- fos
+legacy_path: self/DEPTH.json
+iteration: converge
+updated: '2026-11-11T21:42:16+08:00'

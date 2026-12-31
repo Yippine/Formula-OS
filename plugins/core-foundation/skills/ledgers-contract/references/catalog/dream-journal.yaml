@@ -1,0 +1,45 @@
+id: dream-journal
+title: dream-journal
+desc: 夢境日記
+purpose: 回答背景夢境整理何時產生了什麼；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ai-core-dream
+readers:
+- night_digest
+- dream_record.py
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 180d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+  period: daily
+legacy_path: self/dreams/*.md
+legacy_format: md
+legacy_owner: self
+legacy_scope: fos
+iteration: converge
+note: 夢境日記（一夜一檔）；心情行由 dream_record 代記進 mood-log
+legacy_readers:
+- night_digest
+- dream_record.py
+legacy_layer: fos
+legacy_extra:
+  rotate: daily
+updated: '2026-11-12T16:24:32+08:00'

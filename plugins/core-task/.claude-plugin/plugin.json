@@ -1,0 +1,5 @@
+{
+  "name": "core-task",
+  "description": "task 實體 CRUD 與執行入口封裝（task-* 8 件 + tasks-contract）",
+  "version": "0.5.49"
+}

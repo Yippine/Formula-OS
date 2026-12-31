@@ -1,0 +1,37 @@
+id: discuss-retire
+title: 討論端舊窗關閉帳
+desc: 舊討論窗關了、沒關的原因、話帶到哪個新窗，每卡一份
+purpose: 回答這張卡的舊討論窗何時關、為何沒關、使用者的話帶到哪個新窗；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/discuss-retire.ndjson
+owner: persona:fos
+origin: package
+writer: sv_discuss_retire.py
+readers:
+- sv_discuss_retire.py
+- human
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: none
+fields:
+  type: object
+  required: [ts, ccs, action, why]
+  properties:
+    action:
+      enum: [closed, unregistered, held, carry]
+retention: {keep: 180d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+iteration: converge
+note: 程式自己讀回 action＝carry 的列，判斷舊窗的話是否已帶走；政策見 sessions-contract RetireLaw
+updated: '2026-12-25T12:29:26+08:00'

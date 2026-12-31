@@ -1,0 +1,242 @@
+{
+  "name": "formula-os",
+  "owner": {
+    "name": "Yippine"
+  },
+  "plugins": [
+    {
+      "name": "connect-codebase-memory",
+      "source": "./plugins/connect-codebase-memory",
+      "description": "codebase-memory-mcp CLI 查詢外部服務接口封裝",
+      "version": "0.1.4"
+    },
+    {
+      "name": "connect-github",
+      "source": "./plugins/connect-github",
+      "description": "GitHub repo 操作外部服務接口封裝",
+      "version": "0.1.2"
+    },
+    {
+      "name": "connect-gws",
+      "source": "./plugins/connect-gws",
+      "description": "Google Workspace（Chat/Drive）外部服務接口封裝",
+      "version": "0.2.7"
+    },
+    {
+      "name": "connect-note",
+      "source": "./plugins/connect-note",
+      "description": "網頁／外部服務文字內容匯入接口封裝（Google AI／Gemini／知乎／Notion → notes 實體）",
+      "version": "0.4.9"
+    },
+    {
+      "name": "connect-video",
+      "source": "./plugins/connect-video",
+      "description": "影片平台內容匯入接口封裝（YouTube／Bilibili → videos 實體）",
+      "version": "0.3.8"
+    },
+    {
+      "name": "core-agent",
+      "source": "./plugins/core-agent",
+      "description": "agent 實體 CRUD 封裝（agent-* 8 件 + agents-contract；agent-role-* 角色實體另歸 core-role-*）",
+      "version": "0.1.27"
+    },
+    {
+      "name": "core-audio",
+      "source": "./plugins/core-audio",
+      "description": "audio 實體 CRUD 封裝（audio-* 6 件 + audio-contract）",
+      "version": "0.1.14"
+    },
+    {
+      "name": "core-foundation",
+      "source": "./plugins/core-foundation",
+      "description": "必裝基座：跨實體憲法（9）+ 元機制（15），AI Core OTA 循環與生態運作基礎",
+      "version": "0.28.71"
+    },
+    {
+      "name": "core-hook",
+      "source": "./plugins/core-hook",
+      "description": "hook 實體 CRUD 封裝（hook-* 7 件 + hooks-contract）",
+      "version": "0.1.17"
+    },
+    {
+      "name": "core-image",
+      "source": "./plugins/core-image",
+      "description": "images 實體 CRUD 封裝（image-* 5 件 + images-contract；image-create 仍在 tool-dev）",
+      "version": "0.7.18"
+    },
+    {
+      "name": "core-memory",
+      "source": "./plugins/core-memory",
+      "description": "memory 實體 CRUD 封裝（memory-* 6 件 + memory-contract）",
+      "version": "0.2.26"
+    },
+    {
+      "name": "core-note",
+      "source": "./plugins/core-note",
+      "description": "note 實體 CRUD 與精煉封裝（note-* 7 件）",
+      "version": "0.9.19"
+    },
+    {
+      "name": "core-plugin",
+      "source": "./plugins/core-plugin",
+      "description": "plugin 實體 CRUD 封裝（plugin-* 6 件 + plugins-contract）",
+      "version": "0.3.9"
+    },
+    {
+      "name": "core-project",
+      "source": "./plugins/core-project",
+      "description": "project 實體 CRUD 封裝（project-* 8 件 + projects-contract）",
+      "version": "0.2.4"
+    },
+    {
+      "name": "core-repo",
+      "source": "./plugins/core-repo",
+      "description": "repo 實體 CRUD 封裝（repo-* 8 件 + repos-contract）",
+      "version": "0.2.19"
+    },
+    {
+      "name": "core-role-basic",
+      "source": "./plugins/core-role-basic",
+      "description": "基礎/跨球角色家族（agent-role-* 14 + workflow-role-{audit,orchestrator,research,strategy-tree} 4）",
+      "version": "0.10.19"
+    },
+    {
+      "name": "core-role-system",
+      "source": "./plugins/core-role-system",
+      "description": "系統球角色家族（agent-role-ss-* 16 + workflow-role-ss-build/dev 2）",
+      "version": "0.2.4"
+    },
+    {
+      "name": "core-role-thought",
+      "source": "./plugins/core-role-thought",
+      "description": "思維球角色家族（agent-role-{rel,space,time,val}-* 16 + ts-audit/research 2 + workflow-role-ts-* 6）",
+      "version": "0.2.6"
+    },
+    {
+      "name": "core-schedule",
+      "source": "./plugins/core-schedule",
+      "description": "schedule 實體 CRUD 封裝（schedule-* 7 件 + schedules-contract）",
+      "version": "0.4.26"
+    },
+    {
+      "name": "core-session",
+      "source": "./plugins/core-session",
+      "description": "session 實體 CRUD 與語意匯流排封裝（session-* 19 件 + sessions-contract + text-to-plain）",
+      "version": "0.19.88"
+    },
+    {
+      "name": "core-skill",
+      "source": "./plugins/core-skill",
+      "description": "skill 實體 CRUD 封裝（skill-* 10 件 + skills-contract）",
+      "version": "0.4.16"
+    },
+    {
+      "name": "core-task",
+      "source": "./plugins/core-task",
+      "description": "task 實體 CRUD 與執行入口封裝（task-* 8 件 + tasks-contract）",
+      "version": "0.5.49"
+    },
+    {
+      "name": "core-workflow",
+      "source": "./plugins/core-workflow",
+      "description": "workflow 實體 CRUD 封裝（workflow-* 9 件 + workflows-contract；workflow-role-* 角色實體另歸 core-role-*）",
+      "version": "0.2.10"
+    },
+    {
+      "name": "frappe-app",
+      "source": "./plugins/frappe-app",
+      "description": "Frappe app 實體生命週期封裝（scaffold/deploy/fork/merge/split 等）",
+      "version": "0.1.12"
+    },
+    {
+      "name": "frappe-feature",
+      "source": "./plugins/frappe-feature",
+      "description": "Frappe app 內功能元件開發／客製封裝（doctype/hook/page/report/script 等）",
+      "version": "0.1.8"
+    },
+    {
+      "name": "frappe-site",
+      "source": "./plugins/frappe-site",
+      "description": "Frappe 站台/環境建置與維運封裝（bench/site/翻譯/mcp 接線）",
+      "version": "0.2.7"
+    },
+    {
+      "name": "hermes",
+      "source": "./plugins/hermes",
+      "description": "Hermes Agent 部署與模型更新封裝",
+      "version": "0.2.4"
+    },
+    {
+      "name": "os-windows",
+      "source": "./plugins/os-windows",
+      "description": "Windows 平台技術棧封裝（heartbeat/windows-mcp）",
+      "version": "0.1.3"
+    },
+    {
+      "name": "tool-dev",
+      "source": "./plugins/tool-dev",
+      "description": "開發輔助工具封裝（同步/驗收/偵錯/清洗/生圖/抓取）",
+      "version": "0.6.26"
+    },
+    {
+      "name": "tool-git",
+      "source": "./plugins/tool-git",
+      "description": "repo/環境初始化與版控衛生工具封裝",
+      "version": "0.2.34"
+    },
+    {
+      "name": "tool-media",
+      "source": "./plugins/tool-media",
+      "description": "影音／語音工具封裝（video/tts/voice）",
+      "version": "0.22.18"
+    },
+    {
+      "name": "tool-note",
+      "source": "./plugins/tool-note",
+      "description": "note 實體周邊格式轉換工具封裝（from-*／to-*）",
+      "version": "0.8.11"
+    },
+    {
+      "name": "tool-office",
+      "source": "./plugins/tool-office",
+      "description": "辦公文書產出工具封裝（deck/sheet/latex/會議記錄/週報/docx 系列：docx-checkpoint-create／docx-revise／docx-finalize）",
+      "version": "0.6.45"
+    },
+    {
+      "name": "tool-persona",
+      "source": "./plugins/tool-persona",
+      "description": "persona 實體 CRUD 與角色扮演工具封裝",
+      "version": "0.4.25"
+    },
+    {
+      "name": "web",
+      "source": "./plugins/web",
+      "description": "Vue3 web 架構封裝（feature/component/schema/db model）",
+      "version": "0.1.5"
+    },
+    {
+      "name": "core-video",
+      "source": "./plugins/core-video",
+      "description": "videos 實體 CRUD 封裝（video-* 6 件 + videos-contract）",
+      "version": "0.22.20"
+    },
+    {
+      "name": "core-event",
+      "source": "./plugins/core-event",
+      "description": "event 實體 CRUD＋Google 日曆同步封裝（event-* 7 件 + events-contract）",
+      "version": "0.4.12"
+    },
+    {
+      "name": "connect-agent-cli",
+      "source": "./plugins/connect-agent-cli",
+      "description": "外部 AI 代理 CLI（agy／Gemini 4）委派接口封裝：多帳號、機敏防護、額度閘、job 檔",
+      "version": "0.3.17"
+    },
+    {
+      "name": "tool-accounts",
+      "source": "./plugins/tool-accounts",
+      "description": "一台機器多人憑證：帳號只看目錄（claude／agy／gh／gws），新機一次裝好、舊機稽核",
+      "version": "0.3.6"
+    }
+  ]
+}

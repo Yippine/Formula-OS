@@ -1,0 +1,21 @@
+# chat-template 機械規則（templates-contract SkillTemplateLaw）：對話輸出，無檔案
+id: chat
+title: session-mode 對話輸出（T4）
+audience: 使用者（終端）
+applies_to: []
+rules: {}
+inputs: [stdin]
+writer: null
+render: ai
+post: []
+# 標頭總表、組序與指標格式見 SKILL.md。
+variants:
+  develop: {}
+  solo: {}
+  discuss: {}
+  discuss-home: {}
+  expand: {}
+pinned: true
+iteration: converge
+status: active
+enforced_by: 各端 SKILL 收工句（PointerChatLaw）；版面無檔可 lint，text-to-template lint chat 可檢查一段輸出

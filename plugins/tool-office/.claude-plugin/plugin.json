@@ -1,0 +1,5 @@
+{
+  "name": "tool-office",
+  "description": "辦公文書產出工具封裝（deck/sheet/latex/會議記錄/週報/docx 系列：docx-checkpoint-create／docx-revise／docx-finalize）",
+  "version": "0.6.45"
+}

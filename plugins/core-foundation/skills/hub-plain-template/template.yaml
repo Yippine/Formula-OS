@@ -1,0 +1,44 @@
+# hub-plain-template 機械規則（templates-contract SkillTemplateLaw）；personal 與 work 同一份（FOS 管，人格不另設）；261112 r01 三型→五類；261113 五類→六類（待辦獨立、裁決改名待裁，兩字都認）
+id: hub-plain
+title: 中心白話（七類看板）
+audience: 使用者（時間很少、同時看很多卡）
+applies_to: ["**/.ai-core/sessions/*/turns/develop/*.plain.md"]
+when: {hub: true}
+rules:
+  forbid_re:
+    - '<span[^>]*style='
+    - '<font\b'
+    - '^##\s*(一句話|總結|摘要|重點|階段|進度|現況總覽|順帶|補充|備註)'
+    - '^## .*❓\s*問題'   # 261112 r01：中心白話「問題」改名「優化」（舊名一次退場；子卡白話照舊可用 ❓）
+  need_field:   # 六類 SSOT＝sessions-contract/scripts/hub_kinds.py（測試斷言同義）
+    - {block_re: '^## .*🔔\s*提醒', all: ['\*\*背景\*\*', '\*\*現況\*\*', '\*\*建議\*\*']}   # 261123 TypeFlowLaw：提醒三欄（舊：只現況）
+    - {block_re: '^## .*📣\s*通知', all: ['\*\*背景\*\*', '\*\*之前\*\*', '\*\*結果\*\*']}
+    - {block_re: '^## .*🔧\s*優化', all: ['\*\*背景\*\*', '\*\*現況\*\*', '\*\*建議\*\*'], any: ['\*\*觀察\*\*', '\*\*來源\*\*']}   # 261123 第二輪：優化來源二擇一——觀察帳第 3 次升級（**觀察**＝鍵＋第幾次）｜/task-run -w review 判可自主迭代的修正案（**來源**＝例 review {acs}/{turn}，無觀察次數）
+    - {block_re: '^## .*⚖️?\s*(?:裁決|待裁)\s*[：:]', all: ['\*\*背景\*\*', '\*\*現況\*\*', '\*\*建議\*\*']}
+    - {block_re: '^## .*(📌\s*待辦|待辦\s*[：:])', all: ['\*\*背景\*\*', '\*\*現況\*\*', '\*\*建議\*\*']}   # 261123 TypeFlowLaw：中心自寫待辦三欄（子卡原樣標頭 📌 要你做／⚠️ 要你決定由 hub_render 補位成三欄；手寫舊形照舊寬鬆，不擋）
+    - {block_re: '^## D\d+(\.\d+)?｜', all: ['\*\*背景\*\*', '\*\*建議\*\*']}
+    - {block_re: '^## .*👀\s*觀察', all: ['\*\*背景\*\*', '\*\*現況\*\*', '\*\*建議\*\*']}
+    - {block_re: '^## .*(🔔|📣|📌|⚖|⚠️|🔧|👀)', all: ['^<!--\s*src:\s*\S']}   # SrcPointerLaw（261113）：每則標題下一行 <!-- src: {acs} | {turn} | {item} -->（中心自己的寫 中心）；卷軸標頭據此標「（來自 …）」
+  order:   # 261123 TypeFlowLaw：自由格式最前（💬 對話直出／? 提問塊標題），其後六類
+    - {label: 自由格式, re: '^## (?:F[\d.]*\s*[｜|]\s*)?.*💬'}
+    - {label: 提醒, re: '^## .*🔔\s*提醒'}
+    - {label: 通知, re: '^## .*📣\s*通知'}
+    - {label: 待辦, re: '^## .*(📌\s*(?:要你做|待辦)|待辦\s*[：:])'}
+    - {label: 待裁, re: '^## .*(⚖️?\s*(?:裁決|待裁)\s*[：:]|⚠️\s*要你決定|📌\s*要你知悉)'}
+    - {label: 優化, re: '^## .*🔧\s*優化'}
+    - {label: 觀察, re: '^## .*👀\s*觀察'}
+hints:   # 句子層（不拒寫；261112 P3 把設計初版 \S 改成「不跨句」字元類，中英夾空白也認）：plain-write 逐行剝除（欄位行只剝命中片段）並回報 stripped；hub_intake 當分類提示、hub-turn ✂ 複核
+  - {label: 派送去向, re: ['已(派|轉交|委派)[^\n。；，]{0,12}(卡|開發端|討論端)', '交給[^\n。；，]{0,4}(開發端|討論端)']}
+  - {label: commit, re: ['commit[^\n。；，]{0,6}?\b[0-9a-f]{7,40}\b', '已\s*commit', '已(提交|推送)(到|至)?[^\n。；，]{0,12}(分支|dev|main|prod|repo)']}   # 261114 使用者回饋
+  - {label: 外掛更新, re: ['\d+\.\d+\.\d+\s*已?(發布|推)', '(已|尚未)(發布|更新)[^\n。；，]{0,6}(外掛|plugin)']}
+  - {label: 卡在誰, re: ['卡在[^\n。；，]{0,10}(窗|開發端|repo)', '(repo|窗)[^\n。；，]{0,6}(還沒|尚未)更新']}
+inputs: [acs, file, stdin]
+writer: session_views.py plain-write
+render: ai
+post: []
+flow: sessions-contract/references/plain-flow.formula.md   # CoverLaw：認領缺口、callback、落檔與回報（原 text-to-plain 本文）
+pinned: true
+iteration: converge
+status: active
+enforced_by: session_views.py plain-write（hub_plain_gate.py：rules 硬擋＋hints 剝除）＋h24（擋手寫）＋h23（提示）
+note: 句子層不顯示類別（派送去向／commit／外掛更新／卡在誰）不在本檔硬擋——只當 hub_intake.py 分類提示（逐行剝除＋hub-turn ✂ 複核），見 SKILL.md〈不顯示（兩層）〉

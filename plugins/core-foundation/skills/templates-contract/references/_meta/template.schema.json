@@ -1,0 +1,325 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fos:template@2",
+  "title": "文字模板機械規則 .claude/skills/{x}-template/template.yaml（templates-contract SkillTemplateLaw；r01 §2.1）",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "audience",
+    "applies_to",
+    "rules",
+    "inputs",
+    "iteration",
+    "status"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "globs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "when": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hub": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        }
+      }
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "head_re": {
+          "type": "string"
+        },
+        "need_any_re": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "need_all_re": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbid_re": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "script": {
+          "type": "string",
+          "minLength": 1
+        },
+        "need_field": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "block_re"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "block_re": {
+                "type": "string"
+              },
+              "all": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "any": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "line_fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "line_re",
+              "all"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "line_re": {
+                "type": "string"
+              },
+              "all": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "re"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "re": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "fm_required": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "formula": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "等於 {x}（skill 名去 -template）"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "audience": {
+      "type": "string",
+      "minLength": 1,
+      "description": "讀者宣告"
+    },
+    "applies_to": {
+      "$ref": "#/$defs/globs",
+      "description": "命中檔 glob；無檔（chat）＝[]"
+    },
+    "exclude": {
+      "$ref": "#/$defs/globs"
+    },
+    "when": {
+      "$ref": "#/$defs/when",
+      "description": "路徑以外的條件；UniquenessLaw 以 glob＋when 判唯一"
+    },
+    "rules": {
+      "$ref": "#/$defs/rules"
+    },
+    "slots": {
+      "type": "object",
+      "description": "骨架佔位 {名} 的樣本值（SkeletonLaw；沒列者以名稱本身代入）",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "no_skeleton": {
+      "type": "string",
+      "minLength": 4,
+      "description": "有規則但不放骨架的理由（豁免 U5）"
+    },
+    "hints": {
+      "type": "array",
+      "description": "句子層分類提示（不拒寫）：命中的行由寫入端剝除並回報、由下游（hub_intake／hub-turn ✂）複核；label＝不顯示類別",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "re"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "re": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "acs",
+          "file",
+          "stdin",
+          "turn"
+        ]
+      },
+      "minItems": 1
+    },
+    "writer": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "string",
+          "minLength": 1
+        }
+      ],
+      "description": "落檔程式；缺＝text-to-template 直接寫"
+    },
+    "render": {
+      "enum": [
+        "ai",
+        "script"
+      ]
+    },
+    "post": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "readable"
+        ]
+      }
+    },
+    "flow": {
+      "type": "string",
+      "description": "流程文件（{skill}/references/…，XpkgLocateLaw 定位）：ACS 取材、認領、落檔、回報等模板以外的步驟；text-to-template resolve 回 flow_path"
+    },
+    "variants": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "skeleton": {
+            "type": "string"
+          },
+          "when": {
+            "$ref": "#/$defs/when"
+          },
+          "applies_to": {
+            "$ref": "#/$defs/globs"
+          },
+          "rules": {
+            "$ref": "#/$defs/rules"
+          },
+          "note": {
+            "type": "string"
+          },
+          "exclude": {
+            "$ref": "#/$defs/globs",
+            "description": "與 base exclude 相加（不是取代）"
+          }
+        }
+      }
+    },
+    "supersedes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "過渡期：取代的舊 template-registry／人格模板 id（新規則優先）"
+    },
+    "exempt_mirror": {
+      "type": "boolean"
+    },
+    "pinned": {
+      "type": "boolean"
+    },
+    "h23": {
+      "type": "boolean",
+      "description": "false＝寫檔當下不提示（只在 --all 稽核出現）"
+    },
+    "iteration": {
+      "enum": [
+        "eternal",
+        "converge",
+        "static"
+      ]
+    },
+    "status": {
+      "enum": [
+        "active",
+        "planned",
+        "archived"
+      ]
+    },
+    "enforced_by": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    }
+  }
+}

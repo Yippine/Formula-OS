@@ -1,0 +1,46 @@
+id: turn-ledger
+title: turn-ledger
+desc: 帳本擁有者律原列
+purpose: 回答各輪對話何時留下了什麼紀錄；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/turn-ledger.jsonl'
+owner: persona:fos
+origin: package
+writer: h17_turn_ledger.py
+readers:
+- gap_ledger
+- h13_startup_check
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 90d, then: archive}
+status: active
+rotate:
+  max_bytes: 1MB
+legacy_path: '{state}/turn-ledger.jsonl*'
+legacy_format: jsonl
+legacy_owner: fos
+legacy_scope: fos
+stale_h: 72
+iteration: converge
+note: 帳本擁有者律原列
+legacy_readers:
+- gap_ledger
+- h13_startup_check
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: size:1MB
+updated: '2026-11-12T16:24:32+08:00'

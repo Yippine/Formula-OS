@@ -1,0 +1,44 @@
+id: hub-decisions
+title: hub-decisions
+desc: （已封存）中心裁決帳：兩中心從未產生實例，內容可由 turn 重算、與 session-decisions 重疊
+purpose: 讓每個記住你的偏好或狀態的檔有主人、有讀者、不重複
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/decisions.ndjson
+owner: persona:fos
+origin: package
+writer: decision_ledger.py
+readers:
+- session-hub-develop
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: archived
+rotate:
+  max_bytes: 4MB
+legacy_path: sessions/{hub.acs}/decisions.ndjson
+legacy_format: ndjson
+legacy_owner: persona:{hub.seats.develop}
+legacy_scope: per-hub
+iteration: converge
+note: 261115 i43 封存（i42 報告 §3：兩中心從沒產生過檔，內容可由 turn 重算，與 session-decisions 重疊 → 不算帳本）
+legacy_readers:
+- '{hub.seats.develop}'
+legacy_layer: user
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-15T20:00:00+08:00'
+class_scope:
+- hub

@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "template": "avatar",
+    "usage": "動漫角色/頭像（tag 系 prompt，Illustrious）",
+    "checkpoint": "Illustrious-XL-v1.0.safetensors",
+    "prompt_convention": "tag",
+    "inject_fields": {
+      "positive": "nodes.2.inputs.text（保留品質前綴 masterpiece, best quality, very aesthetic）",
+      "negative": "nodes.3.inputs.text（保留品質負向基底）",
+      "size": "nodes.4.inputs.width/height（1024x1024 或 832x1216 直式）",
+      "seed": "nodes.5.inputs.seed",
+      "batch": "nodes.4.inputs.batch_size"
+    },
+    "validated": "2026-07-07 real run PASS（i8_r05_p2-first-image.png）"
+  },
+  "prompt": {
+    "1": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": "Illustrious-XL-v1.0.safetensors"}},
+    "2": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["1", 1], "text": "masterpiece, best quality, very aesthetic, {POSITIVE_TAGS}"}},
+    "3": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["1", 1], "text": "worst quality, low quality, lowres, bad anatomy, bad hands, extra digits, watermark, signature, text, jpeg artifacts, {NEGATIVE_TAGS}"}},
+    "4": {"class_type": "EmptyLatentImage", "inputs": {"width": 1024, "height": 1024, "batch_size": 1}},
+    "5": {"class_type": "KSampler", "inputs": {"model": ["1", 0], "positive": ["2", 0], "negative": ["3", 0], "latent_image": ["4", 0], "seed": 0, "steps": 28, "cfg": 6.5, "sampler_name": "euler_ancestral", "scheduler": "normal", "denoise": 1.0}},
+    "6": {"class_type": "VAEDecode", "inputs": {"samples": ["5", 0], "vae": ["1", 2]}},
+    "7": {"class_type": "SaveImage", "inputs": {"images": ["6", 0], "filename_prefix": "image-create_avatar"}}
+  }
+}

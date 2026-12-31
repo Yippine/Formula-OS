@@ -1,0 +1,13 @@
+{
+  "description": "i30.P2 entity-scoped：repo 域 hook（h15 PreToolUse(Bash) Repo Clone Gate，隨 core-repo 帶走）。無共用 lib 依賴（無 import aicore_paths），無需跨 plugin bootstrap。",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h15_repo_clone_gate.py\"" }
+        ]
+      }
+    ]
+  }
+}

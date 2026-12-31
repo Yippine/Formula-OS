@@ -1,0 +1,18 @@
+# daily-review-template 機械規則（templates-contract SkillTemplateLaw）：兩中心變體寫在同一份，取代人格同名覆蓋
+id: daily-review
+title: 中心早上計畫覆盤
+audience: 使用者
+applies_to: ["**/.ai-core/sessions/*/daily-review/*.md"]
+rules:
+  need_all_re: ['^## 一、昨天', '^## 三、今天主線三件', '^## 五、今晚守門']
+inputs: [acs]
+writer: self-management-contract/scripts/daily_plan.py
+render: script
+post: [readable]
+variants:
+  personal: {skeleton: references/personal.md, note: 100 分以上照原深度；主線只排先後、只提醒不硬擋}
+  work: {skeleton: references/work.md, note: 達標就交付；DeadlineFirst 依期限排}
+supersedes: [daily-review-personal, daily-review-work]
+iteration: converge
+status: active
+enforced_by: daily_plan.py（261112 P5 起讀本模板 variants；人格模板子目錄已封存）＋h23（提示）

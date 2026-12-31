@@ -1,0 +1,5 @@
+{
+  "name": "connect-gws",
+  "description": "Google Workspace（Chat/Drive）外部服務接口封裝",
+  "version": "0.2.7"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "core-schedule",
+  "description": "schedule 期程實體（schedule-* 7 件＋schedules-contract）＋ schedule-os OS 排程實體（6 件＋schedule-os-contract）",
+  "version": "0.4.26"
+}

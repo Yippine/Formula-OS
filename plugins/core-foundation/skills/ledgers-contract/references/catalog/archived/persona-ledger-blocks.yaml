@@ -1,0 +1,37 @@
+id: persona-ledger-blocks
+title: persona-ledger-blocks
+desc: 每人格的帳本塊，自動探索 ledgers/*.md、不寫死塊名
+purpose: 讓每個記住你的偏好或狀態的檔有主人、有讀者、不重複
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: persona_ledger.py
+readers:
+- persona-read
+- persona_ledger.py
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+retention: forever
+status: active
+limits:
+  budget_chars: null
+  max_items: 50
+legacy_path: personas/*/ledgers/*.md
+legacy_format: md
+legacy_owner: persona:*
+legacy_scope: fos
+iteration: converge
+note: 每人格的帳本塊，自動探索 ledgers/*.md、不寫死塊名（261112 個人中心交辦 117：中心人格 character／mainline／discipline＋rules（規則，人格檔只留 δ 骨架）＋lessons（做事教訓，每條帶使用者原話出處、不 expire-oldest；h34 注入 discipline＋lessons）；使用者人格 ray：user；一中心一人格，座位只是分支）（md＋frontmatter：id／desc／pinned／limit_chars／edit 或 edit_map）；版本＝CHANGELOG 操作序號；M4 起 persona_pack 組包
+updated: '2026-11-12T16:19:45+08:00'

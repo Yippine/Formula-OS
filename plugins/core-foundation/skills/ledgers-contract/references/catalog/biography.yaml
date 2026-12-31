@@ -1,0 +1,38 @@
+id: biography
+title: 自傳
+desc: 人格成長經歷的長文現值
+purpose: 回答人格的成長經歷現在寫成什麼樣；狀態帳，覆寫現值
+kind: state
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ai-core-dream
+readers:
+- persona_pack
+- ai-core-dream
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+retention: forever
+status: active
+limits:
+  budget_chars: null
+  max_items: 50
+core: true
+class_scope:
+- hub
+- fos
+legacy_path: self/BIOGRAPHY.md
+iteration: converge
+updated: '2026-11-11T21:42:16+08:00'

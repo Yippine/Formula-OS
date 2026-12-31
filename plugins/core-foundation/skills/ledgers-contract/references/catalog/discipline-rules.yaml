@@ -1,0 +1,87 @@
+id: discipline-rules
+title: 管教守門
+desc: 本中心守門規則：時段守門與全域通道預設（情境→做法）；h34 每窗注入
+purpose: 回答本中心遇到什麼情境該怎麼守門、預設怎麼做；規則帳，情境→做法
+kind: rule
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: persona_ledger.py
+readers:
+- persona_ledger.py
+- h34_on_track_guard
+- persona-read
+- ledger-read
+audience: all
+edit: ref
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+  required:
+  - id
+  - section
+  - when
+  - text
+  properties:
+    id:
+      type: string
+      pattern: ^[^\]\n]+$
+    section:
+      type: string
+      pattern: ^\S+$
+    when:
+      type: string
+    text:
+      type: string
+    since:
+      type: string
+    until:
+      type: string
+    valid_to:
+      type: string
+    ref:
+      type: string
+    quote:
+      type: string
+    src:
+      type: string
+    hub_of_ref:
+      type: string
+    status:
+      type: string
+      enum:
+      - active
+      - superseded
+      - deprecated
+    superseded_by:
+      type: string
+retention: forever
+status: active
+limits:
+  budget_chars: 500
+  max_items: 12
+class_scope:
+- hub
+layout:
+  sections:
+  - guards
+  - everywhere
+  pinned: true
+  id_prefix:
+    guards: G
+    everywhere: E
+  edit_map:
+    guards: ref
+    everywhere: ref
+note: 自 discipline 拆出（KindLaw 一本一類）：guards＝時段守門、everywhere＝全域預設；條目 when→text(then)，原話與日期留 CHANGELOG
+iteration: converge
+updated: '2026-11-29T20:00:00+08:00'

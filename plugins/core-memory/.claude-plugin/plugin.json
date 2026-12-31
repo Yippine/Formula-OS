@@ -1,0 +1,5 @@
+{
+  "name": "core-memory",
+  "description": "memory 實體 CRUD 封裝（memory-* 6 件 + memory-contract）",
+  "version": "0.2.26"
+}

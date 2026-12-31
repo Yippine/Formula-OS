@@ -1,0 +1,27 @@
+{
+  "goal": "",
+  "tiers": [],
+  "offtrack": {
+    "name": "雜項",
+    "note": "",
+    "keywords": [],
+    "amplifiers": [],
+    "exempt_keywords": []
+  },
+  "must_do": "",
+  "keywords": [],
+  "repos": [],
+  "quality": "",
+  "duty": "",
+  "levels": {},
+  "guards": [],
+  "policy": {
+    "bar": 100,
+    "complete_to": null,
+    "offtrack_action": "remind",
+    "coach_line": "",
+    "entry_note": "",
+    "exempt_hubs": [],
+    "dispatch_note": null
+  }
+}

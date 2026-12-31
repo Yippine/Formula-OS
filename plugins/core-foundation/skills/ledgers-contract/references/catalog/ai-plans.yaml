@@ -1,0 +1,58 @@
+id: ai-plans
+title: AI 方案帳本
+desc: 每一家 AI 工具現在訂哪個方案、月費多少、每週額度要照多快的速度花
+purpose: 回答三家各付多少錢、額度照幾美元方案的速度用；狀態帳，覆寫現值，改方案就改這裡
+tags: [quota, plan]
+kind: state
+shape: config
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:ray
+origin: package
+writer: ledger_store.py
+readers:
+- quota_pace.py
+- quota_guard.py
+- ledger-read
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+  additionalProperties: false
+  properties:
+    only_account:
+      type: string
+      pattern: '^[A-Za-z0-9_-]+$'
+    claude: &plan
+      type: object
+      required: [usd, source]
+      properties:
+        usd:
+          type: number
+          minimum: 0
+        pace_as_usd:
+          type: number
+          minimum: 0
+        source:
+          enum: [user, server]
+        quote:
+          type: string
+        ref:
+          type: string
+        since:
+          type: string
+    codex: *plan
+    agy: *plan
+retention: forever
+status: active
+iteration: converge
+note: 261226：usd＝月費；pace_as_usd＝照幾美元方案的速度花，省略＝同 usd；source=user 是使用者告知、server 是服務端查到；方案之間的額度倍率不是使用者設定，放 statusline-sync/references/plan-multipliers.json；政策見 statusline-sync QuotaPaceLaw
+updated: '2026-12-26T22:50:00+08:00'

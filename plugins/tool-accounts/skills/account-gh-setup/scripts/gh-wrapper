@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# gh 帳號路由 wrapper（AccountDirLaw；SSOT＝account-gh-setup，安裝於 ~/.local/bin/gh，勿手改）
+# 優先序：GH_CONFIG_DIR 明設 > GH_ACCOUNT／ACCT > ~/.account-routes（acct-route）> 拒跑（不再退回 ~/.config/gh）
+# 例外：gh auth git-credential（git 憑證 helper）目錄外安靜 exit 1，不印錯誤以免弄壞 git
+self=$(readlink -f -- "${BASH_SOURCE[0]}")
+real=""
+IFS=: read -ra _dirs <<< "${PATH:-}"
+for d in "${_dirs[@]}"; do
+  [ -n "$d" ] && [ -f "$d/gh" ] && [ -x "$d/gh" ] || continue
+  [ "$(readlink -f -- "$d/gh")" = "$self" ] && continue
+  real="$d/gh"; break
+done
+if [ -z "$real" ]; then
+  echo "gh（account-route）：PATH 上找不到 wrapper 以外的 gh 執行檔" >&2
+  exit 127
+fi
+
+if [ -z "${GH_CONFIG_DIR:-}" ]; then
+  acct=$(ACCT="${GH_ACCOUNT:-${ACCT:-}}" "$HOME/.local/libexec/account-route/acct-route" 2>/dev/null) || acct=""
+  if [ -z "$acct" ]; then
+    [ "${1:-}" = auth ] && [ "${2:-}" = git-credential ] && exit 1
+    echo "✋ gh：$PWD 不在任何帳號目錄（~/.account-routes），不設預設帳號 → 不執行。請 cd 進帳號目錄，或 gh-<名>／GH_ACCOUNT=<名>／ACCT=<名> gh。" >&2
+    exit 3
+  fi
+  export GH_CONFIG_DIR="$HOME/.gh-accounts/$acct"
+fi
+exec "$real" "$@"

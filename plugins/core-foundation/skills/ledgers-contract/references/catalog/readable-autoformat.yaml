@@ -1,0 +1,29 @@
+id: readable-autoformat
+title: 易讀自動排版設定
+desc: 易讀自動排版設定：是否啟用與防抖毫秒
+purpose: 回答「現在是什麼」：易讀自動排版設定：是否啟用與防抖毫秒
+shape: config
+format: json
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ledger-update
+readers:
+- text-to-readable
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+format_reason: 既有設定檔格式由讀取腳本固定，維持原格式
+updated: '2026-11-29T20:14:58+08:00'
+kind: state

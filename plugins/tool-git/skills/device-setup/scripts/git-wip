@@ -1,0 +1,54 @@
+#!/bin/sh
+# git-wip: WIP commit with auto-incremented version number
+# Usage: git wip [description]
+#   git wip              → "v1"
+#   git wip fix bug      → "v1 fix bug"
+
+# Find main branch (main or master)
+main_br=""
+for b in main master; do
+  if git show-ref --verify --quiet "refs/heads/$b"; then
+    main_br="$b"
+    break
+  fi
+done
+main_br="${main_br:-main}"
+
+# Find where current branch diverged from main
+# Then look only at commits on THIS branch (--first-parent avoids merged-in branches)
+base=$(git merge-base HEAD "$main_br" 2>/dev/null)
+if [ -n "$base" ]; then
+  last_v=$(git log --first-parent "$base..HEAD" --pretty=%s 2>/dev/null \
+    | grep -oE '^v[0-9]+' \
+    | grep -oE '[0-9]+' \
+    | sort -rn \
+    | head -1)
+else
+  # Fallback: no main branch found, scan recent commits
+  last_v=$(git log --pretty=%s 2>/dev/null \
+    | grep -oE '^v[0-9]+' \
+    | grep -oE '[0-9]+' \
+    | sort -rn \
+    | head -1)
+fi
+n=$(( ${last_v:-0} + 1 ))
+
+# Build commit message
+if [ $# -gt 0 ]; then
+  msg="v${n} $*"
+else
+  msg="v${n}"
+fi
+
+# Smart staging:
+#   - If files already staged (green): commit only those
+#   - If nothing staged (all red):     add everything then commit
+staged=$(git diff --cached --name-only 2>/dev/null)
+if [ -n "$staged" ]; then
+  git commit -m "$msg"
+else
+  git add .
+  git commit -m "$msg"
+fi
+
+git ov

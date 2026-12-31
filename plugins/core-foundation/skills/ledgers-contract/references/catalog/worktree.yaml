@@ -1,0 +1,85 @@
+id: worktree
+title: AI 自建 worktree／分支帳本
+desc: AI 自建 worktree／分支所有權、用途與回收狀態
+purpose: 回答 AI 自建 worktree 與分支現在歸誰、用途與狀態；狀態帳，覆寫現值
+kind: state
+shape: state
+format: yaml
+version: 1.2.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{repo}.{ext}'
+owner: persona:fos
+origin: package
+writer: worktree_ledger
+readers:
+- worktree-ledger
+- branch_reap
+- session-develop
+- git-commit
+- session-next
+- ledger-read
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+  required:
+  - id
+  - status
+  properties:
+    id:
+      type: string
+      pattern: ^[^\]\n]+$
+    branch:
+      type: string
+    worktree:
+      type: string
+    owner_acs:
+      type: string
+    creator_acs:
+      type: string
+    purpose:
+      type: string
+    status:
+      enum:
+      - keep
+      - reap
+      - released
+      - rejected
+      - abandoned
+      - archived
+    discard_tip:
+      type: string
+      pattern: '^(?:[0-9a-f]{40}|[0-9a-f]{64})$'
+    tag:
+      type: string
+    archived_at:
+      type: string
+    ccs:
+      type: string
+    source:
+      enum:
+      - manual
+      - auto
+      - migrated
+    note:
+      type: string
+    ref:
+      type: string
+    since:
+      type: string
+    until:
+      type: string
+retention: forever
+limits:
+  budget_chars: null
+  max_items: 300
+status: active
+iteration: converge
+note: 261127（卡 kc-branch-convergence）：一 repo 一本，實例 personas/fos/ledgers/worktree.{repo}.yaml（{repo}＝主工作目錄資料夾名；回收屬 FOS 機制故落 fos，寫入 --by mech:worktree_ledger）；id＝分支名（detached 工作目錄＝wt:{目錄名}）；status keep＝擁有 ACS 暫停中之後再用（branch_reap 恆不動＋git worktree lock --reason acs:{acs}）｜reap＝照回收器規則判｜released＝擁有者交回｜archived＝回收器已打 archive/ 標籤收掉（tag＝標籤名、archived_at＝收掉時間；進場可復活、squash-release 到期清除）；source auto＝回收器補登（owner 未知）、migrated＝自 git config branch.{b}.reaphold 遷入；since＝建立時間（引擎蓋）；政策見 worktree-ledger skill
+updated: '2026-11-27T13:00:00+08:00'

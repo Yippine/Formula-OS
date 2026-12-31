@@ -1,0 +1,75 @@
+id: quota-mode
+title: 額度臨時帳本
+desc: 額度現在怎麼管、哪些卡暫停到何時；到期自動失效
+purpose: 回答 Claude 額度此刻要趕快用掉、省著用還是平均用、哪些卡先停、停到何時；狀態帳，覆寫現值，過了 until 就不算數
+tags: [quota, pause, hub, monitor]
+kind: state
+shape: state
+format: json
+format_reason: supervise.py、claim_watch.py 以標準庫直接讀，免跨包匯入帳本引擎
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: quota_guard
+readers:
+- statusline-sync
+- monitor-contract
+- sessions-contract
+- ledger-read
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+  required: [id, until, quote]
+  properties:
+    only_account:
+      type: string
+      pattern: '^[A-Za-z0-9_-]+$'
+    id:
+      type: string
+      pattern: ^(mode|pause:.+)$
+    mode:
+      enum: [burn, save, even]
+    until:
+      type: number
+    quote:
+      type: string
+      minLength: 1
+    ref:
+      type: string
+    five_hour:
+      type: array
+    seven_day:
+      type: array
+    last:
+      type: array
+    daily:
+      type: number
+    caps:
+      type: object
+    reserve:
+      type: object
+    prefer:
+      type: array
+    wait:
+      type: array
+    since:
+      type: string
+    updated:
+      type: string
+retention: forever
+limits:
+  budget_chars: null
+  max_items: 50
+status: active
+iteration: converge
+note: 261224：額度怎麼管隨時間場合浮動，只能是臨時帳本、不寫成規則；mode 一筆（burn＝趕快用掉、save＝省著用、even＝平均用），pause:{卡} 每張停住的卡一筆；until＝epoch 秒；政策見 statusline-sync QuotaGuardLaw
+updated: '2026-12-26T22:50:00+08:00'

@@ -1,0 +1,28 @@
+# hub-turn-template 機械規則（templates-contract SkillTemplateLaw）
+id: hub-turn
+title: 中心開發端 turn
+audience: 中心討論端（腳本＋低階模型）
+applies_to: ["**/.ai-core/sessions/*/turns/develop/[0-9][0-9][0-9]-ai.md"]
+when: {hub: true}
+rules:
+  head_re: '^⟨develop\|[^|⟩\s]+\|[0-9a-f]{8}⟩'
+  need_any_re: ['^(Q\d+\s|⊢\s)', '^N\s', '^✂\s']
+  forbid_re: ['^#{1,6}\s', '^⊢\s*問題\s']   # 261112 r01：⊢ 問題 改名 ⊢ 優化（舊名一次退場）
+  line_fields:   # 六類行型（SSOT＝sessions-contract/scripts/hub_kinds.py；待辦行 ⊢ 你／⊢ 待辦 搬子卡原文、不設欄）
+    - {line_re: '^⊢\s*提醒\s', all: ['背景：', '現況：', '建議：']}
+    - {line_re: '^N\s', all: ['背景：', '之前：', '結果：']}
+    - {line_re: '^⊢\s*優化\s', all: ['背景：', '現況：', '建議：']}
+    - {line_re: '^⊢\s*裁決\s', all: ['背景：', '現況：', '建議：']}   # 舊行型照收
+    - {line_re: '^⊢\s*待裁\s+\d{6}-(?:\d{6}-)?', all: ['背景：', '現況：', '建議：']}   # 中心自判（帶 D 編號者＝子卡 D 塊原樣，不在此列）
+    - {line_re: '^⊢\s*觀察\s', all: ['鍵：', '背景：', '現況：', '建議：']}
+slots: {ccs8: 5539805d}
+inputs: [acs, file, stdin]
+writer: session_views.py turn-write
+render: ai
+post: []
+supersedes: [t1-develop-turn]
+exempt_mirror: true
+pinned: true
+iteration: eternal
+status: active
+enforced_by: session_views.py turn-write（t1_lint 拒寫；261112 P3 起 N／✂ 行型算內容行；261113 SrcLineGate 中心每行缺來源拒寫＝hub_plain_gate.turn_src_gate）＋h23（提示）

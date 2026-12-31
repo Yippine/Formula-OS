@@ -1,0 +1,7 @@
+# venv：uv venv ~/.cache/venvs/fos-audio && uv pip install -p ~/.cache/venvs/fos-audio/bin/python -r requirements.txt
+# 另需系統 ffmpeg（含 loudnorm）
+librosa>=0.10
+numpy
+scipy
+soundfile
+requests

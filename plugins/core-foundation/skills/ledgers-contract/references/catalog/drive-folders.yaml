@@ -1,0 +1,39 @@
+id: drive-folders
+title: drive-folders
+desc: 狀態型註冊表
+purpose: 回答各雲端資料夾現在登記在哪；狀態帳，覆寫現值
+kind: state
+shape: snapshot
+format: json
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: drive_upload.py
+readers:
+- drive-upload
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+legacy_path: personas/fos/ledgers/drive-folders.ledger.json
+legacy_format: json
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+note: 狀態型註冊表（資料夾 id 對照），非時序；h29 呼叫 drive_upload 寫入
+legacy_readers:
+- drive-upload
+legacy_layer: fos
+legacy_extra:
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

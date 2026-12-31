@@ -1,0 +1,51 @@
+id: daily-plan
+title: daily-plan
+desc: DailyReviewLaw
+purpose: 回答每日計畫與覆盤何時記了什麼；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/daily-plan.ndjson
+owner: persona:fos
+origin: package
+writer: daily_plan.py
+readers:
+- h34_on_track_guard
+- daily-plan-ledger
+- session-hub-develop
+- session-hub-discuss
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 365d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: sessions/{hub.acs}/daily-plan.ndjson
+legacy_format: ndjson
+legacy_owner: persona:{hub.seats.develop}
+legacy_scope: per-hub
+stale_h: 30.0
+iteration: converge
+note: DailyReviewLaw早上計畫覆盤＋當日守門；封包 plan{date,hub,review,items,guards,ts}｜done{date,hub,id,ts}｜review{date,hub,trigger,ref,writes[],ts}（hub-review 收尾登記，不另立覆盤帳本型別）；ref 指回出處不存原文
+legacy_readers:
+- h34_on_track_guard
+- '{hub.seats.develop}'
+- '{hub.seats.discuss}'
+legacy_layer: user
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-15T20:00:00+08:00'
+class_scope:
+- hub

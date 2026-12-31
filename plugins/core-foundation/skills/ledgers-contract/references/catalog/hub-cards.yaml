@@ -1,0 +1,39 @@
+id: hub-cards
+title: hub-cards
+desc: hub 卡帳：各卡 ACS／Task／Scroll 欄、卡序、精力、釘選
+purpose: 回答各中心卡片的欄位、卡序、精力與釘選現況；狀態帳，覆寫現值
+tags: [hub, card, session]
+kind: state
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: session
+naming: sessions/hub-cards-{hub}.yaml
+owner: persona:fos
+origin: package
+writer: sv_cards_write.py
+readers:
+- hub-cards-ledger
+- hub-ledger
+- card_rank
+- card_merge
+- hub_layout
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+limits:
+  budget_chars: null
+  max_items: 300
+legacy_path: sessions/session-cards-*.yaml
+iteration: converge
+note: 系統 hub 卡檔＝sessions/hub-cards.yaml（孤兒卡，hub_ledger.py sweep-orphans）；一中心一份（不在單一 ACS 目錄下）；寫入恆經 sv_cards_write 行級最小 patch（保留註解與縮排），政策＝hub-cards-ledger
+updated: '2026-11-15T22:00:00+08:00'

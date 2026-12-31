@@ -1,0 +1,45 @@
+id: autodecide
+title: autodecide
+desc: 使用者裁決
+purpose: 回答使用者何時裁決了什麼，供自動裁決參照；流水帳，只追加，永久留存
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:ray
+origin: package
+writer: decision_ledger.py
+readers:
+- AutoDecide
+- session-hub-develop
+audience: user-hubs
+edit: free
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: config/autodecide.ndjson
+legacy_format: ndjson
+legacy_owner: persona:ray
+legacy_scope: shared
+iteration: converge
+note: 使用者裁決（價值排序）
+legacy_readers:
+- AutoDecide
+- session-hub-develop
+legacy_layer: user
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

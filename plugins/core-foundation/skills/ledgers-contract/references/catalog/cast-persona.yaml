@@ -1,0 +1,85 @@
+id: cast-persona
+title: 主持人與 UU 個性特色
+desc: 拍片角色的個性特色與分頻道互動模式：核心個性、特色梗、各頻道兩人怎麼互動、好壞案例；寫講稿與企劃前先讀
+purpose: 回答主持人與 UU 的個性及分頻道互動模式；狀態帳，覆寫現值
+kind: state
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ledger-update
+readers:
+- video-script-template
+- video-plan
+- video-shot-template
+- teach-style
+- ledger-read
+audience: all
+edit: ref
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+  required:
+  - id
+  - section
+  - text
+  properties:
+    id:
+      type: string
+      pattern: ^[^\]\n]+$
+    section:
+      enum:
+      - core
+      - trait
+      - channel
+      - case
+    part:
+      type: string
+      maxLength: 16
+    channel:
+      enum:
+      - ai-brain
+      - mind-science
+      - all
+    text:
+      type: string
+    avoid:
+      type: string
+    since:
+      type: string
+    until:
+      type: string
+    ref:
+      type: string
+    quote:
+      type: string
+retention: forever
+limits:
+  budget_chars: null
+  max_items: 60
+status: active
+class_scope:
+- play
+layout:
+  sections:
+  - core
+  - trait
+  - channel
+  - case
+  pinned: false
+  id_prefix:
+    core: C
+    trait: T
+    channel: M
+    case: E
+note: 261123（ACS 261105-222832 turn 906 使用者回饋）建；core＝核心個性一句、trait＝特色梗（part＝面向）、channel＝分頻道互動模式（channel＝ai-brain／mind-science／all）、case＝好壞片例（text＝片 slug＋哪段、avoid＝不要再這樣）；語氣句式仍在人格檔本體、外型在 cast-look；讀者＝video-script-template 規則 5、video-plan Step 3
+iteration: eternal
+updated: '2026-11-23T20:00:00+08:00'

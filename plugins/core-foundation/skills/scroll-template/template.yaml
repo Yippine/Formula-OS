@@ -1,0 +1,16 @@
+# scroll-template 機械規則（templates-contract SkillTemplateLaw）：只管版面，不管內容；261115 中心卷軸拆出 hub-scroll-template，本檔只管一般卡
+id: scroll
+title: 一般卡卷軸版面
+audience: 使用者（在編輯器裡讀＋回覆）
+applies_to: ["**/.ai-core/sessions/*/SCROLL.md"]
+when: {hub: false}
+rules: {}
+inputs: [acs]
+writer: session_views.py scroll render|rebuild
+render: script
+post: [readable]
+note: 新舊單位標頭並存（新 `[{acs} | {turn} | {item}](…)`、前一版 uid 行＋路徑行、舊 `` `uid` ｜ [`路徑`](…) ``），由 scroll_model.match_head 三式雙認、tests/test_scroll_real_regress.py 對全部真卷軸守住；不設逐區塊首行 regex——plain 本文自帶 `---` 分隔線與使用者總回覆，逐區塊規則必誤報（261112 P2 實測 62 份 236 處）
+pinned: true
+iteration: converge
+status: active
+enforced_by: 卷軸引擎（scroll_model）＋h18（擋手改）＋h23（提示）

@@ -1,0 +1,42 @@
+id: card-rank-log
+title: card-rank-log
+desc: session 帳：card_rank.py 寫、card_rank 讀
+purpose: 回答卡片排序何時被算過、結果如何；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/card-rank.log.ndjson
+owner: persona:fos
+origin: package
+writer: card_rank.py
+readers:
+- card_rank
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 90d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: sessions/*/card-rank.log.ndjson
+legacy_format: ndjson
+legacy_owner: session
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- card_rank
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

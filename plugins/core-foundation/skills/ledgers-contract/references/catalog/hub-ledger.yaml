@@ -1,0 +1,37 @@
+id: hub-ledger
+title: hub-ledger
+desc: hub 帳本：有哪些 hub（系統 hub＋使用者 hub）、各自卡檔、中心 ACS、接管、收錄規則
+purpose: 回答有哪些中心、各自卡檔與中心 ACS 現況；狀態帳，覆寫現值
+tags: [hub, ledger, session]
+kind: state
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: session
+naming: sessions/hub-ledger.yaml
+owner: persona:fos
+origin: package
+writer: hub_ledger.py
+readers:
+- hub-ledger
+- persona_paths
+- hub_route
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+limits:
+  budget_chars: null
+  max_items: 50
+legacy_path: config/hubs/*.json
+iteration: converge
+note: 全域一份（不屬任一中心或 ACS；PlaceLaw 例外同 hub-cards）；系統 hub 恆在不可刪改名；人格／座位欄不在此（留中心卡）；寫入恆經 hub_ledger.py
+updated: '2026-11-15T22:00:00+08:00'

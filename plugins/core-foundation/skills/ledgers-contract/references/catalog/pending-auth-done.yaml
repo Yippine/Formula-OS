@@ -1,0 +1,38 @@
+id: pending-auth-done
+title: 已批准的待授權項稽核檔
+desc: 待授權項批准後移到這裡，附批准時間與產出的指令檔
+purpose: 永久：稽核軌跡；回答哪些待授權項何時被批准、產到哪個指令檔；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/pending-auth.done.jsonl'
+owner: persona:fos
+origin: package
+writer: pending_auth.py
+readers:
+- human
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+iteration: converge
+note: approve 時從 pending-auth 移入，不重列；目前沒有程式讀回，只供人工稽核
+legacy_path: '{state}/pending-auth.done.jsonl'
+legacy_format: jsonl
+legacy_owner: fos
+legacy_scope: fos
+legacy_layer: fos
+updated: '2026-12-26T16:15:00+08:00'

@@ -1,0 +1,42 @@
+id: plugin-version-ledger
+title: plugin-version-ledger
+desc: fos 帳：fos_version.py 寫、formula-os-release 讀
+purpose: 永久：稽核軌跡，FOS 版本帳需永久可查；回答 FOS 何時升了哪個版本；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: fos_version.py
+readers:
+- formula-os-release
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: plugins/*/references/version-ledger.ndjson
+legacy_format: ndjson
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- formula-os-release
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

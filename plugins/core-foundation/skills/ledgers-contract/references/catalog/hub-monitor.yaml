@@ -1,0 +1,41 @@
+id: hub-monitor
+title: hub-monitor
+desc: 中心監看帳本：各卡執行目標狀態（唯一正本）、額度、轉態史與監看鏡像
+purpose: 回答各中心每張卡的執行目標現在什麼狀態、額度剩多少、誰掛了哪些監看；狀態帳，覆寫現值，結束即封存。位置＝中心卡檔旁優先，只有舊址 sessions/ 有檔時退回舊址（naming 欄記舊址樣式供索引比對）
+tags: [hub, goal, monitor, session]
+kind: state
+shape: state
+format: json
+format_reason: goal_ledger.py 持鎖高頻寫的單一 JSON 現值檔；人看 hub cards 的 Goal 欄，不直接讀本檔
+version: 1.0.0
+instance_of: session
+naming: sessions/hub-monitor-{hub}.json
+owner: persona:fos
+origin: package
+writer: goal_ledger.py
+readers:
+- session-hub-develop
+- sessions-contract
+- monitor-contract
+- goal-ledger
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: none
+fields:
+  type: object
+  required: [version, hub, entries, archived]
+retention: forever
+status: active
+limits:
+  budget_chars: null
+  max_items: 300
+iteration: converge
+note: 261130 GoalLedgerLaw：一中心一份（與 hub-cards-{hub}.yaml 同目錄同 hub 名），中心開發端維護；entries[{repo}:{acs}]{goal,state,kind,source,budget{estimate,granted,used},goal_log,history,links,monitors}，頂層 standing[] 常設卡；目標一結束（達成／不加開／停窗／被取代）同輪移 archived[]（261223 GoalArchiveLaw；Archive≠Delete）；六原子入口＝goal-ledger skill；細則＝sessions-contract/references/goal-ledger.formula.md
+updated: '2026-11-30T12:00:00+08:00'
+class_scope:
+- hub

@@ -1,0 +1,5 @@
+{
+  "name": "hermes",
+  "description": "Hermes Agent 部署與模型更新封裝",
+  "version": "0.2.4"
+}

@@ -1,0 +1,16 @@
+# hub-scroll-template 機械規則（templates-contract SkillTemplateLaw）：中心卷軸版面；261115 自 scroll-template 的 hub 變體拆出（規則逐字搬移）
+id: hub-scroll
+title: 中心卷軸版面
+audience: 使用者（在編輯器裡讀＋回覆，同時看很多卡）
+applies_to: ["**/.ai-core/sessions/*/SCROLL.md"]
+when: {hub: true}
+rules:
+  head_re: '^# 各卡最新進度$'
+inputs: [acs]
+writer: session_views.py scroll hub|render|rebuild
+render: script
+post: [readable]
+pinned: true
+iteration: converge
+status: active
+enforced_by: 卷軸引擎（scroll_hub／scroll_model）＋h18（擋手改）＋h23（提示）

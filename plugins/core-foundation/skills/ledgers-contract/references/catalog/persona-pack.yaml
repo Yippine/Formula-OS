@@ -1,0 +1,39 @@
+id: persona-pack
+title: persona-pack
+desc: 組包快取 {sha_eff, chars, blocks, next_expiry, updated}
+purpose: 回答人格組包的快取現在是什麼；狀態帳，覆寫現值
+kind: state
+shape: snapshot
+format: json
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: persona_ledger.py
+readers:
+- persona_ledger.py
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+legacy_path: personas/*/PACK.json
+legacy_format: json
+legacy_owner: persona:*
+legacy_scope: fos
+iteration: converge
+note: 組包快取 {sha_eff, chars, blocks, next_expiry, updated}；gitignored；M4 起 h34 比對 sha_eff
+legacy_readers:
+- persona_ledger.py
+legacy_layer: fos
+legacy_extra:
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

@@ -1,0 +1,40 @@
+{
+  "_doc": "agy-delegate provider 宣告（provider-as-JSON 設計借 pal-mcp-server clink，Apache-2.0；見 ../third-party-notice.md）。agy_delegate.py 只讀本檔決定指令與旗標，不寫死。",
+  "persona": "fos",
+  "driver": "agy",
+  "bin": "agy",
+  "print_args": ["-p", "{prompt}", "--output-format", "json"],
+  "stdin": "devnull",
+  "model_flag": "--model",
+  "mode_flag": "--mode",
+  "modes": {"plan": "plan", "edit": "accept-edits"},
+  "settings_flag": "--settings",
+  "add_dir_flag": "--add-dir",
+  "conversation_flag": "--conversation",
+  "json_schema_flag": "--json-schema",
+  "usage_args": ["usage"],
+  "models_args": ["models"],
+  "version_args": ["--version"],
+  "account_routes": ["~/.account-routes"],
+  "accounts_root": "~/.agy-accounts",
+  "self_home": "~",
+  "self_rw": ["~/.gemini/antigravity-cli", "~/.gemini/config", "~/.config/antigravity", "~/.cache/antigravity"],
+  "self_login": "agy login --no-browser",
+  "default_timeout_s": 1800,
+  "prompt_file_threshold": 16000,
+  "models": {
+    "auto": {"plan": "gemini-4-hydrogen-high", "edit": "gemini-4-neon-high"},
+    "allowed_prefixes": ["gemini-4-hydrogen-", "gemini-4-neon-", "gemini-4-carbon-", "gemini-helium-", "claude-opus-5-5-", "claude-sonnet-5-5-"],
+    "efforts": ["low", "medium", "high", "xhigh"],
+    "effort_as_suffix": true,
+    "effort_limits": {"gemini-4-carbon": ["low", "medium", "high"], "claude-opus-5-5": ["low", "medium", "high"], "claude-sonnet-5-5": ["low", "medium", "high"]}
+  },
+  "usage_gate": {"row_prefix": "Gemini Models", "by_model": {"claude-": "Claude and GPT models"}, "min_pct": 10},
+  "error_patterns": {
+    "usage_limit": ["quota", "rate limit", "resource exhausted", "resource_exhausted", "individual quota reached", "limit reached"],
+    "auth_required": ["unauthenticated", "unauthorized", "sign in", "please authenticate", "reauth", "login required"],
+    "cli_flag_error": ["unknown setting", "unknown flag", "flag provided but not defined", "cli_flag_error"],
+    "model_unavailable": ["model not found", "unknown model", "model is not available"]
+  },
+  "success_status": ["SUCCESS", "success", "completed"]
+}

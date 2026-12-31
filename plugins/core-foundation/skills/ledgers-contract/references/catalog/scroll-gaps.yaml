@@ -1,0 +1,43 @@
+id: scroll-gaps
+title: scroll-gaps
+desc: session 帳：卷軸展開失敗記帳（GapRepeat：nofile／cap，第二次起提示優化）
+purpose: 回答卷軸展開何時失敗、原因為何；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/SCROLL-gaps.ndjson
+owner: persona:fos
+origin: package
+writer: hub_seen.py
+readers:
+- hub_seen
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 60d, then: archive}
+status: active
+rotate:
+  max_bytes: 512KB
+legacy_path: sessions/*/SCROLL-gaps.ndjson
+legacy_format: ndjson
+legacy_owner: session
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- hub_seen
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'
+note: GapRepeat（261106 r16）展開失敗記帳；擁有卡 260101-demo-0e386e

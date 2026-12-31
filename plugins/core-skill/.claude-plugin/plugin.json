@@ -1,0 +1,5 @@
+{
+  "name": "core-skill",
+  "description": "skill 實體 CRUD 封裝（skill-* 10 件 + skills-contract）",
+  "version": "0.4.16"
+}

@@ -1,0 +1,5 @@
+{
+  "name": "frappe-app",
+  "description": "Frappe app 實體生命週期封裝（scaffold/deploy/fork/merge/split 等）",
+  "version": "0.1.12"
+}

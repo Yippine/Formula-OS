@@ -1,0 +1,45 @@
+id: session-decisions
+title: session-decisions
+desc: （已封存）各卡裁決帳：從未產生實例，內容由 decision_ledger.py 從 turn 現算
+purpose: 永久：稽核軌跡，各對話決策紀錄需可回查；回答各對話何時做了什麼決策；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/decisions.ndjson
+owner: persona:fos
+origin: package
+writer: decision_ledger.py
+readers:
+- session-hub-develop
+- AutoDecide
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: archived
+rotate:
+  max_bytes: 4MB
+legacy_path: sessions/*/decisions.ndjson
+legacy_format: ndjson
+legacy_owner: session
+legacy_scope: fos
+iteration: converge
+legacy_readers:
+- session-hub-develop
+- AutoDecide
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+note: 261225 封存（從沒產生過檔、無程式讀取，內容可由 turn 重算；同 hub-decisions 前例）
+updated: '2026-12-25T08:00:00+08:00'

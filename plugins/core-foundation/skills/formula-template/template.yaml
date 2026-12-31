@@ -1,0 +1,15 @@
+# formula-template 機械規則（templates-contract SkillTemplateLaw）：formula 真正的格式
+id: formula
+title: formula 文件
+audience: AI
+applies_to: ["**/*.formula.md"]
+exclude: ["**/archived/**", "**/.claude/worktrees/**", "**/.claude/state/**", "**/.ai-core/tmp/**", "**/.ai-core/repos/**"]   # tmp＝暫存、repos＝外部庫複本，不是產出
+rules:
+  formula: true   # FormulaProseGate：公式內連續中文 >20 字、$$ 內日期＋出處字樣 → 違規；h23 只查本次改到的片段（ratchet）
+inputs: [file, stdin]
+writer: null
+render: ai
+post: []
+iteration: converge
+status: active
+enforced_by: template_lint（formula_check；h23 只查改到的 $$ 塊）＋/distill-audit（template_lint --all 出還債清單）

@@ -1,0 +1,5 @@
+{
+  "name": "core-note",
+  "description": "note 實體 CRUD 與精煉封裝（note-* 7 件）",
+  "version": "0.9.19"
+}

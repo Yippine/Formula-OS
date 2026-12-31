@@ -1,0 +1,43 @@
+id: hub-notices
+title: hub-notices
+desc: 中心設定／範本變更通知帳
+purpose: 永久：稽核軌跡，中心設定／範本變更通知屬變更紀錄；回答中心設定或範本何時有過變更通知；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: scope_entities.py
+readers:
+- scope_lint.py
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: config/hubs/*-notices.ndjson
+legacy_format: ndjson
+legacy_owner: fos
+legacy_scope: fos
+iteration: converge
+note: 中心設定／範本變更通知帳（setting-notices、template-notices；ScopeLaw S7／S8 指紋；P8 併入人格 CHANGELOG）
+legacy_readers:
+- scope_lint.py
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

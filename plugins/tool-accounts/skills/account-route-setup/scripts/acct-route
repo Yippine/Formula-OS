@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# acct-route — 依目錄查帳號（AccountDirLaw；SSOT＝account-route-setup，安裝於 ~/.local/libexec/account-route/acct-route）
+# 用法：acct-route [目錄]（預設目前目錄）
+#   命中：印帳號、exit 0；未命中：stderr「不在任何帳號目錄，不設預設帳號」、exit 3；名稱不合法：exit 2
+# 明指帳號：ACCT=<名>（cron／腳本用，等同「明指人」，不看目錄）
+# 路由表 ~/.account-routes：每行「<目錄前綴> <帳號>」，帳號＝最後一欄（前綴可含空白、可加引號、可為中文），
+#   # 開頭整行註解、「 #」之後為行尾註解，~ 展開；最長（最深）前綴勝，同長取先出現者（同 direnv／mise 最近祖先勝）；
+#   前綴須對齊整段目錄（~/Docs/a 不命中 ~/Docs/ab）；目前目錄與前綴都取 realpath 後比對（前綴原字串也比）；
+#   前綴等於 / 或家目錄本身＝過寬（等於全機預設帳號），略過並警告。
+set -u
+re='^[A-Za-z0-9_-]+$'
+
+if [ -n "${ACCT:-}" ]; then
+  [[ "$ACCT" =~ $re ]] || { echo "acct-route：ACCT 名稱不合法：$ACCT" >&2; exit 2; }
+  echo "$ACCT"; exit 0
+fi
+
+table="$HOME/.account-routes"
+dir="${1:-$PWD}"
+cwd=$(realpath -m -- "$dir" 2>/dev/null) || cwd="$dir"
+cwd="${cwd%/}"
+home_real=$(realpath -m -- "$HOME" 2>/dev/null) || home_real="$HOME"
+home_real="${home_real%/}"
+
+best="" best_len=-1
+if [ -f "$table" ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    line="${line#"${line%%[![:space:]]*}"}"                 # 去行首空白
+    [[ -z "$line" || "$line" == \#* ]] && continue
+    [[ "$line" =~ ^(.*[^[:space:]])[[:space:]]+#.*$ ]] && line="${BASH_REMATCH[1]}"   # 行尾註解
+    [[ "$line" =~ ^(.*[^[:space:]])[[:space:]]+([^[:space:]]+)[[:space:]]*$ ]] || continue
+    prefix="${BASH_REMATCH[1]}" acct="${BASH_REMATCH[2]}"
+    [[ "$prefix" =~ ^\"(.*)\"$ || "$prefix" =~ ^\'(.*)\'$ ]] && prefix="${BASH_REMATCH[1]}"
+    case "$prefix" in "~") prefix="$HOME" ;; "~/"*) prefix="$HOME/${prefix#\~/}" ;; esac
+    raw="${prefix%/}"
+    real=$(realpath -m -- "$prefix" 2>/dev/null) || real="$raw"
+    real="${real%/}"
+    if [[ -z "$real" || "$real" == "$home_real" || -z "$raw" || "$raw" == "${HOME%/}" ]]; then
+      echo "acct-route：前綴過寬（/ 或家目錄本身＝全機預設帳號），略過：$prefix → $acct" >&2; continue
+    fi
+    len=-1
+    if [[ "$cwd/" == "$real/"* ]]; then len=${#real}; fi
+    if [[ "$cwd/" == "$raw/"* ]] && [ "${#raw}" -gt "$len" ]; then len=${#raw}; fi
+    [ "$len" -gt "$best_len" ] || continue
+    [[ "$acct" =~ $re ]] || { echo "acct-route：路由表帳號名不合法：$acct（略過）" >&2; continue; }
+    best="$acct" best_len=$len
+  done < "$table"
+fi
+
+[ -n "$best" ] && { echo "$best"; exit 0; }
+echo "不在任何帳號目錄，不設預設帳號" >&2
+exit 3

@@ -1,0 +1,290 @@
+# ConfigRegistry（ConfigDRAPLaw SSOT＝hooks-contract R2）；檢查＝hook_drap.py scan，棘輪＝h43
+# {aicore}＝~/.ai-core｜{claude}＝本 repo .claude；機敏檔只登鍵名；搬到 personas/* 者以檔名比對（hook_drap.cfg_relocated）
+# 帳本（*.ndjson、*.ledger.json）歸 ledgers-contract/references/catalog/
+# 欄位：path｜定義｜規則（≤7 條）｜架構（讀＝…；寫＝…；test=檔名 或 test=無（理由））｜流程
+ledger_globs: ["*.ndjson", "*.ledger.json"]
+configs:
+  - path: "{claude}/settings.json"
+    定義: KC 專案層 Claude Code 設定；hooks 註冊是 hook 的唯一觸發入口
+    規則:
+      - hooks command 指向 h{N}_*.py 者必在 hook-index.json 有條目（R1）
+      - 不放金鑰值；機敏走 .env 或 *.local
+      - 改 hooks 後須 /reload-plugins 或重開窗
+    架構: 讀＝Claude Code harness、hook_drap.registered、fos_hooks.py；寫＝hook-create／hook-update／人手；test=test_hook_drap.py
+    流程: 註冊 → hook-index.json 登記 → hook_drap scan
+  - path: "{aicore}/config/.env*"
+    定義: 環境變數（.env 真值、.env.example 範本）
+    規則:
+      - 真值只在 .env（gitignored）；.env.example 只留鍵名與佔位
+      - 看檔先遮罩（SecretHygiene）
+      - 同一機敏值只存一處
+    架構: 讀＝各 skill 腳本（ocr_engines、text_to_template、fos_update 經 dotenv）；寫＝使用者本人；test=無
+    流程: 寫鍵名 → 腳本以環境變數引用
+  - path: "{aicore}/config/calendars.json"
+    定義: 日曆座標表；(domain, who) → 日曆 id
+    規則:
+      - 路由依 events-contract RouteLaw
+      - 事件寫入唯一入口＝event_sync.py（h42 擋直呼日曆 MCP）
+      - 含他人 email，不入 git
+    架構: 讀＝event_sync.py、event_wake.py、own_calendar.py、persona_paths；寫＝使用者本人；test=無
+    流程: 加 domain 鍵 → event_sync 路由
+  - path: "{aicore}/config/desktops.json"
+    定義: 桌面目錄；default＝Windows 真桌面，named＝其他桌面，以 {desktop:名稱} 引用
+    規則:
+      - 副本放任務命名子資料夾，不平放桌面根
+      - 非機密
+    架構: 讀＝persona_paths、resources-mirror；寫＝使用者本人；test=無
+    流程: 展開 {desktop}
+  - path: "{aicore}/config/disk-protect.yaml"
+    定義: 磁碟保留項裁決表
+    規則:
+      - disk-audit 唯一寫入；disk-clean／disk-compact 唯讀
+      - 每項必附 reason
+      - 範本＝disk-audit/references/disk-protect.example.yaml
+    架構: 讀＝disk_protect.py、clean_catalog.py、hotspot_scan.py、compact_guard.py；寫＝disk-audit；test=無
+    流程: disk-audit 盤點裁決 → 寫本檔 → clean／compact 跳過
+  - path: "{aicore}/config/drive-folders.json"
+    定義: 具名雲端目錄登記；鍵＝{domain}-{project}-{purpose}
+    規則:
+      - 規格 SSOT＝drive-upload 的 DriveUploadLaw
+      - scope=personal 自動上傳；scope=work 需明確同意且一律新版本號
+      - 舊鍵放 aliases
+    架構: 讀＝drive_upload.py、drive_cli.py、drive_layout.py、media_backup*.py、video_slate_status.py、h29；寫＝使用者本人／drive-upload；test=無
+    流程: 登記鍵 → h29 背景上傳 → 結果寫 drive-folders.ledger
+  - path: "{aicore}/config/event-remind.json"
+    定義: event_wake 自動提醒設定（RemindLaw）
+    規則:
+      - hubs、work_keywords 為待刪相容鍵，已搬到中心卡 acs／remind_keywords
+      - 新詞只加中心卡
+    架構: 讀＝event_wake.py、persona_paths；寫＝使用者本人；test=無
+    流程: 先讀中心卡，缺才回退
+  - path: "{aicore}/config/hub-route.json"
+    定義: 中心歸屬判準詞（HubOwnershipLaw）
+    規則:
+      - keywords 為待刪相容鍵，已搬到 hub 帳本 collect.keywords
+      - 新詞只經 hub-update 加
+    架構: 讀＝無（hub_route.py 已不讀）；寫＝無；test=無（sessions-contract）
+    流程: 待刪；判準詞讀 hub 帳本，缺才退回中心卡
+  - path: "{aicore}/config/hubs/*.json"
+    定義: 中心卡（personal／work）；seats、acs、route_keywords、remind_keywords
+    規則:
+      - 中心↔人格／ACS 綁定 SSOT＝本卡 seats／acs
+      - remind_keywords 的唯一寫處；route_keywords 正本＝hub 帳本 collect.keywords，本卡為相容副本
+      - 增減中心須同步 sessions-contract 的中心路由
+    架構: 讀＝hub_route、event_wake、scroll_*、sv_identity、sv_order、card_rank；寫＝使用者本人／hub-update；test=無（sessions-contract）
+    流程: hub-create 建卡 → 填 seats／acs → 腳本讀卡
+  - path: "{aicore}/config/locale.json"
+    定義: 全域地區與語言 SSOT（language、region、timezone）
+    規則:
+      - skill 禁止寫死區域與語言，一律參照本檔
+      - 例外：frappe-to-zh-tw、frappe-zh-tw-scan、note-to-zh
+    架構: 讀＝locale_cfg.py、h27_user_prefs_inject、note_now.py、gcal_md.py、n2p_common.py；寫＝使用者本人；test=無
+    流程: locale_cfg 讀 default → 缺檔回內建預設
+  - path: "{aicore}/config/media-backup.json"
+    定義: 自製成品備份處（MediaBinaryLaw N3）
+    規則:
+      - 規格 SSOT＝ai-core-contract 的 entity-layout-law §5
+      - 換備份處只改本檔加腳本
+      - 非機密
+    架構: 讀＝media_backup.py、persona_paths；寫＝使用者本人；test=無
+    流程: media_backup 讀本檔 → 上傳並寫備份帳
+  - path: "{aicore}/config/name-pronunciation.json"
+    定義: 專名讀音詞庫（NameReadingLaw）；lexicon 鍵＝原名、值＝連寫拼讀
+    規則:
+      - 同名鍵覆寫包內 references/name-pronunciation.json
+      - ASR 誤聽用連寫拼讀修，不用連字號
+      - 名字讀音掃描用白名單判
+    架構: 讀＝name_lexicon.py、tts_segments.py、name_reading_gate.py；寫＝使用者本人／影片鏈；test=無
+    流程: 加 lexicon 條目 → 掃舊 wav 重配
+  - path: "{aicore}/config/no-ai-paths.local.json"
+    定義: 零 AI 敏感路徑清單（NoAiPaths）；鍵＝_comment、globs
+    規則:
+      - 命中即敏感，AI 不讀內容
+      - 無 / 的 glob 比對任一層名稱；含 / 為完整路徑
+      - gitignored；內建規則不必列
+    架構: 讀＝sensitivity.py（notes-contract、note-from-pdf）、ni_selftest.py；寫＝使用者本人；test=無
+    流程: 讀檔前 sensitivity 比對 globs → 命中拒讀
+  - path: "{aicore}/config/note-to-pdf-samples.txt"
+    定義: note-to-pdf 驗收樣本清單；正本已轉 note-to-pdf-samples.yaml，本檔僅回退讀
+    規則:
+      - 只列路徑，不放內容
+      - 新增樣本寫 yaml 帳本實例
+      - 增減樣本不改驗收腳本
+    架構: 讀＝n2p_verify.py；寫＝使用者本人；test=無
+    流程: n2p_verify 逐檔轉 PDF 並驗五閘
+  - path: "{aicore}/config/notes.json"
+    定義: notes 領域與命名設定；mode、domains、naming.pattern
+    規則:
+      - mode=whitelist 只准清單內領域；mode=free 可自增長
+      - 缺檔等同 free，domains 取 notes/ 既有目錄
+      - domains[].visibility 選填（public｜private），預設 private
+    架構: 讀＝video_paths.py、review_notes.py、ni_plan.py、persona_paths；寫＝使用者本人；test=無
+    流程: note-create／note-import 驗領域 → 依 naming.pattern 命名
+  - path: "{aicore}/config/on-track.json"
+    定義: OnTrackLaw 主線優先序與偏離詞庫；personal／work 各一組
+    規則:
+      - h34 讀本檔；中心↔ACS 綁定看 hubs/*.json
+      - persona、hub_acs 為待刪相容鍵
+      - 改詞庫後須實跑 h34 乾跑
+    架構: 讀＝h34_on_track_guard、scroll_query、scroll_rank、card_rank、daily_plan、coach_pace；寫＝使用者本人；test=無
+    流程: h34 比對 keywords／offtrack → 提醒回主線
+  - path: "{aicore}/config/readable-autoformat.json"
+    定義: text-to-readable 自動排版開關（enabled、debounce_ms）與裁決紀錄
+    規則:
+      - 預設值由使用者裁決寫入（decided_at、decided_via）
+      - enabled＝null 未問｜true｜false 不再問
+      - 缺檔等同關閉
+    架構: 讀＝text_to_readable.py、vscode-ext/extension.js、h13_startup_check；寫＝text_to_readable.py（--enable-watch／--disable-watch）、vscode-ext/extension.js；test=無
+    流程: 詢問或 --enable-watch 寫 enabled 與 decided_*
+  - path: "{aicore}/config/render-window.json"
+    定義: 渲染視窗強制旗標（force）
+    規則:
+      - 唯一寫入口＝video_render.py（/render-window 只轉指）
+      - 變更須帶 updated 時間
+      - env RENDER_WINDOW_STATE 可覆寫路徑
+    架構: 讀＝video_render.py；寫＝video_render.py；test=test_video_render.py
+    流程: /video-render on／off／heavy 寫 force → 開渲前讀旗標
+  - path: "{aicore}/config/repos.json"
+    定義: repo skills 個人設定（AutoStarLaw：auto_star）
+    規則:
+      - 缺檔或缺鍵視為 false
+      - 只放個人偏好
+    架構: 讀＝branch_sync.py、persona_paths；寫＝使用者本人；test=無
+    流程: repo-update 讀 auto_star 決定加星
+  - path: "{aicore}/config/resgate.yaml"
+    定義: 資源閘門檻（ResourceAdmissionLaw）
+    規則:
+      - 顯存保留與 Windows 記憶體門檻以本檔為準
+      - 黃燈停收新工作、紅燈凍結
+      - 改門檻須附 _note 記原因
+    架構: 讀＝resgate.py、resgate_core.py、h32_resource_gate；寫＝使用者本人；test=無
+    流程: h32／resgate 讀門檻量資源 → 放行／停收／凍結
+  - path: "{aicore}/config/session.json"
+    定義: sessions 設定；ctx 門檻、模型字母、spawn
+    規則:
+      - ctx_threshold 為交棒門檻的唯一來源
+      - model_letter 與模型閘（h31）命名一致
+      - spawn.max_parallel 限重活代理數
+    架構: 讀＝sv_config.py、sv_identity.py、sv_modes.py、solo.py、prod_share.py、aicore_paths；寫＝使用者本人；test=無（sessions-contract）
+    流程: 進場 sv_config 讀門檻 → 超門檻交棒
+  - path: "{aicore}/config/squash-release.json"
+    定義: squash-release 個人設定；remote_dev_keep、stash_keep
+    規則:
+      - 缺檔或缺鍵視為空
+      - 只列保留的 repo 與分支，不放憑證
+    架構: 讀＝release_all.py、persona_paths；寫＝使用者本人；test=無
+    流程: release_all 讀保留項 → 跳過
+  - path: "{aicore}/config/user-prefs.md"
+    定義: 使用者互動偏好正本；h27 於 SessionStart／SubagentStart 注入
+    規則:
+      - 新增偏好改本檔，不寫 CLAUDE.md、不隨 FOS 發布
+      - 本機覆寫寫 user-prefs.local.md
+      - 正文有行數上限，超過先收斂
+    架構: 讀＝h27_user_prefs_inject、ledger_core.py；寫＝使用者本人／AI 依使用者原話；test=test_i68r03_inject_acsid.py
+    流程: h27 讀本檔 → 注入 additionalContext
+  - path: "{aicore}/config/creator-profile.md"
+    定義: 頻道級恆定設定（創作者檔）
+    規則:
+      - 欄位設計 SSOT＝260814 影片策略任務
+      - 稽核閘與片尾簽名以本檔為準
+      - version 變更須同輪讓舊產物失效
+    架構: 讀＝cfg_gate.py、yt_build.py、outro_sig.py、render_endcard.py、bilingual_gate.py、namecard_canon.py、mind_stance_lint.py；寫＝使用者本人；test=無
+    流程: video-plan／create／audit 讀本檔
+  - path: "{aicore}/config/youtube-publish.yaml"
+    定義: video-publish 使用者偏好；預設語言、本地化、分類
+    規則:
+      - skill 只寫預設，個人值只放本檔
+      - 非機密
+      - 語言池依 LocalizationLangsLaw，扣掉該片預設語言
+    架構: 讀＝yt_publish.py、persona_paths；寫＝使用者本人；test=無
+    流程: video-publish 讀本檔 → 呼叫 YouTube API
+  - path: "{aicore}/config/youtube-client.local.json"
+    定義: YouTube OAuth 用戶端憑證（鍵名＝installed）；只登鍵名
+    規則:
+      - 機敏，gitignored，值不進對話、turn、Gate
+      - 不得複製他處
+    架構: 讀＝yt_publish.py；寫＝使用者本人（OAuth）；test=無
+    流程: 首次授權 → 產 token 檔 → yt_publish 讀 client＋token
+  - path: "{aicore}/config/youtube-token-*.local.json"
+    定義: 各頻道 YouTube OAuth token（每頻道一檔）；只登鍵名
+    規則:
+      - 機敏，gitignored，值不進對話、turn、Gate
+      - 過期由本人重新授權，AI 不改檔
+      - 新頻道須新增檔並於 youtube-publish 對應
+    架構: 讀＝yt_publish.py；寫＝OAuth 授權與 token 更新；test=無
+    流程: 讀頻道 token → 過期 refresh → 失敗請本人重授權
+  - path: "{aicore}/config/voices/*"
+    定義: 聲線預設（voice-preset/1）：host／uu 各中英一份；工法見 README.formula.md
+    規則:
+      - VoicePresetLaw：換聲線只改本目錄
+      - seed 與 seed_mult 固定，重抽結果決定性
+      - 私人 config，不隨 FOS 發布
+    架構: 讀＝voice_preset.py、tts_segments.py；寫＝使用者本人；test=test_voice_preset.py
+    流程: text-to-speech → voice_preset 載入聲線 → 合成
+  - path: "{aicore}/config/creator-assets/**"
+    定義: 創作者素材庫（cast 角色卡、room-v5.json、endcard、outro 配音候選）
+    規則:
+      - 換造型只改此處
+      - 素材檔名帶版本，不覆蓋定案檔
+      - 音效須為可商用（CC0）
+    架構: 讀＝thumb_render.py、v6_sofa.py、render_outro.py、persona_paths；寫＝使用者本人；test=無
+    流程: 渲染讀素材
+hook_includes:
+  # PLUGIN.md 的 hook_includes 只留檔名，用途收在這裡
+  fos_gate.py: ManagedGate
+  guard_edit.py: h18、h24 共用路徑解析與編輯模擬
+  aicore_paths.py: .ai-core 與狀態目錄路徑解析，多支 hook 共用
+  state_paths.py: hook、skill、狀態列與背景服務的執行期根與覆寫解析
+  state_cleanup.py: 執行期狀態清理乾跑，列來源、目的與保留理由
+  agy_bridge.py: agy 提醒轉接，由 agy-bridge 小包呼叫
+  h7_direct_ask.py: h7 子模組，DirectAsk
+  h7_turn_hints.py: h7 子模組，回合提示
+  session_plain_hint.py: h7 子模組，討論端白話流程提示
+  shell_words.py: h31 子模組，bash 切詞與變數展開
+  ext_opts.py: h31 子模組，外部模型 CLI 的參數解析（家、型號、強度）
+  hidden_cmds.py: h31 子模組，抽取餵入的指令文字，並比對整條指令的簡單形式白名單
+  emotion_channels.py: 情緒通道平衡
+  persona_paths.py: PersonaPorts
+  persona_ledger_view.py: 人格帳本視圖
+  gap_ledger.py: 能力缺口帳本 CLI
+  watch_due.py: WatchLaw CLI
+  aicore_symlink_guard.py: symlink 自癒
+  night_digest.py: 昨夜摘要
+  pulse.py: 生命體徵
+  hb_ledger.py: heartbeat 寫入口
+  dream_record.py: 夢境收錄
+  h17_turn_ledger.py: TurnLedger
+  h19_preauth_gate.py: PreAuthGate
+  h22_sphere_route.py: SphereRoute
+  h23_template_lint.py: TemplateLint
+  h26_resident_inject.py: ResidentInject
+  h27_user_prefs_inject.py: UserPrefsInject
+  h28_acs_id_guard.py: AcsIdGuard
+  h29_drive_upload.py: DriveUpload，見 drive_upload.py
+  h30_plugin_reload_notice.py: 提醒 /reload-plugins
+  h31_agent_model_gate.py: AgentModelGate
+  h32_resource_gate.py: ResourceGate
+  h33_iterate_first.py: IterateFirst
+  h34_on_track_guard.py: OnTrackGuard
+  h35_handoff_write_guard.py: HandoffWriteGuard
+  h39_repo_tmp_guard.py: RepoTmpGuard
+  h47_first_run.py: FirstRun
+  attention_digest.py: h7 摘要產生器
+  attention_classify.py: h7 分類器
+  stop_gate_scans.py: h3 狀態 GC 與掃描
+  stop_sync.py: h3 卷軸同步
+  h38_persona_tag.py: PersonaTagWatch
+  user_attach.py: UserAttachLaw
+  aicore_commit.py: 伴隨提交
+  branch_reap.py: BranchReapLaw 收尾器
+  agent_external_route.py: h31 外家路由檢查
+  stop_relay_stall.py: h3 RelayStallWatch
+  stop_model_watch.py: h3 ModelWatchLaw
+  stop_named_ask.py: h3 NamedAskLaw
+  stop_chat_record.py: h3 ChatRecordLaw
+  h40_review_verdict.py: ReviewAutoLedger，見 review_verdict.py
+  h41_slate_drive_sync.py: SlateDriveSync，見 video_slate_autosync.py
+  h42_calendar_mcp_gate.py: CalendarMcpGate
+  h44_patrol_gate.py: PatrolGate
+  h37_persona_ledger_guard.py: PersonaLedgerGuard，入口 persona_ledger.py
+  persona_formula_lint.py: h37 判準

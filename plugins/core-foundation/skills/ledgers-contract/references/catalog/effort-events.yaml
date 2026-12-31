@@ -1,0 +1,51 @@
+id: effort-events
+title: effort-events
+desc: 精力帳本
+purpose: 回答精力何時被消耗或回復多少；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:ray
+origin: package
+writer: pulse.py
+readers:
+- card_rank
+- effort_ledger
+- hub-personal-develop
+- hub-work-develop
+audience: user-hubs
+edit: free
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 365d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+  period: daily
+legacy_path: self/effort-ledger/events/*.ndjson
+legacy_format: ndjson
+legacy_owner: persona:ray
+legacy_scope: shared
+stale_h: 72
+iteration: converge
+note: 精力帳本；effort_ledger.py 只彙整 SUMMARY／state；261109 加 affect／affect_conf／inferred（AI 推估情緒，可撤 affect-revoke）；兩中心共用一份，列帶 hub 欄切片
+legacy_readers:
+- card_rank
+- effort_ledger
+- hub-personal-develop
+- hub-work-develop
+legacy_layer: user
+legacy_extra:
+  ts_key: ts
+  rotate: daily
+updated: '2026-11-12T16:24:32+08:00'

@@ -1,0 +1,5 @@
+{
+  "name": "core-role-basic",
+  "description": "基礎/跨球角色家族（agent-role-* 14 + workflow-role-{audit,orchestrator,research,strategy-tree} 4）",
+  "version": "0.10.19"
+}

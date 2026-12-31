@@ -1,0 +1,5 @@
+{
+  "name": "frappe-feature",
+  "description": "Frappe app 內功能元件開發／客製封裝（doctype/hook/page/report/script 等）",
+  "version": "0.1.8"
+}

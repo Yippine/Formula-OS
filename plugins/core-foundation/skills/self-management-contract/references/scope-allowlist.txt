@@ -1,0 +1,5 @@
+# ScopeAllowlist（scope_lint S3 例外；格式：路徑尾段::該行含有的字串  # 理由）
+# 只收「顯示用分組、不改行為」的中心名比較；行為差異一律改成中心卡／分段檔的值。
+scripts/effort_ledger.py::r["hub"] == "work"  # 精力帳本 SUMMARY 顯示 work／其他兩欄，純報表分組；待改成依中心卡逐中心列（i19）
+scripts/event_wake.py::dom == "work"  # 行事曆實體 domain 欄（work｜life）是事件分類，不是中心名分支
+scripts/gcal_md.py::if domain == "work":  # 行事曆座標的 domain（work｜life｜private）是事件分類、決定落哪本日曆，不是中心名分支

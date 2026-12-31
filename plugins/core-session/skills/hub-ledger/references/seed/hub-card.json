@@ -1,0 +1,119 @@
+{
+  "pinned": [],
+  "route_keywords": [],
+  "remind_keywords": [],
+  "settings": [
+    {
+      "id": "settings",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "settings",
+      "owner": "persona:{hub.seats.user}",
+      "scope": "per-hub",
+      "note": "本設定索引（加／改歸屬只准使用者座）"
+    },
+    {
+      "id": "acs",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "acs",
+      "owner": "persona:{hub.seats.user}",
+      "scope": "per-hub",
+      "note": "本中心 ACS 綁定"
+    },
+    {
+      "id": "seats",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "seats",
+      "owner": "persona:{hub.seats.user}",
+      "scope": "per-hub",
+      "note": "座位綁定（user＝使用者人格；discuss／develop 皆＝中心人格 hub-{hub}）"
+    },
+    {
+      "id": "pinned",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "pinned",
+      "owner": "persona:{hub.seats.user}",
+      "scope": "per-hub",
+      "notice": "none",
+      "note": "置頂卡（使用者自己釘選，不另通知）"
+    },
+    {
+      "id": "route_keywords",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "route_keywords",
+      "owner": "persona:{hub.seats.develop}",
+      "scope": "per-hub",
+      "note": "hub_route 歸屬判準詞"
+    },
+    {
+      "id": "remind_keywords",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "remind_keywords",
+      "owner": "persona:{hub.seats.develop}",
+      "scope": "per-hub",
+      "note": "event_wake 送本中心判準詞"
+    },
+    {
+      "id": "on-track",
+      "file": "config/on-track.json",
+      "section": "{hub}",
+      "owner": "persona:{hub.seats.develop}",
+      "scope": "per-hub",
+      "note": "主線層級、偏離詞、policy"
+    },
+    {
+      "id": "cards",
+      "file": "sessions/hub-cards-{hub}.yaml",
+      "section": "*",
+      "owner": "persona:{hub.seats.develop}",
+      "scope": "per-hub",
+      "note": "本中心卡序"
+    },
+    {
+      "id": "scroll",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "scroll",
+      "owner": "persona:{hub.seats.user}",
+      "scope": "per-hub",
+      "notice": "none",
+      "note": "中心卷軸設定"
+    },
+    {
+      "id": "discuss",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "discuss",
+      "owner": "persona:{hub.seats.user}",
+      "scope": "per-hub",
+      "notice": "none",
+      "note": "討論端輸出設定"
+    },
+    {
+      "id": "persona",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "persona",
+      "owner": "persona:{hub.seats.user}",
+      "scope": "per-hub",
+      "notice": "none",
+      "note": "中心人格 slug"
+    },
+    {
+      "id": "user",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "user",
+      "owner": "persona:{hub.seats.user}",
+      "scope": "per-hub",
+      "notice": "none",
+      "note": "使用者人格 slug"
+    },
+    {
+      "id": "persona_dir",
+      "file": "hubs/{hub}/HUB.json",
+      "section": "persona_dir",
+      "owner": "persona:{hub.seats.user}",
+      "scope": "per-hub",
+      "notice": "none",
+      "note": "中心人格目錄"
+    }
+  ],
+  "scroll": {},
+  "discuss": {}
+}

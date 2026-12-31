@@ -1,0 +1,12 @@
+# 帳號目錄路由（AccountDirLaw）：每行「<目錄前綴> <帳號名>」；最長（最深）前綴勝；都不符合＝無帳號（拒跑）
+# 前綴：任何目錄都行（家目錄下、文件／Documents 下、中文名、含空白皆可；含空白可加引號）；~ 會展開；比對用 realpath
+# 帳號名：只收英數、_、-（對應 ~/.claude-accounts/<名> 等設定目錄與 cc-<名> 指令）；「 #」之後為行尾註解
+# 過寬前綴（/ 或 ~ 本身）會被略過：那等於全機預設帳號
+# 共用者：acct-route、~/.bashrc 的 cc／agy／gh／gws、agy-delegate
+# 例：
+# ~/Alice alice                 # 家目錄下的人名目錄
+# ~/愛麗絲 alice                # 中文目錄名
+# ~/文件/Bob bob                # 中文系統的「文件」（XDG Documents）
+# ~/Documents/Bob bob
+# "~/我的 專案/Carol" carol     # 含空白
+# ~/Documents/Bob/借給Alice alice   # 更深的前綴勝過 ~/Documents/Bob

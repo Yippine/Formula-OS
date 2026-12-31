@@ -1,0 +1,45 @@
+id: hub-pref-ledger
+title: hub-pref-ledger
+desc: 覆寫 FOS 預設：一檔跨兩中心、列為使用者對中心規則的裁決
+purpose: 永久：稽核軌跡，使用者覆寫中心規則是偏好裁決紀錄；回答使用者何時對中心規則覆寫了 FOS 預設；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:ray
+origin: package
+writer: session_views.py
+readers:
+- hub-personal-develop
+- hub-work-develop
+audience: user-hubs
+edit: free
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: config/hubs/ledger.ndjson
+legacy_format: ndjson
+legacy_owner: persona:ray
+legacy_scope: shared
+iteration: converge
+note: 覆寫 FOS 預設：一檔跨兩中心、列為使用者對中心規則的裁決（by=user｜ai-proposed 待不反對）→ 歸 ray，非單一 develop 座；兩中心共用一份，列帶 hub 欄切片
+legacy_readers:
+- hub-personal-develop
+- hub-work-develop
+legacy_layer: user
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

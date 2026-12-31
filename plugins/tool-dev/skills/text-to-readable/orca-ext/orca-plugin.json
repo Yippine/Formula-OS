@@ -1,0 +1,30 @@
+{
+  "manifestVersion": 2,
+  "id": "readable-autoformat",
+  "name": "Readable Autoformat",
+  "version": "0.2.0",
+  "description": "任何 md 都能用底部的「自動排版」開關：開著時停手約 1 秒自動排成閱讀格式（只換行、不改字）；同一列顯示總字數、行數與選取字數。",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "main": "worker.mjs",
+  "pluginApi": 1,
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "readable",
+        "title": "自動排版與字數",
+        "extensions": [
+          ".md"
+        ],
+        "filenames": [
+          "READABLE.md"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "frame": "isolated"
+      }
+    ]
+  }
+}

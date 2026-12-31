@@ -1,0 +1,46 @@
+id: model-choice
+title: 模型帳本
+desc: 子代理派工的模型選擇表（設定）：FOS 預設＋使用者／人格覆寫，什麼工作交給哪個模型
+purpose: 回答什麼工作該交給哪個模型；規則帳，情境→做法
+shape: config
+kind: rule
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ledger_store.py
+readers:
+- h31_agent_model_gate
+- model_choice.py
+- task-run
+- workflow-role-truth
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+  properties:
+    only_account:
+      type: string
+      pattern: '^[A-Za-z0-9_-]+$'
+    default:
+      type: string
+      enum: [haiku, sonnet, opus, fable]
+    opus_requires_class:
+      type: boolean
+    stage_cap:
+      type: object
+    classes:
+      type: object
+retention: forever
+status: active
+iteration: converge
+note: 261116 額度排查；FOS 預設值在 ai-core-contract/references/model-choice.json，人格實例只存要改的鍵；讀序＝FOS 預設 ≺ fos ≺ ray ≺ 本窗人格；規則說明 SSOT＝ai-core-contract/references/model-fit.formula.md
+updated: '2026-11-16T20:00:00+08:00'

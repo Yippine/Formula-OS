@@ -1,0 +1,90 @@
+id: cast-look
+title: 角色外型審美
+desc: 拍片角色卡（定稿素材、頭像、聲音、量測）與封面圖庫；規則與案例另有兩本帳
+purpose: 回答拍片角色現在的定稿素材、角色卡欄與圖庫有哪些；狀態帳，覆寫現值
+kind: state
+shape: state
+format: yaml
+version: 2.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: cast-look-ledger
+readers:
+- cast-look-ledger
+- cast-look-generate
+- image-create
+- image-character-template
+- video-create
+- video-thumbnail
+- ledger-read
+audience: all
+edit: ref
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+  required:
+  - id
+  - section
+  - text
+  properties:
+    id:
+      type: string
+      pattern: ^[^\]\n]+$
+    section:
+      enum:
+      - profile
+      - gallery
+    part:
+      type: string
+      maxLength: 16
+    text:
+      type: string
+    since:
+      type: string
+    until:
+      type: string
+    ref:
+      type: string
+    quote:
+      type: string
+    file:
+      type: string
+    prompt:
+      type: string
+    cat:
+      enum:
+      - pose
+      - actexp
+    batch:
+      type: string
+    theme:
+      type: string
+    festival:
+      type: string
+retention: forever
+limits:
+  budget_chars: null
+  max_items: 160
+status: active
+class_scope:
+- play
+layout:
+  sections:
+  - profile
+  - gallery
+  pinned: false
+  id_prefix:
+    profile: P
+    gallery: M
+  edit_map:
+    gallery: free
+note: 261129 KindLaw 拆帳（同 discipline／review-lessons 先例 e48690a2／86ec2ea2）：本帳只留 profile／gallery（狀態）；原 look／prompt 段收斂成規則帳 cast-look-rules（when→then，每人物 ≤12 條），原 look／prompt／rejected 條目整條（含 ref／quote／basis）搬入流水帳 cast-look-cases。舊註：261119 自 config/creator-assets/cast/*.cast.md 搬入；profile＝角色卡欄（part＝欄名、text＝值）；個性／語氣不在此（在人格檔本體）；gallery＝封面素材圖庫（261126 i273）：一張圖一條，file＝成圖 repo 根相對路徑、text＝描述、prompt＝生成它的 prompt 檔 repo 根相對路徑、cat＝pose｜actexp、batch＝批次、theme＝類型（缺＝daily）、festival＝節慶旗標 id；edit 免 ref（登記事實）；政策見 cast-look-ledger skill
+iteration: eternal
+updated: '2026-11-29T21:00:00+08:00'

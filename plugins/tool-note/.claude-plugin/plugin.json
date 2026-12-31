@@ -1,0 +1,5 @@
+{
+  "name": "tool-note",
+  "description": "note 實體周邊格式轉換工具封裝（from-*／to-*）",
+  "version": "0.8.11"
+}

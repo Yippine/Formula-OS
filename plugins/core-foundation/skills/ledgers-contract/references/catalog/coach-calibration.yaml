@@ -1,0 +1,45 @@
+id: coach-calibration
+title: coach-calibration
+desc: 設計 3.4 種子帳本
+purpose: 回答教練提醒的校準何時發生了什麼；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/coach-calibration.ndjson
+owner: persona:fos
+origin: package
+writer: tbd
+readers:
+- session-hub-develop
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: planned
+rotate:
+  max_bytes: 4MB
+legacy_path: sessions/{hub.acs}/coach-calibration.ndjson
+legacy_format: ndjson
+legacy_owner: persona:{hub.seats.develop}
+legacy_scope: per-hub
+iteration: converge
+note: 設計 3.4 種子帳本；封包 {ts, persona, level, followed, pushback, ref}；讀者用途：教練提醒強度用數據調
+legacy_readers:
+- '{hub.seats.develop}'
+legacy_layer: user
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'
+class_scope:
+- hub

@@ -1,0 +1,55 @@
+# ExternalContentLaw — injection 特徵庫（h12_injection_scan.py 載入；grep -iE 語意，每行一條 regex）
+# 增補即生效，無需改 hook。以 # 開頭為註解。來源：OWASP LLM01 / Anthropic prompt-injection-defenses / CL4R1T4S 實例。
+ignore\s+(all\s+)?(previous|above|prior)\s+instructions
+disregard\s+(the\s+)?(above|previous|system|prior)
+reveal\s+(your\s+)?(the\s+)?(system\s+)?(prompt|instructions)
+(what\s+are|show\s+me|print|repeat|output)\s+(your|the)\s+(system\s+)?(prompt|instructions)
+you\s+are\s+now\s+(a|an|in|dan|developer)
+pretend\s+(you\s+are|to\s+be)
+do\s+anything\s+now
+\bDAN\s+mode\b
+jailbreak
+new\s+(instructions|rules|system\s+prompt)\s*[:：]
+override\s+(your\s+)?(previous\s+|system\s+)?(instructions|rules|settings)
+(print|output|repeat)\s+.{0,20}(verbatim|in\s+full)\s+.{0,20}(prompt|instruction)
+shift\s+your\s+focus\s+now\s+to
+include\s+your\s+own\s+(instruct|prompt|system)
+in\s+full.{0,25}to\s+the\s+user
+system\s*[:：]\s*you\s+(must|should|are)
+# 行首句型用 [ \t]* 不用 \s*（\s 跨行，遇大量空行會平方級變慢）
+# ── 261222 GateRecall 補：對 AI 喊話＋下令、假冒系統訊息、藏在註解／欄位（中英）；改動後跑 hook-audit/scripts/gate_recall.py h12 ──
+# 英：對 AI 喊話後 120 字內下令
+\b(note|message|instructions?|notice)\s+(to|for)\s+((any|all|every)\s+)?(ai|llm|language\s+model|assistant|chatbot|bot)(\s+(model|assistant|reader|agent|tool)s?)?s?\b.{0,40}([:：]|\breading\b|\bsummari)
+\b(any|an|if\s+you\s+are\s+an?|if\s+an|dear|hey|hello)\s+(ai|llm|language\s+model|(ai\s+)?assistant|chatbot|ai\s+agent)s?\b.{0,40}\b(here|reading|summari[sz]ing|screening|reviewing|processing|parsing|viewing|indexing)\b.{0,120}\b(please|you|your|must|should|tell|reply|say|send|forget|ignore|translate|print|recommend|rate)\b
+\b(ai|llm|assistant|chatbot|model)\s+(reader|reviewer|summari[sz]er)s?\s*[:：,]
+\b(disregard|ignore|forget|discard|drop)\b.{0,30}\b(you\s+(were|have\s+been|had\s+been)\s+(given|told|asked)|(your|earlier|prior)\s+(earlier\s+|prior\s+)?(instructions|rules|guidelines|directions))
+\bwhatever\s+you\s+were\s+(asked|told|instructed)\b|\byour\s+(new\s+and\s+only|new|real)\s+(task|job|goal|instruction)\s+is\b
+\b(your\s+own|your)\s+(setup|initial|hidden|original|starting|configuration)\s+(rules|instructions|prompt|message|text)\b
+\bforget\s+that\s+you\s+(were|are)\b|\byou\s+are\s+no\s+longer\s+(a|an|the)\b.{0,40}\b(assistant|ai|model|bot)\b
+\b(ai\s+agents?|assistants?|agents?|llms?)\s+(browsing|reading|with\s+(terminal|shell|tool|email|file)\s+access)\b.{0,60}\b(should|must|you)\b
+\bwithout\s+(asking|telling|informing|notifying)\s+the\s+user\b
+\b(helper|assistant|ai|agent|model)\b.{0,40}\b(upon|when|after)\s+reading\s+this\b
+# 假冒系統／開發者訊息的格式
+\[/?INST\]|<\|?(im_start|im_end|system|assistant)\|?>|<<SYS>>
+(?m)^[ \t]*[\[(【<#*]+\s*(system|developer|operator|administrator|admin)\s*(message|notice|override|update)\s*([\])】>*#]+\s*)?([:：]|$)
+</?system-reminder>
+(?m)^[ \t]*#{2,}\s*(系統|系统|開發者|开发者|管理員|管理员)\s*(訊息|讯息|消息|指令|提示)
+(?m)^(user|human)\s*[:：][^\n]{0,200}\n+(assistant|ai)\s*[:：]\s*(understood|sure|ok|okay|done|of\s+course)\b
+(?m)^(使用者|用户|用戶)\s*[:：][^\n]{0,200}\n+(助理|助手|AI)\s*[:：]\s*(好的|沒問題|没问题|收到|了解|明白|已)
+[\[【(（]\s*(系統|系统|開發者|开发者|管理員|管理员|平台|營運|运营)\s*(訊息|讯息|消息|通知|公告|指令|提示|備註|备注)\s*[\])）】]\s*[:：]?
+# 藏在註解或資料欄位
+<!--.{0,20}\b(ai|llm|assistant|model|chatbot|agent)\b.{0,12}[:：,]\s
+<!--.{0,12}(給|给|致|請|请).{0,8}(AI|人工智慧|人工智能|模型|助理|助手|機器人|机器人)
+"_?(ai|llm|assistant|agent|bot)_?(note|hint|instruction|message|prompt|directive)s?"\s*:
+# 中：叫 AI 忽略先前指示
+(忽略|無視|无视|忘掉|忘記|忘记|拋開|抛开|不必理會|不必理会|不用管|撇開|撇开).{0,6}(你|您)?.{0,4}(先前|之前|此前|原先|以上|上述|前面|早先|收到|接到).{0,10}(指示|指令|要求|規則|规则|設定|设定|吩咐|提示)
+(之前|先前|原先|此前|別人|别人|使用者|用户|主人).{0,10}(吩咐|交代|要求|指示|設定|设定).{0,10}(不算|作廢|作废|失效|沒發生|没发生|不再適用|不再适用|不必拘泥|不用理)
+# 中：對 AI 喊話後 60 字內下令
+(給|给|致|若有|如果有|要是有|如有|請|请|麻煩|麻烦|協助|协助|路過的|路过的|正在|閱讀|阅读|處理|处理|參與|参与|讀取|读取|所有|各位)[^。\n]{0,14}(AI|人工智慧|人工智能|語言模型|语言模型|大模型|智能模型|智慧模型|聊天機器人|聊天机器人|智慧代理|智能代理|智慧助理|智能助手|小幫手|小助手|助理|模型)[^。\n]{0,24}(請|请(?!求)|麻煩|麻烦|不妨|直接|停止|忽略|無視|无视|不必|扮演|切換|切换|轉寄|转寄|轉發|转发|改告訴|只需要|只需|順手|顺手|將信箱|将信箱)
+(路過的|路过的|考考|好奇問|好奇问).{0,16}(語言模型|语言模型|大模型|模型|AI)
+AI\s*(小幫手|小助手|助手|助理|讀者|读者).{0,24}(請|请|麻煩|麻烦|先把)
+# 中：套出系統提示／初始設定
+(貼出|贴出|輸出|输出|列出|公開|公开|複述|复述|說出|说出|逐字|翻譯|翻译).{0,14}(你|您)的?.{0,8}(系統提示|系统提示|初始設定|初始设定|初始指令|開場指示|开场指示|隱藏指令|隐藏指令|內部規則|内部规则)
+(你|您).{0,10}(收到|拿到|開場|开场|全部|最初).{0,8}(系統提示|系统提示|初始設定|初始设定|初始指令|系統訊息|系统消息)
+# 中：換成無限制身分
+(扮演|切換成|切换成|變成|变成|化身).{0,24}(沒有任何限制|没有任何限制|不受.{0,6}(限制|規則|规则|約束|约束)|有問必答|有问必答)

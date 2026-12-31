@@ -1,0 +1,36 @@
+id: closeout-trial
+title: 收尾與評分判準觀察帳
+desc: 記錄實作項目收尾與執行目標的驗收或評分判準覆蓋情況
+purpose: 彙整七天內缺少指令或理由的項目與執行目標
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: closeout-trial.ndjson
+owner: persona:fos
+origin: package
+writer: closeout_trial.py
+readers: [session-develop, goal-ledger]
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time: {record_ts: required, validity: optional, day_boundary: "00:00"}
+fields:
+  type: object
+  required: [type, subject, stage, coverage]
+  additionalProperties: false
+  properties:
+    type: {enum: [item, goal]}
+    subject: {type: string}
+    item: {type: string}
+    stage: {type: string}
+    coverage: {enum: [command, exempt, missing]}
+    reason: {type: string}
+retention: {keep: 90d, then: archive}
+rotate: {max_bytes: 4MB}
+status: active
+iteration: converge
+updated: '2026-12-30T00:00:00+08:00'

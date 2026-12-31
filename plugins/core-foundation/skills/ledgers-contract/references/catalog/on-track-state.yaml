@@ -1,0 +1,39 @@
+id: on-track-state
+title: on-track-state
+desc: 狀態型
+purpose: 回答偏離守門目前處於什麼狀態；狀態帳，覆寫現值
+kind: state
+shape: snapshot
+format: json
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/h34-on-track.json'
+owner: persona:ray
+origin: package
+writer: h34_on_track_guard.py
+readers:
+- h34_on_track_guard
+audience: user-hubs
+edit: free
+sensitivity: personal
+git: ignore
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+legacy_path: '{state}/h34-on-track.json'
+legacy_format: json
+legacy_owner: persona:ray
+legacy_scope: shared
+iteration: converge
+note: 狀態型（當日偏離計數），非時序；兩中心共用一份，列帶 hub 欄切片
+legacy_readers:
+- h34_on_track_guard
+legacy_layer: user
+legacy_extra:
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

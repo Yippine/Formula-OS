@@ -1,0 +1,5 @@
+{
+  "name": "core-project",
+  "description": "project 實體 CRUD 封裝（project-* 8 件 + projects-contract）",
+  "version": "0.2.4"
+}

@@ -1,0 +1,86 @@
+id: cast-look-rules
+title: 角色外型審美律
+desc: 拍片角色各部位審美規則（情境→要／不要）與生圖 prompt 骨架；生圖修圖生片前先讀
+purpose: 回答生成或修改某拍片角色某部位時該怎麼畫、不要畫成什麼；規則帳，情境→做法（每人物一本，active ≤12）
+shape: state
+kind: rule
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: cast-look-ledger
+readers:
+- cast-look-ledger
+- image-create
+- image-character-template
+- video-create
+- style-audit
+- ledger-read
+audience: all
+edit: ref
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+  required:
+  - id
+  - when
+  - then
+  - refs
+  properties:
+    id:
+      type: string
+      pattern: ^R[0-9]+$
+    part:
+      type: string
+      maxLength: 24
+    when:
+      type: string
+    then:
+      type: string
+    avoid:
+      type: string
+    prompt:
+      type: array
+      items:
+        type: object
+        required:
+        - part
+        - text
+        properties:
+          part:
+            type: string
+          text:
+            type: string
+    refs:
+      type: array
+      items:
+        type: string
+        pattern: ^[LGX][0-9]+$
+    status:
+      enum:
+      - active
+      - superseded
+      - deprecated
+    superseded_by:
+      type: string
+      pattern: ^R[0-9]+$
+retention: forever
+terminal:
+  field: status
+  values: [superseded, deprecated]
+limits:
+  budget_chars: null
+  max_items: 12
+status: active
+class_scope:
+- play
+note: '261129 由 cast-look 的 look／prompt 段拆出（KindLaw：規則帳不收原話／日期／案例）。一條＝情境 when → 要 then／不要 avoid（同部位或同情境的原條同義合併、語意逐字保留，then／avoid 以「部位：原文」串接）；prompt＝生圖 prompt 骨架原句（part＋text，cast_look.py prompt 依序組出）；refs 指向流水帳 cast-look-cases 的案例 cid（原 L#／G#）；外型換代＝舊條 status: superseded＋superseded_by 指現行條（Archive≠Delete）。寫入恆經 cast-look-ledger scripts/cast_look.py（look --rule／--when、rule）→ ledger_store.mutate_state。'
+iteration: eternal
+updated: '2026-11-29T21:00:00+08:00'

@@ -1,0 +1,59 @@
+id: coach-pace
+title: 提醒節奏
+desc: PaceLaw 提醒節奏參數（設定）：FOS 預設＋中心人格覆寫，這個人格提醒多密
+purpose: 回答這個人格提醒多密、節奏參數現值；狀態帳，覆寫現值
+kind: state
+shape: config
+format: yaml
+version: 2.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: coach_pace.py
+readers:
+- h34_on_track_guard
+- coach-ledger
+- session-hub-develop
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+  properties:
+    min_msgs:
+      type: number
+      minimum: 1
+    quiet_min:
+      type: number
+      minimum: 0
+    backoff:
+      type: number
+      minimum: 1
+    max_msgs:
+      type: number
+      minimum: 1
+retention: forever
+status: active
+legacy_path: sessions/{hub.acs}/coach-pace.ndjson
+legacy_format: ndjson
+legacy_owner: persona:{hub.seats.develop}
+legacy_scope: per-hub
+iteration: converge
+note: PaceLaw 提醒節奏參數；261115 i43（i42 報告 §4「這個人格提醒多密是人格習性」）自 sessions/{hub.acs}/coach-pace.ndjson 搬到人格目錄並改 config 形狀：values{min_msgs,quiet_min,backoff,max_msgs}；讀序＝h34 內建預設 ≺ on-track.json policy.pace ≺ fos 實例 ≺ 中心人格覆寫（overlay 只存自己的鍵）；改值經 CHANGELOG 留 old_full；政策見 coach-ledger
+legacy_readers:
+- h34_on_track_guard
+- '{hub.seats.develop}'
+legacy_layer: user
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-15T20:00:00+08:00'
+class_scope:
+- hub
+- fos

@@ -1,0 +1,17 @@
+# note-template 機械規則（templates-contract SkillTemplateLaw）
+id: note
+title: AI Core 筆記
+audience: 使用者＋AI 檢索
+applies_to: ["**/.ai-core/notes/**/*.md"]
+exclude: ["**/*.formula.md", "**/*.plain.md", "**/archived/**", "**/resources/**"]
+rules:
+  fm_required: [title, created]   # domain 缺＝由目錄推斷（note-sort build-index）；status 缺＝draft
+inputs: [file, stdin]
+writer: null
+render: ai
+post: []
+h23: false   # 舊筆記大量缺 frontmatter（抽樣 30 份僅 3 份齊），寫檔當下不提示；/distill-audit（template_lint --all）出還債清單
+iteration: converge
+status: active
+enforced_by: template_lint --all（稽核）；各 note-* create skill 的 FrontmatterGen
+note: 261223 必填由四欄改兩欄：domain 由目錄推斷、status 缺欄與 draft 行為相同，近 10 天 94% 筆記因此誤報；第三階段把 note-from-{card,hub,task,session,project,notion,pdf}、meeting-notes-master 的筆記版面收成 variants

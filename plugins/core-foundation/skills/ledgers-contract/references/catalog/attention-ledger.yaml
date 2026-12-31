@@ -1,0 +1,41 @@
+id: attention-ledger
+title: attention-ledger
+desc: 注意力預算狀態
+purpose: 回答注意力預算現在剩多少；狀態帳，覆寫現值
+kind: state
+shape: snapshot
+format: json
+version: 1.0.0
+instance_of: repo
+naming: '{repo}/.claude/state/attention-ledger.json'
+owner: persona:fos
+origin: package
+writer: h7_attention_inject.py
+readers:
+- h7_attention_inject
+- attention-contract
+audience: all
+edit: free
+sensitivity: normal
+git: ignore
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+legacy_path: '{state}/attention-ledger.json'
+legacy_format: json
+legacy_owner: self
+legacy_scope: fos
+iteration: converge
+note: 注意力預算狀態（budget-ledger≅Throttle），非時序
+legacy_readers:
+- h7_attention_inject
+- attention-contract
+legacy_layer: fos
+legacy_extra:
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

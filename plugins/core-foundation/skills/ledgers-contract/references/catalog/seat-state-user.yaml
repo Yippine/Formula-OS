@@ -1,0 +1,46 @@
+id: seat-state-user
+title: seat-state-user
+desc: SeatMoodLaw
+purpose: 回答使用者席位現在的心境狀態；狀態帳，覆寫現值
+kind: state
+shape: snapshot
+format: json
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:ray
+origin: package
+writer: emotion_state.py
+readers:
+- h34_on_track_guard
+- hub-personal-develop
+- hub-work-develop
+audience: user-hubs
+edit: free
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+legacy_path: self/seats/ray/STATE.json
+legacy_format: json
+legacy_owner: persona:ray
+legacy_scope: shared
+iteration: converge
+note: SeatMoodLaw（261110）user 座狀態帳：mood＝近 48h effort-events affect 推估重算（AI 推估、可撤，不收 AI 自己的 appraise）＋awareness（最近訊號、所屬中心）；兩中心同一個 ray
+legacy_readers:
+- h34_on_track_guard
+- hub-personal-develop
+- hub-work-develop
+legacy_layer: user
+legacy_hub:
+- personal
+- work
+legacy_extra:
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

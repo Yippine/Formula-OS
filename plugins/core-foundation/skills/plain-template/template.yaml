@@ -1,0 +1,22 @@
+# plain-template 機械規則（templates-contract SkillTemplateLaw）
+id: plain
+title: 一般 ACS 白話（T2）
+audience: 使用者（非技術、沒讀過前幾輪）
+# 過渡期維持舊 t2-plain 的 glob（develop 側）；discuss 側直答／結案回報 plain 多數尚無「## 一句話」，P4 流程改寫後再擴大
+applies_to: ["**/.ai-core/sessions/*/turns/develop/*.plain.md"]
+when: {hub: false}
+rules:
+  need_all_re: ['^## 一句話\s*$']
+  forbid_re: ['<span[^>]*style=', '<font\b']
+  need_field:
+    - {block_re: '^## D\d+(\.\d+)?｜', all: ['\*\*背景\*\*', '\*\*建議\*\*']}
+inputs: [acs, turn, file, stdin]
+writer: session_views.py plain-write
+render: ai
+post: []
+flow: sessions-contract/references/plain-flow.formula.md   # CoverLaw：認領缺口、callback、落檔與回報（原 text-to-plain 本文）
+supersedes: [t2-plain]
+pinned: true
+iteration: eternal
+status: active
+enforced_by: session_views.py plain-write（PlainContentGate ①–⑥）＋h24（擋手寫）＋h23（提示）

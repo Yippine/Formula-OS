@@ -1,0 +1,5 @@
+{
+  "name": "core-workflow",
+  "description": "workflow 實體 CRUD 封裝（workflow-* 9 件 + workflows-contract；workflow-role-* 角色實體另歸 core-role-*）",
+  "version": "0.2.10"
+}

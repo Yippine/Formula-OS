@@ -1,0 +1,35 @@
+# ChainDagLaw 標準長片製作鏈樣板（261123 i241；執行器＝videos-contract/scripts/video_chain.py）
+# 用法：複製到任務 work 目錄 → 改 @env 的 {repo_root}／{slug}與步驟參數 → `video_chain.py plan X.chain` 看波次 →
+#       背景 `setsid python3 video_chain.py run X.chain --pidfile $LOG/chain.pid > X.log 2>&1 &`（PID 讀 pidfile；禁用 `& echo $!`，會抓到 setsid 包裝程序）；看 X.log 的 STEP_DONE／CHAIN_DONE，不用 sleep 輪詢。
+# 規則：只寫真依賴；輕步驟（稿件、cue、shots、comp、meta、lint、帳本、上傳核對）不掛在重活後面、不加 resgate；
+#       重步驟用內建租約的腳本（kind=heavy），沒有內建租約的指令才寫 heavy:CLS[:MEM]；
+#       ASR 是驗收分支，只擋交付（deliver_ok），不擋稿件到渲染這條線；ASR 一律 --only-changed。
+@env R={repo_root}
+@env SK=$R/.claude/skills
+@env V=$R/.ai-core/videos/ai-brain/resources/{slug}/v1
+@env SLUG={slug}
+@env CH=ai-brain
+@env WC=$HOME/.cache/venvs/wc-tts/bin/python
+@cd $V
+
+# ── 重：人聲（已有 combined.wav 且講稿未改可刪此步，並把下游 needs 的 tts 改成 -）
+tts         | heavy  | -                 | python3 $SK/text-to-speech/scripts/tts_segments.py --input design/script.tts.md --gap 0.05 --voice-map host=preset:host-zh --combined-name combined.wav --out audio/voice --resume
+# ── 重：ASR 驗收分支（只聽改過的段；結果只擋交付）
+asr         | heavy? | tts               | $WC $SK/text-to-speech/scripts/asr_check.py --out audio/voice --lang zh --threads 8 --only-changed
+# ── 輕：稿件／cue／分鏡／comp（不等 ASR）
+script      | light  | -                 | python3 design/build_script.py
+cues        | light  | tts,script        | python3 $SK/video-subtitle/scripts/clause_cues.py audio/voice --out subs --stem $SLUG --order zh-en
+shots       | light  | cues              | python3 design/build_shots.py
+comp        | light  | shots             | python3 design/build_comp.py
+meta        | light  | comp              | python3 $SK/video-create/scripts/meta.py $V
+lint        | light? | comp              | python3 $SK/video-create/scripts/lint.py $V
+# ── 重：混音 → 本體渲染 ∥ 片尾卡 → 接片 → QA
+mix         | heavy  | meta              | python3 $SK/video-soundtrack/scripts/mix.py --video-dir $V --bgm audio/bed/bed.wav --duration $(python3 -c "import json;print(json.load(open('comp/page.meta.json'))['dur'])")
+render      | heavy  | mix               | python3 $SK/video-create/scripts/render.py full $V --audio audio/mix/mix.wav --slug $SLUG-body --post film
+ocues       | light  | cues,render       | python3 $SK/video-endcard-template/scripts/outro_cues.py --clauses subs/$SLUG.clauses.json --build work/build.json --out design/outro.cues.json && { [ -z "$(python3 $SK/video-endcard-template/scripts/render_outro.py --channel $CH --spec design/endcard.yaml --cues design/outro.cues.json --out work/outro --print-outro-voice 2>/dev/null | tail -1)" ] || python3 $SK/video-endcard-template/scripts/outro_cues.py --clauses subs/$SLUG.clauses.json --build work/build.json --out design/outro.cues.json --sig-intro; }   # OutroVoiceLaw／OutroVoiceGate OV3：先產 cues 供解析語言；有核可預錄檔＝重產、sig 起點取自介句（找不到 exit 4＝鏈失敗，不靜默退回逐片 TTS）
+outro       | heavy  | ocues             | python3 $SK/video-endcard-template/scripts/render_outro.py --channel $CH --spec design/endcard.yaml --cues design/outro.cues.json --out work/outro --name outro
+splice      | heavy  | render,outro      | python3 $SK/video-endcard-template/scripts/splice_outro.py --main out/$SLUG-body.mp4 --outro work/outro/outro.mp4 --cues design/outro.cues.json --out out/$SLUG.mp4 $(python3 $SK/video-endcard-template/scripts/render_outro.py --channel $CH --spec design/endcard.yaml --cues design/outro.cues.json --out work/outro --print-outro-voice 2>/dev/null | tail -1 | sed 's/^./--outro-voice &/')   # OutroVoiceLaw：核可預錄檔才帶；cues 須以 outro_cues.py --sig-intro 產
+aba         | heavy:ffmpeg | splice       | python3 $SK/video-audit/scripts/aba_repair.py out/$SLUG.mp4 --vdir $V   # AbaRepairLaw：孤立單格錯幀以前一格補＋重跑 FigureBlink 閘，連續壞格／補不了＝FAIL 交重渲
+qa          | heavy  | aba               | python3 $SK/video-create/scripts/qa.py $V
+# ── 輕：交付閘（ASR 與 QA 都過才算可交付；ASR 有誤聽 → 只重生那幾段再跑 --resume）
+deliver_ok  | light  | asr,qa            | grep -q ASR_OK $V/work/chain/asr.log && cp -f out/$SLUG.mp4 ../out/$SLUG.mp4

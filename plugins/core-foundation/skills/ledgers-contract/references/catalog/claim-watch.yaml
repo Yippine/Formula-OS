@@ -1,0 +1,33 @@
+id: claim-watch
+title: 佔位看守帳
+desc: 中心看守逾時佔位與未落地交辦的重派、響鈴、解除紀錄
+purpose: 回答哪個佔位或交辦何時被重派或解除，供去重；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/claim-watch.ndjson
+owner: persona:fos
+origin: package
+writer: claim_watch.py
+readers:
+- claim_watch.py
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: none
+fields:
+  type: object
+  required: [t, kind, key]
+retention: {keep: 180d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+iteration: converge
+note: 只有中心 ACS 會有這份；時間欄是 t（epoch 秒），不是 ts
+updated: '2026-12-24T10:40:00+08:00'

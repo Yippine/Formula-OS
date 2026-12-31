@@ -1,0 +1,75 @@
+id: user-view
+title: 我眼中的你
+desc: 中心人格對使用者的理解（時空帳）：每次覆盤或理解有變時寫一筆 checkpoint，v＝當下完整理解（規律條目＋出處）
+purpose: 永久：稽核軌跡，對使用者的理解演進需永久可查；回答中心人格何時對使用者形成了什麼理解；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 2.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: ledger-update
+readers:
+- user-view-ledger
+- persona_pack
+- h34_on_track_guard
+- ledger-read
+audience: all
+edit: free
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+  required:
+  - patterns
+  properties:
+    patterns:
+      type: array
+      maxItems: 50
+      items:
+        type: object
+        required:
+        - id
+        - text
+        properties:
+          id:
+            type: string
+            pattern: ^U[0-9]+$
+          text:
+            type: string
+            maxLength: 80
+          since:
+            type: string
+          seen:
+            type: integer
+            minimum: 1
+          src:
+            type: array
+            items:
+              type: string
+            maxItems: 5
+    review:
+      type: string
+      maxLength: 12
+    note:
+      type: string
+      maxLength: 80
+retention: forever
+status: active
+core: true
+class_scope:
+- hub
+- fos
+note: 261114 D137.5：state→event＋checkpoint（時空）；改版前
+  0 筆，無遷移；政策見 user-view-ledger skill
+iteration: converge
+updated: '2026-11-14T22:30:00+08:00'
+rotate:
+  max_bytes: 4MB

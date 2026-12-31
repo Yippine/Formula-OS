@@ -1,0 +1,8 @@
+# note-to-pdf 腳本第三方依賴（venv＝~/.local/share/aicore-n2p-venv；安裝步驟見 SKILL.md「前置」）
+beautifulsoup4              # bs4：n2p_verify 五閘解析 out.html
+Pillow                      # PIL：圖片尺寸／縮放
+playwright                  # n2p_build 列印 PDF（另需 playwright install chromium）
+PyMuPDF                     # fitz：PDF 頁面檢查
+opencc-python-reimplemented # opencc：依 locale 字形轉換
+PyYAML                      # yaml：frontmatter 讀寫
+pytest                      # scripts/tests 自測

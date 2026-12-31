@@ -1,0 +1,77 @@
+id: scroll-hide-rules
+title: scroll-hide-rules
+desc: 中心卷軸一切不顯示規則（≤12 條 when→then）
+purpose: 回答中心卷軸遇到什麼情境不該顯示；規則帳，情境→做法
+shape: config
+kind: rule
+format: yaml
+version: 2.0.0
+instance_of: session
+naming: '{fos}/skills/sessions-contract/references/scroll-hide-ledger.json'
+owner: persona:fos
+origin: package
+writer: 雙中心卷軸卡開發端
+readers:
+- hub_send_route
+- test_hub_summary_out
+- test_rule_ledger_gate
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+  required:
+  - id
+  - when
+  - then
+  - labels
+  - refs
+  - why
+  properties:
+    id:
+      type: string
+      pattern: ^SH[0-9]+$
+    when:
+      type: string
+    then:
+      type: string
+    labels:
+      type: array
+      items:
+        type: string
+    refs:
+      type: array
+      items:
+        type: string
+    why:
+      type: string
+    core:
+      type: string
+    status:
+      enum:
+      - active
+      - superseded
+      - deprecated
+retention: forever
+status: active
+legacy_path: '{fos}/skills/sessions-contract/references/scroll-hide-ledger.json'
+legacy_format: json
+legacy_owner: session
+legacy_scope: fos
+iteration: converge
+note: 261129 KindLaw 拆帳（同 review-lessons 先例 86ec2ea2）：本帳只留 rules（≤12 條 when→then，labels＝涵蓋的舊 id／hub_dup 標籤、refs＝案例 cid、why＝白話一句），原 63 條（情境／原話出處／擋點程式／是否回溯／腳本或 AI 判斷）整條逐字搬入流水帳 scroll-hide-cases；hub_send_route.hide_why 從流水帳讀各標籤隱藏原因（逐字不變）。新增隱藏規則必同步。舊註：中心卷軸一切不顯示規則（情境／原話出處／擋點程式／是否回溯／腳本或 AI 判斷）；規則表非時序，新增隱藏規則必同步
+legacy_readers:
+- hub_send_route
+- test_hub_summary_out
+legacy_layer: fos
+legacy_extra:
+  rotate: none
+updated: '2026-11-29T21:00:00+08:00'
+limits:
+  budget_chars: null
+  max_items: 12

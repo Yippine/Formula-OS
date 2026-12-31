@@ -1,0 +1,50 @@
+id: coach-judgment
+title: coach-judgment
+desc: CoachLandLaw
+purpose: 回答教練何時對什麼做了判斷；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/coach-judgment.ndjson
+owner: persona:fos
+origin: package
+writer: coach_note.py
+readers:
+- scope_lint
+- coach-ledger
+- session-hub-develop
+- session-hub-discuss
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 365d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: sessions/{hub.acs}/coach-judgment.ndjson
+legacy_format: ndjson
+legacy_owner: persona:{hub.seats.develop}
+legacy_scope: per-hub
+iteration: converge
+note: CoachLandLaw主線判斷固定落點：offtrack 另寫卷軸單一 item block（turn 欄指回）、ontrack 只記此帳本（靜默）；封包 {ts,hub,seat,verdict,why,text?,turn?,sid}
+legacy_readers:
+- scope_lint
+- '{hub.seats.develop}'
+- '{hub.seats.discuss}'
+legacy_layer: user
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-15T20:00:00+08:00'
+class_scope:
+- hub

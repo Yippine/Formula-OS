@@ -1,0 +1,5 @@
+{
+  "name": "core-agent",
+  "description": "agent 實體 CRUD 封裝（agent-* 8 件 + agents-contract；agent-role-* 角色實體另歸 core-role-*）",
+  "version": "0.1.27"
+}

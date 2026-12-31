@@ -1,0 +1,15 @@
+# skill-def-template 機械規則（templates-contract SkillTemplateLaw）：FOS skill＝定義／規則／架構／流程（formula-contract RefineLaw）
+id: skill-def
+title: FOS skill 骨架（定義／規則／架構／流程）
+audience: 建立、修改、審查 FOS skill 的窗與子代理
+applies_to: []
+rules:
+  need_any_re: ['^##\s*定義', '^##\s*規則', '^##\s*架構', '^##\s*(流程|Step)']
+inputs: [file]
+writer: skill-create／skill-update
+render: ai
+post: []
+iteration: converge
+status: active
+enforced_by: skill-audit A13（refine_lint.py drap）＋h43 RefineGate（rs 只降不升）
+note: skill 在 .claude/skills 不經 h23（只管 .ai-core），故 applies_to 留空，由 A13 與 h43 把關；舊 skill 缺格＝⚠️ 逐步遷移，新 skill 缺格＝❌

@@ -1,0 +1,5 @@
+{
+  "name": "connect-agent-cli",
+  "description": "外部 AI 代理 CLI（agy／Gemini 4）委派接口封裝：多帳號、機敏防護、額度閘、job 檔",
+  "version": "0.3.17"
+}

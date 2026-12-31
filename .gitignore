@@ -1,0 +1,95 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+*.tmp
+
+# Plugin hook runtime state（不入版控）
+plugins/*/hooks/memory-review-state.json
+plugins/*/hooks/memory-review-due-*.json
+plugins/*/state/
+# --- BEGIN AI-CORE MANAGED (gitignore-sync) ---
+# ============================================================
+# AI Core .gitignore 模板
+# 維護：.claude/skills/gitignore-sync/references/gitignore.template
+# ============================================================
+
+# ── Claude Code：保留設定與技能，忽略執行狀態 ──────────────
+.claude/*
+!.claude/settings.json
+!.claude/statusline.sh
+!.claude/output-styles/
+!.claude/skills/
+!.claude/hooks/
+!.claude/scripts/
+!.claude/trigger-map.md
+# 設計意圖：.claude/state/（runtime 狀態集中地：attention 鎖/ledger/WAL/seam/trace）
+# 不需顯式 ignore——上方 `.claude/*` 白名單機制已自動排除（state/ 永不加入白名單）。
+# 三分律：config(版控) / state(runtime 不版控, .claude/state/) / cache(可重建, .ai-core/index.json 例外保留供審計)。
+.claude/hooks/__pycache__/
+.claude/hooks/*.log
+.claude/hooks/state-*.json
+.claude/hooks/memory-review-state.json
+.claude/skills/.health-scan.state.json
+
+# ── AI Core：忽略任務執行與對話狀態 ────────────────────────
+.ai-core/tasks/
+.ai-core/sessions/
+.ai-core/chat/
+
+# ── AI Core self/：AI 自我狀態分級版控 ────────────────────
+# SOUL.md(憲法級)+RELATIONS.json(慢變·感情成長史) 入版控；
+# STATE.json(每 turn settle)+events.jsonl(append-only 高頻留痕) 為 runtime，不入版控。
+.ai-core/self/STATE.json
+.ai-core/self/events.jsonl
+.ai-core/self/decay-report.md
+.ai-core/self/DEPTH.json
+
+# ── AI Core Entity Cache ────────────────────────────────────
+.ai-core/.cache/
+.ai-core/projects/*/.cache/
+.ai-core/repos/*/.cache/
+
+# ── Obsidian App Config ─────────────────────────────────────
+.obsidian/
+
+# ── Resources：忽略媒體，保留 HTML Canvas ───────────────────
+**/resources/*
+!**/resources/*.html
+# 未來擴增格式加在此處（e.g. !**/resources/*.canvas）
+
+# ── External References（根目錄錨定）───────────────────────
+/references/
+
+# ── 圖片 / 影片 ─────────────────────────────────────────────
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+*.webm
+*.mov
+
+# ── 二進位文件格式 ──────────────────────────────────────────
+*.xmind
+
+# ── 暫存檔 ──────────────────────────────────────────────────
+tmp/
+.tmp_xmind*/
+
+# ── AI Core Secrets（本機環境變數，永不進版控）──────────────
+.ai-core/config/.env
+
+# ── docs-archive ImportLog（runtime 狀態，不入版控）─────────
+.ai-core/.import-log
+
+# ── AI Core runtime 鎖檔（hook 節流／圖譜髒旗標，不入版控；261028 i65）──
+.ai-core/graph-dirty.*
+.ai-core/.h13-throttle.*
+# --- END AI-CORE MANAGED ---
+
+# Hermes + Frappe MCP 統一環境變數（SSOT）
+.hermes/.env

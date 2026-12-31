@@ -1,0 +1,5 @@
+{
+  "name": "core-session",
+  "description": "session 實體 CRUD 與語意匯流排封裝（session-* 19 件 + sessions-contract + text-to-plain）",
+  "version": "0.19.88"
+}

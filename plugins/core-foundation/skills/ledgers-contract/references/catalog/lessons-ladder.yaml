@@ -1,0 +1,29 @@
+id: lessons-ladder
+title: 規則升級梯執行狀態
+desc: 規則升級梯執行狀態：上次跑 ladder 的時間戳
+purpose: 回答「現在是什麼」：規則升級梯執行狀態：上次跑 ladder 的時間戳
+shape: config
+format: json
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: lessons_ladder.py
+readers:
+- lessons-ledger
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: overlay
+time:
+  record_ts: none
+  validity: none
+fields:
+  type: object
+retention: forever
+status: active
+format_reason: 既有設定檔格式由讀取腳本固定，維持原格式
+updated: '2026-11-29T20:14:58+08:00'
+kind: state

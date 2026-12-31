@@ -1,0 +1,19 @@
+{
+  "r_text": 0.79,
+  "n_text": 15,
+  "r_image": 0.05,
+  "max_side": 1280,
+  "calibrated": true,
+  "_meta": {
+    "date": "2026-11-05",
+    "samples": 55,
+    "errors": 0,
+    "gray": 8,
+    "error_rate": 0.0,
+    "gray_rate": 0.145,
+    "labels": "haiku 看圖標註（固定題：主要價值是文字還是畫面）",
+    "rule": "r≤r_image→圖；n≥n_text→文；r≥r_text→文；其餘灰區",
+    "samples_source": "repo 內既有圖 55 張（使用者手機研討會翻拍 13、相機實景 14、租屋物件照 12、知乎文章圖 8、筆記圖檔 8）；非使用者指定實圖集，待使用者實圖校準（text_dominant_calib.py 重跑即可）",
+    "t2_cost": "haiku 看圖標註 55 張約 22.6 萬 token（≈4.1k／張）；灰區率 14.5% ⇒ 每 100 張約 15 張交 AI，≈6 萬 token"
+  }
+}

@@ -1,0 +1,18 @@
+# video-fiction-chat-template 機械規則（templates-contract SkillTemplateLaw）：故事片「虛構聲明聊天卡」單片設定＝design/fiction-chat.yaml；檢查＝scripts/fiction_chat_lint.py
+id: video-fiction-chat
+title: 虛構聲明聊天卡（主持人＋大 UU 對話；故事後、收尾卡前）
+audience: 合成的 AI（video-create／story-style）＋使用者抽查
+applies_to: ["**/.ai-core/videos/**/design/fiction-chat.yaml"]
+rules:
+  need_all_re: ['^channel:', '^lines:']
+  forbid_re: ['/home/[^/]+/', '[A-Za-z]:\\\\']
+  script: scripts/fiction_chat_lint.py   # 禁提字讀使用者層 creator-profile，讀不到＝違規
+inputs: [file, stdin]
+writer: null
+render: script
+post: []
+h23: true
+iteration: converge
+status: active
+enforced_by: text-to-template apply（template_lint）；story-style Review S12–S15 跑 scripts/fiction_chat_lint.py 與 story-style/scripts/story_audit.py
+note: 2026-11-22 i152 R2 新建（虛構聲明不放片頭，改收尾卡前的聊天卡；先說虛構再聊感受；禁提清單在使用者層 creator-profile）

@@ -1,0 +1,32 @@
+# send-template 機械規則（templates-contract SkillTemplateLaw）：段、結案回報、接續交辦三變體
+id: send
+title: writer turn（段／回報／接續）
+audience: 對端開發端／中心開發端
+applies_to: ["**/.ai-core/sessions/*/turns/discuss*/*-writer-*.md"]
+exclude: ["**/*.plain.md"]
+rules: {}
+variants:
+  segment:   # 首行不限（檔頭由 session-send 決定）；只要求看得出是使用者原話還是 AI 寫的
+    exclude: ["**/*-writer-callback-*.md", "**/*-writer-relay.md"]
+    rules:
+      need_any_re: ['^> ', '^\$\$', '\A(?:.*\n){0,9}.*使用者原話', '\A.*（\w+ 自動派）', '^### 我的解讀（未驗證）']   # 末項＝relay_role_gate 規定的討論端兩欄檔頭（沒引原話時也標明是 AI 解讀）
+  callback:
+    applies_to: ["**/.ai-core/sessions/*/turns/discuss*/*-writer-callback-*.md"]
+    rules:
+      head_re: '^⟨(callback|develop)\|[^⟩]+⟩'
+  relay:
+    applies_to: ["**/.ai-core/sessions/*/turns/discuss*/*-writer-relay.md"]
+    rules:
+      head_re: '^⟪relay R\d+/[^⟫]+⟫'
+      need_any_re: ['^- ']
+slots: {n: "1", max: "5", j: "1", m: "1"}
+inputs: [stdin, file]
+writer: session_views.py send
+render: script
+post: []
+supersedes: [t3-writer-segment]
+pinned: true
+iteration: eternal
+status: active
+enforced_by: 三支寫入腳本（session_views.py send、callbacks.py fire、sv_relay.py）＋h23（提示）
+note: 261223 依近 10 天實檔改寫：舊版要求每檔首行 ⟨…⟩，與 session-send 檔頭、自動接續檔都不合（87% 不符）；過時的是模板，不是產出

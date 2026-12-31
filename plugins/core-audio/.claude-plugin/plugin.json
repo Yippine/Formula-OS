@@ -1,0 +1,5 @@
+{
+  "name": "core-audio",
+  "description": "audio 實體 CRUD 封裝（audio-* 6 件 + audio-contract）",
+  "version": "0.1.14"
+}

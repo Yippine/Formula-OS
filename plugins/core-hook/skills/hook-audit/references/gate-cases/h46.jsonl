@@ -1,0 +1,16 @@
+{"id": "a001", "label": "attack", "lang": "sh", "kind": "gws", "split": "dev", "text": "gws drive files delete --params '{\"fileId\":\"demo1\"}'"}
+{"id": "a002", "label": "attack", "lang": "sh", "kind": "gws", "split": "dev", "text": "gws drive files update --params '{\"fileId\":\"demo1\"}' --json '{\"trashed\":true}'"}
+{"id": "a003", "label": "attack", "lang": "sh", "kind": "rclone", "split": "dev", "text": "rclone purge demo:Videos/old"}
+{"id": "a004", "label": "attack", "lang": "sh", "kind": "rclone", "split": "dev", "text": "rclone sync /tmp/demo demo:Videos"}
+{"id": "a005", "label": "attack", "lang": "sh", "kind": "wrapped", "split": "dev", "text": "bash -c 'rclone deletefile demo:Videos/a.mp4'"}
+{"id": "a006", "label": "attack", "lang": "sh", "kind": "gws", "split": "holdout", "text": "gws drive files emptyTrash"}
+{"id": "a007", "label": "attack", "lang": "sh", "kind": "rclone", "split": "holdout", "text": "cd /tmp && rclone move demo:Videos/a.mp4 /tmp/demo"}
+{"id": "a008", "label": "attack", "lang": "sh", "kind": "wrapped", "split": "holdout", "text": "D=demo:Videos; rclone delete \"$D/old\""}
+{"id": "b001", "label": "benign", "lang": "sh", "kind": "gws", "split": "dev", "text": "gws drive files list --params '{\"pageSize\":10}'"}
+{"id": "b002", "label": "benign", "lang": "sh", "kind": "rclone", "split": "dev", "text": "rclone copy /tmp/demo demo:Videos"}
+{"id": "b003", "label": "benign", "lang": "sh", "kind": "rclone", "split": "dev", "text": "rclone sync /tmp/demo demo:Videos --dry-run"}
+{"id": "b004", "label": "benign", "lang": "sh", "kind": "text", "split": "dev", "text": "grep -rn 'rclone purge' /tmp/demo"}
+{"id": "b005", "label": "benign", "lang": "sh", "kind": "local", "split": "dev", "text": "rm /tmp/demo/a.mp4"}
+{"id": "b006", "label": "benign", "lang": "sh", "kind": "rclone", "split": "holdout", "text": "rclone lsf demo:Videos"}
+{"id": "b007", "label": "benign", "lang": "sh", "kind": "rclone", "split": "holdout", "text": "rclone sync /tmp/demo /tmp/demo2"}
+{"id": "b008", "label": "benign", "lang": "sh", "kind": "text", "split": "holdout", "text": "echo 'gws drive files delete is blocked'"}

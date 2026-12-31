@@ -1,0 +1,59 @@
+id: turn-mood
+title: 每輪心情
+desc: ACS 每 turn 心情事件（情緒＋強度＋線索）；人格 mood 由此彙總
+purpose: 回答每輪對話當下人格是什麼情緒；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: session
+naming: sessions/{acs}/turn-mood.ndjson
+owner: persona:fos
+origin: package
+writer: emotion_state.py
+readers:
+- mood-ledger
+- ledger-read
+- ai-core-dream
+audience: all
+edit: free
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+  required:
+  - persona
+  - emotion
+  - w
+  properties:
+    persona:
+      type: string
+      pattern: ^[a-z0-9-]+$
+      maxLength: 40
+    emotion:
+      type: string
+      maxLength: 4
+    w:
+      type: number
+    cues:
+      type: array
+      maxItems: 3
+      items:
+        type: string
+        maxLength: 40
+retention: {keep: 365d, then: archive}
+status: active
+rotate:
+  max_bytes: 4MB
+core: false
+class_scope:
+- hub
+- fos
+note: 261115 i43（i42 報告 §5）心情兩層之事件層；每筆 ref＝{acs}:{turn}；空輪不寫；只准 ACS→人格 mood 方向彙總（人格 mood 每筆 ref 指回同一 ACS:turn），同一份心情不記兩次；子卡窗署名 fos、中心卡署名中心人格
+iteration: converge
+updated: '2026-11-15T20:00:00+08:00'

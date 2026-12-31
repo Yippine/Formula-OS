@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# AI Core global commit-msg title gate (git config --global core.hooksPath ~/.githooks)
+# Blocks commits whose TITLE (first non-comment line) contains CJK / fullwidth characters. Body may be any language.
+# Never bypass with --no-verify: reword the title in English instead.
+MSG="$1"
+TITLE="$(grep -v '^#' "$MSG" | sed '/^[[:space:]]*$/d' | head -n1)"
+BAD="$(printf '%s' "$TITLE" | LC_ALL=C.UTF-8 grep -oP '[\x{2E80}-\x{9FFF}\x{F900}-\x{FAFF}\x{FE30}-\x{FE4F}\x{FF00}-\x{FFEF}]' | tr -d '\n')"
+if [ -n "$BAD" ]; then
+  echo "✖ [title-gate] commit title 含中文／全形字元：$BAD" >&2
+  echo "   title: $TITLE" >&2
+  echo "   請改為英文、數字與半形標點後再提交（body 不限）。禁止 --no-verify 繞過。" >&2
+  exit 1
+fi
+# chain repo-local hook if any
+LOCAL="$(git rev-parse --git-dir)/hooks/commit-msg"
+[ "$(readlink -f "$LOCAL" 2>/dev/null)" = "$(readlink -f "$0")" ] && exit 0
+[ -x "$LOCAL" ] && exec "$LOCAL" "$@"
+exit 0

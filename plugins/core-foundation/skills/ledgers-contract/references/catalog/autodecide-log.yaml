@@ -1,0 +1,42 @@
+id: autodecide-log
+title: autodecide-log
+desc: persona:ray 帳：decision_ledger.py 寫、AutoDecide 讀
+purpose: 永久：稽核軌跡，自動代裁的決策需可追溯；回答 AutoDecide 何時依什麼自動裁了什麼；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:ray
+origin: package
+writer: decision_ledger.py
+readers:
+- AutoDecide
+audience: user-hubs
+edit: free
+sensitivity: personal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: config/autodecide-log.ndjson
+legacy_format: ndjson
+legacy_owner: persona:ray
+legacy_scope: shared
+iteration: converge
+legacy_readers:
+- AutoDecide
+legacy_layer: user
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

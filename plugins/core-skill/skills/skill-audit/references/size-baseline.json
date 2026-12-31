@@ -1,0 +1,1002 @@
+{
+  "law": "skills-contract Law 21 SizeLaw",
+  "root": ".claude/skills",
+  "files": {
+    "deck-create/scripts/gates/pptx-geom-diff.py": {
+      "lines": 515,
+      "func_lines": 82,
+      "complexity": 73
+    },
+    "fate-analysis/scripts/anchor-build.py": {
+      "lines": 575,
+      "func_lines": 91,
+      "complexity": 59
+    },
+    "fate-analysis/scripts/chart-compare.py": {
+      "lines": 433,
+      "func_lines": 85,
+      "complexity": 68
+    },
+    "fate-analysis/scripts/chart-figs.py": {
+      "lines": 621,
+      "func_lines": 105,
+      "complexity": 61
+    },
+    "fate-analysis/scripts/fa_common.py": {
+      "lines": 760,
+      "func_lines": 64,
+      "complexity": 62
+    },
+    "fate-analysis/scripts/hourgate-score.py": {
+      "lines": 779,
+      "func_lines": 143,
+      "complexity": 107
+    },
+    "fate-analysis/scripts/intake-check.py": {
+      "lines": 559,
+      "func_lines": 191,
+      "complexity": 133
+    },
+    "fate-analysis/scripts/l0-normalize.py": {
+      "lines": 590,
+      "func_lines": 189,
+      "complexity": 85
+    },
+    "fate-analysis/scripts/lint-report.py": {
+      "lines": 403,
+      "func_lines": 91,
+      "complexity": 83
+    },
+    "fate-analysis/scripts/report-assemble.py": {
+      "lines": 658,
+      "func_lines": 163,
+      "complexity": 103
+    },
+    "fate-analysis/scripts/timeline-build.py": {
+      "lines": 303,
+      "func_lines": 193,
+      "complexity": 142
+    },
+    "note-from-bilibili/scripts/bili_fetch.py": {
+      "lines": 853,
+      "func_lines": 52,
+      "complexity": 55
+    },
+    "note-from-pdf/scripts/hybrid_extract.py": {
+      "lines": 791,
+      "func_lines": 131,
+      "complexity": 74
+    },
+    "note-from-pdf/scripts/verify_twin.py": {
+      "lines": 415,
+      "func_lines": 131,
+      "complexity": 89
+    },
+    "note-from-pdf/scripts/xcheck.py": {
+      "lines": 286,
+      "func_lines": 174,
+      "complexity": 96
+    },
+    "note-from-video/scripts/vf_run.py": {
+      "lines": 804,
+      "func_lines": 122,
+      "complexity": 78
+    },
+    "note-import/scripts/ni_plan.py": {
+      "lines": 380,
+      "func_lines": 98,
+      "complexity": 72
+    },
+    "note-to-docx/scripts/md_to_docx.py": {
+      "lines": 869,
+      "func_lines": 140,
+      "complexity": 52
+    },
+    "note-to-pdf/scripts/n2p_build.py": {
+      "lines": 783,
+      "func_lines": 104,
+      "complexity": 87
+    },
+    "note-to-pdf/scripts/n2p_scan.py": {
+      "lines": 151,
+      "func_lines": 138,
+      "complexity": 122
+    },
+    "repo-update/scripts/branch_sync.py": {
+      "lines": 223,
+      "func_lines": 91,
+      "complexity": 99
+    },
+    "self-management-contract/scripts/ledger_lint.py": {
+      "lines": 245,
+      "func_lines": 65,
+      "complexity": 55
+    },
+    "session-sort/scripts/session_sort.py": {
+      "lines": 688,
+      "func_lines": 81,
+      "complexity": 77
+    },
+    "sessions-contract/scripts/card_rank.py": {
+      "lines": 870,
+      "func_lines": 62,
+      "complexity": 62
+    },
+    "sessions-contract/scripts/decision_ledger.py": {
+      "lines": 766,
+      "func_lines": 87,
+      "complexity": 53
+    },
+    "sessions-contract/scripts/effort_ledger.py": {
+      "lines": 941,
+      "func_lines": 95,
+      "complexity": 74
+    },
+    "sessions-contract/scripts/hub_body.py": {
+      "lines": 532,
+      "func_lines": 131,
+      "complexity": 101
+    },
+    "sessions-contract/scripts/hub_layout.py": {
+      "lines": 369,
+      "func_lines": 97,
+      "complexity": 56
+    },
+    "sessions-contract/scripts/hub_once.py": {
+      "lines": 558,
+      "func_lines": 97,
+      "complexity": 79
+    },
+    "sessions-contract/scripts/scroll.py": {
+      "lines": 355,
+      "func_lines": 93,
+      "complexity": 56
+    },
+    "sessions-contract/scripts/scroll_flush.py": {
+      "lines": 337,
+      "func_lines": 104,
+      "complexity": 92
+    },
+    "sessions-contract/scripts/scroll_model.py": {
+      "lines": 784,
+      "func_lines": 87,
+      "complexity": 62
+    },
+    "sessions-contract/scripts/scroll_parse.py": {
+      "lines": 651,
+      "func_lines": 109,
+      "complexity": 63
+    },
+    "sessions-contract/scripts/scroll_plan.py": {
+      "lines": 299,
+      "func_lines": 74,
+      "complexity": 52
+    },
+    "sessions-contract/scripts/scroll_reply.py": {
+      "lines": 777,
+      "func_lines": 176,
+      "complexity": 124
+    },
+    "sessions-contract/scripts/sv_cli.py": {
+      "lines": 278,
+      "func_lines": 215,
+      "complexity": 2
+    },
+    "sessions-contract/scripts/sv_notify_plan.py": {
+      "lines": 460,
+      "func_lines": 118,
+      "complexity": 86
+    },
+    "video-soundtrack/scripts/lyrics_align.py": {
+      "lines": 487,
+      "func_lines": 97,
+      "complexity": 51
+    },
+    "video-soundtrack/scripts/mix.py": {
+      "lines": 627,
+      "func_lines": 156,
+      "complexity": 97
+    }
+  },
+  "functions": {
+    "../hooks/attention_digest.py": {
+      "compose_digest_extras": 24
+    },
+    "../hooks/emotion_state.py": {
+      "apply": 31,
+      "main": 24,
+      "sync_user": 23
+    },
+    "../hooks/h12_injection_scan.py": {
+      "main": 27
+    },
+    "../hooks/h13_startup_check.py": {
+      "check_pulse": 22
+    },
+    "../hooks/h17_turn_ledger.py": {
+      "extract_turn": 22
+    },
+    "../hooks/h24_plain_guard.py": {
+      "bash_hits": 24
+    },
+    "../hooks/h30_plugin_reload_notice.py": {
+      "current_versions": 23,
+      "publish": 39,
+      "sweep": 39
+    },
+    "../hooks/h33_iterate_first.py": {
+      "run": 41
+    },
+    "../hooks/h3_stop_gate.py": {
+      "gc_session_mode_states": 22,
+      "main": 22
+    },
+    "../hooks/h7_attention_inject.py": {
+      "_merge_resend": 21,
+      "main": 50,
+      "session_mode_line": 36
+    },
+    "../hooks/night_digest.py": {
+      "section_dream": 28,
+      "section_heartbeat": 25
+    },
+    "../hooks/omega_index.py": {
+      "build_entry": 30,
+      "iter_entity_files": 34
+    },
+    "../hooks/pulse.py": {
+      "compute_pain": 27
+    },
+    "../hooks/recall_engine.py": {
+      "recall": 31
+    },
+    "../hooks/stop_gate_scans.py": {
+      "scan_dirty_inboxes": 22,
+      "scan_in_progress_agents": 22
+    },
+    "ai-core-contract/scripts/fos_cli.py": {
+      "doctor_checks": 48
+    },
+    "event-sort/scripts/build-index.py": {
+      "main": 31
+    },
+    "event-sync/scripts/event_sync.py": {
+      "Engine._pull_one": 25,
+      "Engine.upsert": 21,
+      "main": 29
+    },
+    "event-sync/scripts/event_wake.py": {
+      "_rule_hit": 22,
+      "classify": 38,
+      "main": 46
+    },
+    "event-sync/scripts/gcal_md.py": {
+      "render": 34
+    },
+    "event-sync/scripts/gws_client.py": {
+      "Gws._call": 31
+    },
+    "deck-create/scripts/gates/check-overflow.py": {
+      "main": 35
+    },
+    "deck-create/scripts/gates/measure-whitespace.py": {
+      "measure": 22
+    },
+    "deck-create/scripts/gates/pptx-geom-diff.py": {
+      "diff_records": 73,
+      "match_shapes": 25
+    },
+    "docx-checkpoint-create/scripts/qa_checkpoint.py": {
+      "_gates_g10_g11": 32,
+      "_gates_g12_g13": 23,
+      "_gates_g14_g15": 22,
+      "_gates_g1_g3": 26,
+      "_gates_g4_g6": 24
+    },
+    "docx-finalize/scripts/finalize.py": {
+      "derive": 23,
+      "main": 34
+    },
+    "docx-revise/scripts/apply_ops.py": {
+      "_apply_one": 45,
+      "_granular_replace": 23
+    },
+    "docx-revise/scripts/docx_revise.py": {
+      "main": 27,
+      "run_rebase": 29
+    },
+    "docx-revise/scripts/rebase_lib.py": {
+      "_clone_deleted_paragraph": 21,
+      "_demote_paragraph": 22,
+      "_rebase": 35
+    },
+    "docx-revise/scripts/revise_lib.py": {
+      "resolve_mode": 31
+    },
+    "docx-revise/scripts/verify_marks.py": {
+      "verify": 37
+    },
+    "fate-analysis/scripts/anchor-build.py": {
+      "add_facts": 27,
+      "base_rate": 29,
+      "build": 59,
+      "infer_years": 35,
+      "main": 40
+    },
+    "fate-analysis/scripts/bazi-facts.py": {
+      "guansha_state": 23,
+      "stem_clashes": 33,
+      "stem_combines": 36
+    },
+    "fate-analysis/scripts/calibrate.py": {
+      "cmd_blind": 26,
+      "cmd_hooks": 25,
+      "compute_weights": 24,
+      "verify_basis": 23
+    },
+    "fate-analysis/scripts/chart-compare.py": {
+      "cause_pillar": 28,
+      "compare_bazi": 68,
+      "compare_ziwei": 55,
+      "render_md": 23
+    },
+    "fate-analysis/scripts/chart-fetch.py": {
+      "parse_bazi": 29,
+      "parse_ziwei": 29
+    },
+    "fate-analysis/scripts/chart-figs.py": {
+      "bazi_notes": 51,
+      "bazi_svg": 61,
+      "relations": 33,
+      "shensha": 32,
+      "ziwei_svg": 45
+    },
+    "fate-analysis/scripts/fa_common.py": {
+      "status_of": 62
+    },
+    "fate-analysis/scripts/hourgate-score.py": {
+      "a1_auto": 29,
+      "perturb": 28,
+      "pick_batch": 21,
+      "score": 107
+    },
+    "fate-analysis/scripts/intake-check.py": {
+      "check": 133,
+      "schema_errors": 47
+    },
+    "fate-analysis/scripts/l0-normalize.py": {
+      "normalize": 85,
+      "resolve_place": 21
+    },
+    "fate-analysis/scripts/l2-verify.py": {
+      "check_zh": 29,
+      "check_ziwei": 35,
+      "own_bazi": 32
+    },
+    "fate-analysis/scripts/l3-candidates.py": {
+      "features": 21
+    },
+    "fate-analysis/scripts/ledger.py": {
+      "resolve": 29
+    },
+    "fate-analysis/scripts/lint-report.py": {
+      "kin_event_checks": 23,
+      "name_checks": 31,
+      "reader_checks": 83,
+      "status_checks": 27
+    },
+    "fate-analysis/scripts/lr_base.py": {
+      "crisis_hit": 21
+    },
+    "fate-analysis/scripts/lr_checks.py": {
+      "_chapter_paragraph": 37,
+      "_check_blacklist": 22,
+      "_check_sidecar": 37
+    },
+    "fate-analysis/scripts/name-grid.py": {
+      "compute": 35,
+      "enrich": 50
+    },
+    "fate-analysis/scripts/photo-qc.py": {
+      "main": 34,
+      "qc_one": 39
+    },
+    "fate-analysis/scripts/qh-grade.py": {
+      "grade": 30
+    },
+    "fate-analysis/scripts/ra_matrix.py": {
+      "gen_basis": 39,
+      "gen_event_matrix": 42,
+      "mapnet_picks": 42
+    },
+    "fate-analysis/scripts/ra_pages.py": {
+      "gen_birth": 49,
+      "gen_chart_basis": 47,
+      "gen_event_cards": 34,
+      "gen_ziwei_summary": 22
+    },
+    "fate-analysis/scripts/ra_qiyun.py": {
+      "school_lines": 31
+    },
+    "fate-analysis/scripts/ra_render.py": {
+      "render_reader": 34
+    },
+    "fate-analysis/scripts/ra_sections.py": {
+      "gen_completeness": 50,
+      "u5_questions": 46
+    },
+    "fate-analysis/scripts/report-assemble.py": {
+      "_finish": 29,
+      "assemble": 103,
+      "gen_given": 100,
+      "name_section": 93
+    },
+    "fate-analysis/scripts/rules-eval.py": {
+      "eval_rules.run": 22,
+      "main": 23,
+      "rule_direction": 28
+    },
+    "fate-analysis/scripts/timeline-build.py": {
+      "build": 142
+    },
+    "fate-analysis/scripts/update-case.py": {
+      "cmd_apply": 30,
+      "cmd_forecast": 35,
+      "summary_lines": 22
+    },
+    "formula-os-deploy/scripts/fos_deploy.py": {
+      "cmd_auto_update": 30,
+      "cmd_global": 24,
+      "cmd_migrate_renamed": 21,
+      "cmd_prune_project": 26,
+      "cmd_update_installed": 21
+    },
+    "formula-os-deploy/scripts/fos_deploy_doctor.py": {
+      "cmd_doctor": 22,
+      "deploy_rows": 29,
+      "release_signals": 21
+    },
+    "formula-os-deploy/scripts/fos_deploy_registry.py": {
+      "align_symlink_entries": 25
+    },
+    "formula-os-deploy/scripts/fos_deploy_scan.py": {
+      "cmd_scan": 21
+    },
+    "formula-os-release/scripts/fos_build.py": {
+      "hub_stale_gate": 22,
+      "release_slug": 35,
+      "run": 35
+    },
+    "formula-os-release/scripts/fos_drift.py": {
+      "scan_plugin": 23
+    },
+    "formula-os-release/scripts/fos_hooks.py": {
+      "plan": 21
+    },
+    "formula-os-release/scripts/fos_lint.py": {
+      "scan": 29
+    },
+    "formula-os-release/scripts/fos_smoke.py": {
+      "smoke": 25
+    },
+    "formula-os-release/scripts/fos_version.py": {
+      "decide": 22
+    },
+    "frappe-zh-tw-scan/scripts/scan_all_workspaces.py": {
+      "scan_workspaces": 22
+    },
+    "gitignore-sync/scripts/gitignore_sync.py": {
+      "main": 28,
+      "render": 22
+    },
+    "graph-query/scripts/query.py": {
+      "cmd_neighbors": 21
+    },
+    "graph-query/scripts/query_viz.py": {
+      "cmd_export": 30
+    },
+    "image-create/scripts/comfyui_generate.py": {
+      "main": 37
+    },
+    "note-from-bilibili/scripts/bili_fetch.py": {
+      "OpusRenderer.nodes": 24,
+      "OpusRenderer.para": 55,
+      "build_item": 26
+    },
+    "note-from-docx/scripts/convert.py": {
+      "convert": 25
+    },
+    "note-from-gemini/scripts/run.py": {
+      "main": 33
+    },
+    "note-from-google-ai/scripts/run.py": {
+      "ingest_main": 21,
+      "main": 38
+    },
+    "note-from-html/scripts/extract.py": {
+      "walk": 30
+    },
+    "note-from-pdf/scripts/convert.py": {
+      "_selftest": 28
+    },
+    "note-from-pdf/scripts/hybrid_extract.py": {
+      "_pass2_vlm": 22,
+      "analyze": 28,
+      "main": 74,
+      "ocr_regions": 28,
+      "order_items": 28,
+      "text_lines": 35,
+      "xycut": 25
+    },
+    "note-from-pdf/scripts/hybrid_tables.py": {
+      "_fix_interleaved": 26,
+      "_table_grid": 41,
+      "_table_layout": 43,
+      "plan_tables": 37
+    },
+    "note-from-pdf/scripts/md_struct.py": {
+      "_selftest": 46,
+      "flow_blocks": 44,
+      "render": 29,
+      "vlm_blocks": 43
+    },
+    "note-from-pdf/scripts/twin_splice.py": {
+      "list_pending": 25,
+      "splice": 47
+    },
+    "note-from-pdf/scripts/verify_twin.py": {
+      "layout_gates": 27,
+      "verify": 89
+    },
+    "note-from-pdf/scripts/xcheck.py": {
+      "xcheck": 96
+    },
+    "note-from-pptx/scripts/extract.py": {
+      "_shape_to_blocks": 25
+    },
+    "note-from-session/scripts/nf_cite.py": {
+      "cmd_cite": 25
+    },
+    "note-from-session/scripts/nf_entity.py": {
+      "cmd_collect": 32,
+      "segments": 21
+    },
+    "note-from-video/scripts/vf_ocr.py": {
+      "cmd_probe": 33
+    },
+    "note-from-video/scripts/vf_run.py": {
+      "build_lines": 30,
+      "cmd_place": 21,
+      "cmd_run": 78,
+      "render": 32
+    },
+    "note-from-youtube/scripts/yt_fetch_video.py": {
+      "inbox_ingest": 24,
+      "main": 50
+    },
+    "note-from-zhihu/scripts/run.py": {
+      "author_execute": 36,
+      "list_author": 32
+    },
+    "note-from-zhihu/scripts/zhihu_convert.py": {
+      "Converter.block": 48,
+      "extract_item": 23
+    },
+    "note-from-zhihu/scripts/zhihu_dedup.py": {
+      "plan_items": 26
+    },
+    "note-import/scripts/ni_assets.py": {
+      "carry": 24
+    },
+    "note-import/scripts/ni_dispatch.py": {
+      "transcribe": 33
+    },
+    "note-import/scripts/ni_pair_check.py": {
+      "main": 36
+    },
+    "note-import/scripts/ni_plan.py": {
+      "main": 72
+    },
+    "note-import/scripts/ni_selftest.py": {
+      "p2_cases": 25
+    },
+    "note-prereq/scripts/np_tree.py": {
+      "analyse": 42
+    },
+    "note-revise/scripts/md_blocks.py": {
+      "parse": 24
+    },
+    "note-revise/scripts/md_marks.py": {
+      "diff_segments": 22
+    },
+    "note-revise/scripts/note_revise.py": {
+      "main": 36,
+      "resolve_mode": 25
+    },
+    "note-sort/scripts/build-index.py": {
+      "main": 28
+    },
+    "note-to-docx/scripts/build_reference.py": {
+      "build": 24
+    },
+    "note-to-docx/scripts/docx_style.py": {
+      "apply_sections": 28,
+      "paginate_tables": 23
+    },
+    "note-to-docx/scripts/md_to_docx.py": {
+      "convert": 52,
+      "fix_tables": 22
+    },
+    "note-to-docx/scripts/word_render.py": {
+      "check_pdf": 40
+    },
+    "note-to-pdf/scripts/n2p_backfill.py": {
+      "recover_meta": 21
+    },
+    "note-to-pdf/scripts/n2p_brief.py": {
+      "main": 21
+    },
+    "note-to-pdf/scripts/n2p_build.py": {
+      "render_fence": 26,
+      "render_lines": 87,
+      "render_source": 23,
+      "render_table": 38
+    },
+    "note-to-pdf/scripts/n2p_common.py": {
+      "_selftest": 42,
+      "fence_kind": 21,
+      "visual_candidates": 40
+    },
+    "note-to-pdf/scripts/n2p_linkonly.py": {
+      "main": 32
+    },
+    "note-to-pdf/scripts/n2p_scan.py": {
+      "main": 122
+    },
+    "note-to-pdf/scripts/n2p_typoscan.py": {
+      "scan": 47
+    },
+    "note-to-pdf/scripts/n2p_verify.py": {
+      "g2": 26
+    },
+    "note-to-pdf/scripts/n2p_writeback.py": {
+      "fm_log": 23
+    },
+    "notes-contract/scripts/cjk_typo.py": {
+      "_punct": 26
+    },
+    "notes-contract/scripts/note_entry.py": {
+      "lint": 32
+    },
+    "prod-mode/scripts/prod_share.py": {
+      "cmd_handoff": 26,
+      "main": 21
+    },
+    "project-sort/scripts/build-index.py": {
+      "main": 24
+    },
+    "repo-code-fetch/scripts/ensure_code.py": {
+      "main": 21
+    },
+    "repo-sort/scripts/build-index.py": {
+      "main": 26
+    },
+    "repo-update/scripts/branch_sync.py": {
+      "main": 99
+    },
+    "schedule-contract/scripts/entry_check.py": {
+      "validate": 35
+    },
+    "schedule-contract/scripts/reconcile.py": {
+      "_decide": 21
+    },
+    "schedule-contract/scripts/schedule.py": {
+      "cmd_list": 27
+    },
+    "self-management-contract/scripts/daily_plan.py": {
+      "render": 35
+    },
+    "self-management-contract/scripts/ledger_lint.py": {
+      "lint": 55
+    },
+    "self-management-contract/scripts/resgate_policy.py": {
+      "admit": 25
+    },
+    "self-management-contract/scripts/resgate_watch.py": {
+      "watch": 24
+    },
+    "self-management-contract/scripts/scope_entities.py": {
+      "cmd_hub": 47
+    },
+    "self-management-contract/scripts/scope_lint.py": {
+      "s1_hub_keyed": 26,
+      "s2_cards": 28,
+      "s6_coach": 41,
+      "s8_settings": 27
+    },
+    "session-sort/scripts/build-index.py": {
+      "main": 26
+    },
+    "session-sort/scripts/session_sort.py": {
+      "apply_filters": 37,
+      "build": 57,
+      "main": 32,
+      "render": 77,
+      "scan_jsonl": 28
+    },
+    "sessions-contract/scripts/acs_merge.py": {
+      "_plan_callbacks": 21,
+      "_plan_scroll": 35,
+      "plan_cards": 28
+    },
+    "sessions-contract/scripts/callbacks.py": {
+      "auto_report": 32
+    },
+    "sessions-contract/scripts/card_merge.py": {
+      "apply": 23,
+      "plan": 44,
+      "revert": 32
+    },
+    "sessions-contract/scripts/card_rank.py": {
+      "budget": 22,
+      "card_facts": 41,
+      "main": 23,
+      "plan": 62,
+      "report": 29
+    },
+    "sessions-contract/scripts/card_rank_text.py": {
+      "capacity_text": 21
+    },
+    "sessions-contract/scripts/decision_ledger.py": {
+      "mine": 52
+    },
+    "sessions-contract/scripts/effort_ledger.py": {
+      "dashboard": 74,
+      "main": 32,
+      "scan": 45,
+      "summary": 26
+    },
+    "sessions-contract/scripts/hub_body.py": {
+      "_hub_body": 91,
+      "_hub_gather": 26,
+      "_hub_resort": 101,
+      "_hub_specs": 29,
+      "cross_hub_guard": 24
+    },
+    "sessions-contract/scripts/hub_collect.py": {
+      "collect_manual": 21,
+      "focus": 25,
+      "merged_late_units": 22,
+      "reopen_own": 22
+    },
+    "sessions-contract/scripts/hub_layout.py": {
+      "_layout": 56
+    },
+    "sessions-contract/scripts/hub_once.py": {
+      "budget": 32,
+      "decision_once": 79,
+      "interim_turns": 27
+    },
+    "sessions-contract/scripts/hub_route.py": {
+      "origin_hub": 25
+    },
+    "sessions-contract/scripts/hub_seen.py": {
+      "_parse_writer": 29,
+      "sent_units": 21
+    },
+    "sessions-contract/scripts/hub_send_route.py": {
+      "pointer_status": 25,
+      "split_plan": 49
+    },
+    "sessions-contract/scripts/scroll.py": {
+      "_main": 56
+    },
+    "sessions-contract/scripts/scroll_flush.py": {
+      "compose": 31,
+      "flush": 92
+    },
+    "sessions-contract/scripts/scroll_ingest.py": {
+      "_replied_turns": 22,
+      "_sync_core": 24,
+      "resplit": 21,
+      "sync_plan": 26
+    },
+    "sessions-contract/scripts/scroll_model.py": {
+      "resolve_ids": 62,
+      "split_items": 26
+    },
+    "sessions-contract/scripts/scroll_parse.py": {
+      "_strip_ack_cmds": 24,
+      "ask_consent_hits": 22,
+      "classify": 35,
+      "parse": 63
+    },
+    "sessions-contract/scripts/scroll_plan.py": {
+      "compose_turns": 52
+    },
+    "sessions-contract/scripts/scroll_plan_parts.py": {
+      "_chat_merge": 31
+    },
+    "sessions-contract/scripts/scroll_qmark.py": {
+      "qmark_keep": 38
+    },
+    "sessions-contract/scripts/scroll_queue.py": {
+      "attempt": 25
+    },
+    "sessions-contract/scripts/scroll_refs.py": {
+      "landed_by": 36,
+      "prune_apply": 37,
+      "prune_plan": 36
+    },
+    "sessions-contract/scripts/scroll_reply.py": {
+      "answer": 30,
+      "answer_once_fix": 30,
+      "carry_frame": 31,
+      "consume": 124,
+      "cut_units": 30
+    },
+    "sessions-contract/scripts/scroll_state.py": {
+      "load_guard": 23
+    },
+    "sessions-contract/scripts/scroll_store.py": {
+      "write_md": 21
+    },
+    "sessions-contract/scripts/solo.py": {
+      "solo_enter": 22
+    },
+    "sessions-contract/scripts/sv_autodecide.py": {
+      "_turn_write_core": 29,
+      "autodecide_overturn": 27,
+      "autodecide_rewrite": 21,
+      "cmd_turn_write": 24,
+      "send_multi": 41
+    },
+    "sessions-contract/scripts/sv_cards_write.py": {
+      "render_field": 38
+    },
+    "sessions-contract/scripts/sv_develop.py": {
+      "develop_enter": 31,
+      "discuss_reply": 21
+    },
+    "sessions-contract/scripts/sv_discuss.py": {
+      "discuss_enter": 28,
+      "plain_claim": 42
+    },
+    "sessions-contract/scripts/sv_identity.py": {
+      "heal_job": 25
+    },
+    "sessions-contract/scripts/sv_notify_plan.py": {
+      "notify_plan": 86
+    },
+    "sessions-contract/scripts/sv_notify_run.py": {
+      "_notify_run": 21,
+      "cmd_tail_sync": 22
+    },
+    "sessions-contract/scripts/sv_order.py": {
+      "pin_edit": 26,
+      "plan_insert": 21
+    },
+    "sessions-contract/scripts/sv_pins.py": {
+      "cmd_pin": 28,
+      "cmd_spawn": 33,
+      "write_target": 21
+    },
+    "sessions-contract/scripts/sv_plain.py": {
+      "plain_hollow": 21,
+      "plain_write": 33
+    },
+    "sessions-contract/scripts/sv_relay.py": {
+      "relay_plan": 24
+    },
+    "skill-audit/scripts/size_scan.py": {
+      "main": 23
+    },
+    "squash-release-all/scripts/release_all.py": {
+      "_sessions": 22,
+      "inspect": 39,
+      "render_scan": 33
+    },
+    "stack-pack-audit/scripts/stack_pack_audit.py": {
+      "main": 23
+    },
+    "task-update/scripts/tasklist_io.py": {
+      "merge3": 30
+    },
+    "text-to-speech/scripts/tts_segments.py": {
+      "_run": 50,
+      "parse_markup_line": 25
+    },
+    "video-assets/scripts/ledger.py": {
+      "add_row": 22,
+      "credits_text": 30,
+      "main": 30
+    },
+    "video-assets/scripts/openverse_image.py": {
+      "main": 22
+    },
+    "video-assets/scripts/qg2.py": {
+      "_stage_lg1": 23,
+      "_stage_rows": 32,
+      "_stage_scan": 36
+    },
+    "video-create/references/livefx-example-v3.py": {
+      "frame": 46
+    },
+    "video-create/scripts/film_metrics.py": {
+      "cmd_carry": 28
+    },
+    "video-create/scripts/manifest_media.py": {
+      "infer": 28
+    },
+    "video-create/scripts/speech_lint.py": {
+      "main": 27
+    },
+    "video-highlights/scripts/stills.py": {
+      "_stage_write_images": 22
+    },
+    "video-reframe/scripts/reframe.py": {
+      "main": 48
+    },
+    "video-reframe/scripts/reframe_analyze.py": {
+      "analyze": 46,
+      "gap_analysis": 39
+    },
+    "video-reframe/scripts/reframe_analyze_checks.py": {
+      "write_diff": 35
+    },
+    "video-reframe/scripts/reframe_analyze_seg.py": {
+      "load_inputs": 24
+    },
+    "video-reframe/scripts/reframe_detect.py": {
+      "run": 26,
+      "stage_rescue": 21
+    },
+    "video-reframe/scripts/reframe_render.py": {
+      "main": 39
+    },
+    "video-rough-cut/scripts/cutlist.py": {
+      "marker_rows": 24
+    },
+    "video-rough-cut/scripts/reshoot.py": {
+      "split_retake": 25
+    },
+    "video-rough-cut/scripts/review.py": {
+      "main": 38
+    },
+    "video-sort/scripts/video_migrate_layout.py": {
+      "main": 30
+    },
+    "video-soundtrack/scripts/lyrics_align.py": {
+      "main": 49,
+      "refine": 46,
+      "refine_v2": 51,
+      "repair_gaps": 25
+    },
+    "video-soundtrack/scripts/lyrics_zoom.py": {
+      "main": 23
+    },
+    "video-soundtrack/scripts/mix.py": {
+      "main": 97
+    },
+    "video-soundtrack/scripts/qg6.py": {
+      "run": 45
+    },
+    "video-subtitle/scripts/dub_map.py": {
+      "_distill_segment": 30,
+      "cmd_distill": 23
+    },
+    "videos-contract/scripts/video_paths.py": {
+      "main": 29,
+      "probe": 21
+    },
+    "voice-extract/scripts/voice_extract.py": {
+      "_stage_align": 25
+    },
+    "web-fetch-dynamic/scripts/fetch.py": {
+      "fetch": 21
+    },
+    "workflow-role-progress-report/scripts/month_rollover.py": {
+      "rebuild_row": 28
+    }
+  }
+}

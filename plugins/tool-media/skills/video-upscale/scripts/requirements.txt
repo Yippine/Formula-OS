@@ -1,0 +1,8 @@
+# video-upscale uses TWO runtimes:
+#  1. ~/.venvs/fbcrop  (crops/join stages: numpy + opencv + ffmpeg) -- same venv as video-reframe, see its requirements.txt
+#  2. ~/.venvs/seedvr2 (run stage: SeedVR2 CLI). Verified set (2026-10-01, RTX 5080 16 GB, sm_120):
+#       torch==2.11.0+cu128 (pip install torch --index-url https://download.pytorch.org/whl/cu128)
+#       safetensors numpy tqdm psutil einops omegaconf diffusers peft rotary_embedding_torch opencv-python gguf
+#       matplotlib huggingface_hub sageattention
+#     repo: https://github.com/numz/ComfyUI-SeedVR2_VideoUpscaler  (verified commit 4490bd1f, Apache-2.0 weights)
+#     weights (seedvr2_ema_3b_fp8_e4m3fn.safetensors + ema_vae_fp16.safetensors) auto-download on first CLI run

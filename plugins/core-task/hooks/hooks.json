@@ -1,0 +1,12 @@
+{
+  "description": "i30.P2 entity-scoped：task 域 hook（h10 SessionStart Stale Tasks，隨 core-task 帶走）。lib 依賴（aicore_paths）透過 sys.path sibling bootstrap 指向已安裝的 core-foundation/hooks。",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/h10_stale_tasks.py\"" }
+        ]
+      }
+    ]
+  }
+}

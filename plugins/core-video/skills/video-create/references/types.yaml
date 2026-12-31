@@ -1,0 +1,188 @@
+# video-create type registry（TypeLaw＋RouteLaw SSOT；261026 i28 由 video-animate 隨入口改名）。genre 欄位值＝slug。
+# 規則見 SKILL.md TypeLaw；分類軸／晉升門 G_a／G_b／G_c 推導見 task 260101-demo-854b90 references/i18_r01_type-taxonomy.formula.md。
+# 新增 type：先填登錄卡（status planned）→ 調研報告＋卡齊（G_a → incubating）→ 樣片 QG7 PASS＋使用者 QG8（G_b → active）。
+version: 2
+axes:
+  op: [generate, illustrate, enhance, cut]   # 決策樹：實拍為主畫面？→保留連續時間軸 enhance／否 cut；否→使用者音軌為主時間軸 illustrate／否 generate；ChainRule：有 cut 即 cut；謂詞定義見 i26_r01 §2.1
+  clock: [music, speech, story]              # story＝殘差類（≡ ClockLaw plan）；speech ≡ voice
+  track: {micro: "<=40s", short: "40-60s", long: ">60s"}
+lifecycle: [planned, incubating, active, deprecated, routed]   # routed＝入口認得、executor 非入口
+# 雙層分類（i31，261026）：主檔 `type`＝實體層內容類別（所有影片含外部抓取，7 值）；`genre`＝本檔 slug（製作形式，只有自製片有）；`track`＝時長級（axes.track）。三欄正交、不得互填
+# type 判定（先中先得）：未剪→ recording（事件／螢幕錄影）｜footage（實拍生活原片）；已剪→ story（虛構）→ music（音樂主導）→ lecture（單一主講／說明／產品介紹）→ talk（多人對話）→ documentary（殘差＝其餘紀實）
+entity_types: [recording, footage, story, music, lecture, talk, documentary]
+genre_to_type:   # new.py／FUG A1 預填 default；使用者可改為 allowed 內任一值
+  explainer: {default: lecture, allowed: [lecture]}
+  hype: {default: documentary, allowed: [documentary, music, lecture]}
+  footage-fx: {default: documentary, allowed: [documentary, music]}
+  cinematic: {default: story, allowed: [story]}
+  procedural: {default: documentary, allowed: [documentary, story, music]}
+  lyric-mv: {default: music, allowed: [music]}
+  lecture: {default: lecture, allowed: [lecture]}
+  talk: {default: talk, allowed: [talk]}
+  picturebook: {default: story, allowed: [story]}
+  montage: {default: documentary, allowed: [documentary, music]}
+  speech-fx: {default: lecture, allowed: [lecture, talk, documentary]}
+  recap: {default: documentary, allowed: [documentary, talk, lecture, music]}
+  screen-demo: {default: lecture, allowed: [lecture]}
+  clip: {default: story, allowed: [story, documentary]}
+share_scopes: [work, personal]   # ShareScopeLaw：主檔 `share_scope`＝分享範圍（⊥ domain）；FUG A6 定；缺欄位＝personal（從嚴）；media_backup.py 依此分 Drive Work／Personal
+# 身分＝op×clock（格）×discriminator（格內判準，order 先中先得）；aliases 只在格內挑
+# owner＝入口（恆 video-create）；executor＝主責做片 skill（self＝video-create 內建流程 QG0–QG8）；i28 改名完成，executor_now 對照表已刪
+# pipeline（i28，RouteLaw）：入口依序轉交的 skill 鏈；self＝本入口內建流程；`X@Sn`＝self 第 n 步內呼叫的站；video-assets／video-soundtrack 為 self 共用站不列
+#   不變式：executor ∈ pipeline（self ≡ video-create）；planned 型的 pipeline 為預定鏈，G_a 前入口不執行
+# split_target：SkillSplitLaw 預留的子 skill 名（video-film／video-fx／video-lecture，依引擎＋流程切、不照時長切）；未達拆分門檻＝不建，流程留入口
+# source_routes（RouteLaw 第一層）：先判輸入來源，再判片種；只有「給檔案＋加工意圖」才進 types，純給檔案＝登記
+source_routes:
+  url: {to: "note-from-{來源} --video-only", note: "要筆記一起則 --video；G5 網址來源一律 note-from-{來源}，依命名推導，無對應來源 skill 才回報 gap（244 知會，commit 009dac1）"}
+  file: {to: register, ref: references/register.md, note: "本機影片檔／目錄／videos/_inbox/{來源}/ 且無加工意圖；純音訊→audio-create、靜態圖→image-create"}
+  brief: {to: types, note: "自然語言／圖／note／brief.md／檔案＋加工意圖（特效、去片尾、剪精華）→ TypeLaw 判片種 → pipeline"}
+# PrevizScaleLaw 起始比例表 v1（i34，261026）：V1–V3 用量隨 type／片長／幕數／素材量成比例；每片在 first-gate.md 記 previz_actual，
+# scripts/fug_stats.py 彙整，同 type 累積 ≥5 片且實際偏離預設 ≥30% 才改本表
+# V1 張數＝clamp(v1_base＋⌈scenes／v1_per⌉（v1_per＝0 不加）－asset_rich, 1, v1_max)；asset_rich＝使用者已給參考片或品牌套件或主角素材齊（1，否則 0）
+# V2＝全片低保真預演（同引擎 stills 依 dur_plan_s 排時間軸；on 條件見 v2）；V3 秒數＝clamp(v3_ratio×dur, v3_min, v3_max)，v3_ratio＝0 為不做
+# 引擎律：V1–V3 一律用本片同一引擎出低保真畫面（fos-sp／three.js：render.py stills、--only；Blender：Eevee 低取樣）；生圖模型只在 engine 含 gen-i2v（cinematic）時用來產起始幀
+previz_scale:
+  explainer:   {v1_base: 1, v1_per: 8, v1_max: 3, v2: "dur>60", v3_ratio: 0, v3_min: 0, v3_max: 0}
+  hype:        {v1_base: 1, v1_per: 0, v1_max: 1, v2: "off", v3_ratio: 0, v3_min: 0, v3_max: 0}      # v1 成片即 slice
+  footage-fx:  {v1_base: 1, v1_per: 0, v1_max: 2, v2: "off", v3_ratio: 0, v3_min: 0, v3_max: 0}      # V1＝原幀 vs 加工幀對照
+  cinematic:   {v1_base: 2, v1_per: 6, v1_max: 5, v2: "on", v3_ratio: 0.1, v3_min: 5, v3_max: 15}   # V1＝角色＋定場（Qwen-Image 起始幀）；V2 起始幀串 animatic
+  procedural:  {v1_base: 6, v1_per: 0, v1_max: 6, v2: "off", v3_ratio: 0, v3_min: 0, v3_max: 0}      # V1＝v1 HTML 的 6 張關鍵格（每鏡至少 1 張），出完即停等使用者（types/procedural.md BudgetLaw）
+  lyric-mv:    {v1_base: 1, v1_per: 4, v1_max: 4, v2: "off", v3_ratio: 0.1, v3_min: 10, v3_max: 15} # v1_per 以段落數計；V3＝副歌
+  default:     {v1_base: 1, v1_per: 6, v1_max: 3, v2: "dur>60", v3_ratio: 0.05, v3_min: 5, v3_max: 10} # 未列 type 起手值
+types:
+  - slug: explainer
+    name_zh: 說明片
+    aliases: [說明影片, 介紹片, 動畫說明]
+    status: active
+    owner: video-create
+    executor: video-create
+    pipeline: [self]
+    discriminator: {order: 2, ask: "有資訊要傳達？"}
+    op: generate
+    clock: story
+    track: {allowed: [micro, short, long], default: short}
+    ratio: {allowed: ["16:9", "1:1", "9:16"], default: "16:9"}
+    dur_default_s: 60
+    engine: fos-sp
+    opening: delayed           # 第一個動作延後 0.1–0.3s（lint.py M4）
+    input: {required: [brief], optional: [assets, bgm, voice]}
+    gates: [facts-verified, brand-outro-1s]
+    template: compose-guide.md#explainer
+    variants:   # 同片種的來源變體：只換風格綁定與輸入，不換引擎（261216）
+      blog: {aliases: [blog 影片, blog video, 部落格影片, 文章影片], clock: speech, input: {required: [article, locked-script], optional: [voice, figures]}, style: dialogue-explainer-style, board: design/motion-board.md, gate: "motion-explainer-style/scripts/motion_board_check.py", note: "note-to-blog 文章＋已定稿英文兩人對白稿；不寫稿、只做 UI（styles-contract DefaultBind:blog）；純旁白稿用 --style motion-explainer-style，同一鏡頭表與同一支閘（frontmatter style 切換）"}
+    boundary: "AI 寫稿、圖解密集；使用者給音軌者歸 lecture；blog 文章＋定稿講稿＝variant blog"
+    evidence: {samples: [260101-demo-a63c21], qg7: PASS}
+
+  - slug: hype
+    name_zh: 卡點短片
+    aliases: [卡點, 抖音卡點, 卡點短片]
+    status: active
+    owner: video-create
+    executor: video-create
+    pipeline: [self]
+    op: generate
+    clock: music
+    track: {allowed: [micro, short], default: micro}
+    ratio: {allowed: ["9:16", "1:1"], default: "9:16"}
+    dur_default_s: 17.5
+    engine: fos-sp
+    opening: on_beat
+    input: {required: [brief, bgm], optional: [assets]}
+    gates: [beat-snap-3f, full-impact-le-3, drop-subject-motion, face-every-frame]
+    template: compose-guide.md#hype
+    boundary: "畫面為合成；保留實拍時間軸者歸 footage-fx；唱歌詞者歸 lyric-mv"
+    evidence: {samples: [260101-demo-db93cb, 260101-demo-622c01], qg7: PASS}
+
+  - slug: footage-fx
+    name_zh: 實拍特效
+    aliases: [影片特效, 抖音特效, 舞蹈特效, 去片尾, 更動態, livefx]
+    status: active
+    owner: video-create
+    executor: video-create
+    split_target: video-fx   # SkillSplitLaw 未達（active 成片 1 支），不建
+    pipeline: [self]   # livefx 分流（live-action-fx.md）
+    layers: {optional: [lyrics]}   # 實拍演唱 MV 一鏡到底＝本 type＋歌詞層
+    op: enhance
+    clock: music
+    track: {allowed: [micro, short], default: micro}
+    ratio: {allowed: ["9:16", "16:9"], default: "9:16"}
+    dur_default_s: null        # 原片長
+    engine: livefx
+    opening: on_beat
+    input: {required: [footage], optional: [bgm]}
+    gates: [livefx-jank, platform-outro-trim, watermark-intact, face-every-frame, provenance-disclosed]
+    template: live-action-fx.md
+    boundary: "保留連續時間軸只加工；剪選精華歸 recap（video-rough-cut）"
+    evidence: {samples: [260101-demo-7a565f], qg7: PASS}
+
+  - slug: cinematic
+    name_zh: 電影短片
+    aliases: [電影大片, 電影感, 微電影, 短片電影]
+    status: incubating
+    owner: video-create
+    executor: video-create   # 入口編排合成；鏡頭由 video-clip（WAN）S6 批次生成、當素材入帳（i20 §4）
+    split_target: video-film   # SkillSplitLaw 未達（incubating、無 active 成片），不建
+    pipeline: [self, video-clip@S6]
+    discriminator: {order: 3, ask: "連續鏡頭、靠人物與鏡頭語言？"}
+    op: generate
+    clock: story
+    track: {allowed: [short, long], default: long}   # 起手 60–90s 無對白預告長度，可讀性過了再擴
+    ratio: {allowed: ["16:9"], default: "16:9"}
+    dur_default_s: 90
+    engine: gen-i2v+fos-sp       # Qwen-Image 參考圖／起始畫面 → WAN 2.2 i2v（皆 Apache-2.0）→ fos-sp 合成字卡調色；純程式只做片頭字卡
+    opening: cold_open
+    input: {required: [logline, beat-sheet], optional: [character-bible, assets, bgm]}
+    gates: [G-Story, G-Char, G-Read-80, G-Shot, G-Motion, G-Brief]   # 定義見 types/cinematic.md §閘
+    template: types/cinematic.md
+    boundary: "無資訊義務、靠人物與鏡頭語言；翻頁插畫歸 picturebook；只要生成單支片段歸 clip"
+    evidence: {research: references/i20_r01_cinematic-film-research.formula.md, failure_case: "260101-demo-5cd911（純程式光點＋線框，觀眾無人物可代入）", qg7: FAIL}
+
+  - slug: procedural
+    name_zh: 零素材程式大片
+    aliases: [零素材, 程式生成大片, 即時生成 HTML, 單檔 HTML 影片, WebGL 短片, shader 短片, 世界觀展示, 景觀大片, 動作過場]
+    status: incubating
+    owner: video-create
+    executor: video-create
+    pipeline: [self]
+    discriminator: {order: 2, ask: "整支由單檔 HTML 程式即時算圖、不靠對白？"}
+    op: generate
+    clock: story
+    track: {allowed: [micro, short], default: micro}
+    ratio: {allowed: ["16:9", "9:16"], default: "16:9"}
+    dur_default_s: 15
+    engine: fos-sp               # WebGL2 單檔頁；仍是 t→畫面純函數（__seek），瀏覽器直接開＝即時版
+    opening: cold_open
+    input: {required: [brief], optional: [bgm]}
+    gates: [G-Epic, G-Budget, G-Single, G-Dual, G-Sil, G-Look]   # 定義見 types/procedural.md §閘；G-Epic＝epic-style/scripts/epic_lint.py
+    template: types/procedural.md
+    boundary: "無對白、無資訊義務；能量、對比、名場面靠尺度、光、運鏡送到（主風格 epic-style，技法只當載具）；觀眾要跟人物對白劇情走歸 cinematic；卡拍點的素材合成歸 hype"
+    evidence: {samples: [260101-demo-c9fed8], qg8: "使用者回饋（配樂合成感待改）", qg7: 未跑}
+
+  - slug: lyric-mv
+    name_zh: 歌詞 MV
+    aliases: [歌詞影片, 動態歌詞, 歌詞 MV, 歌詞畫面, 音樂視覺化]
+    status: incubating
+    owner: video-create
+    executor: video-create
+    pipeline: [self]
+    op: illustrate
+    clock: music
+    track: {allowed: [short, long], default: long}
+    ratio: {allowed: ["16:9", "9:16"], default: "16:9"}
+    dur_default_s: null        # 歌長
+    engine: fos-sp             # 允許 three.js／GLSL 3D 層（仍為 t→畫面純函數）
+    opening: on_beat
+    input: {required: [song], optional: [lyrics, lrc, stems]}   # 無 lyrics＝音樂視覺化變體
+    gates: [lyric-sync-2f, cut-on-strong-beat-90, style-bible]
+    template: types/lyric-mv.md
+    boundary: "只給歌、無實拍；歌即主時間軸（不裁不改序）；歌被裁成配樂歸 hype；實拍演唱一鏡到底歸 footage-fx＋歌詞層；多 take 剪接歸 montage"
+    evidence: {research: references/i19_r01_lyric-mv-research.formula.md, reference_work: "mexicat/pdoom-video（MIT）", golden: "260101-demo-c9a70f（i22 r2：三閘 PASS；QG8 待使用者看並排片）", report: references/i22_r01_lyric-mv-absorb-golden60.formula.md}
+
+  - {slug: lecture, name_zh: 講解教學片, aliases: [教學影片, 講解影片, 課程], status: planned, owner: video-create, executor: video-create, split_target: video-lecture, pipeline: [video-rough-cut, video-subtitle, self], op: illustrate, clock: speech, discriminator: {order: 1, ask: "有教學結構（章節、單一主講）？"}, track: {allowed: [short, long], default: long}, ratio: {allowed: ["16:9"], default: "16:9"}, dur_default_s: 600, engine: fos-sp, input: {required: [voice, subtitles], optional: [slides, assets]}, gates: [asset-gap-audit, burn-or-soft-subs], boundary: "使用者給音軌（預設本人親錄＋distill，非 TTS）；AI 寫稿者歸 explainer；AI 自動錄屏歸 screen-demo", note: "split_target video-lecture 未建（SkillSplitLaw：G_a 前不建子 skill）"}
+  - {slug: talk, name_zh: 對談片, aliases: [podcast, 播客, 聊天, 閒聊], status: planned, owner: video-create, executor: video-create, split_target: video-lecture, pipeline: [video-subtitle, self], op: illustrate, clock: speech, discriminator: {order: 2, ask: "多人對談、無教學結構？"}, track: {allowed: [long], default: long}, ratio: {allowed: ["16:9", "9:16"], default: "16:9"}, dur_default_s: 900, engine: fos-sp, input: {required: [voice], optional: [transcript, speaker-photos]}, gates: [speaker-diarization], boundary: "純音軌；有錄影且整支保留歸 speech-fx；有剪選歸 recap", note: "split_target video-lecture 未建（SkillSplitLaw：G_a 前不建子 skill）"}
+  - {slug: picturebook, name_zh: 繪本動畫, aliases: [繪本, 故事動畫, story], status: planned, owner: video-create, executor: video-create, pipeline: [self], op: generate, clock: story, discriminator: {order: 4, ask: "靜態插畫翻頁？"}, track: {allowed: [short, long], default: short}, ratio: {allowed: ["16:9"], default: "16:9"}, engine: fos-sp, input: {required: [story]}, gates: [character-consistency], boundary: "翻頁插畫；連續鏡頭運動歸 cinematic", note: "原 v2 story 改名"}
+  - {slug: montage, name_zh: 卡點混剪, aliases: [混剪, 素材混剪, 旅遊混剪, 多機位 MV, 遊戲精華卡點], status: planned, owner: video-create, executor: video-rough-cut, pipeline: [video-rough-cut, video-soundtrack], op: cut, clock: music, track: {allowed: [micro, short], default: micro}, ratio: {allowed: ["9:16", "16:9"], default: "9:16"}, input: {required: [footage-set], optional: [bgm]}, gates: [beat-snap-3f, provenance-disclosed], boundary: "使用者片段挑段依拍點剪；畫面合成歸 hype；單支保留時間軸歸 footage-fx"}
+  - {slug: speech-fx, name_zh: 口播加工, aliases: [口播, 口播片, 字幕特效, reaction, 反應影片, 錄屏加字幕, podcast 錄影加字幕], status: planned, owner: video-create, executor: video-create, split_target: video-fx, pipeline: [video-subtitle, self], op: enhance, clock: speech, track: {allowed: [micro, short, long], default: short}, ratio: {allowed: ["9:16", "16:9"], default: "9:16"}, input: {required: [footage], optional: [transcript, secondary-footage]}, gates: [caption-sync-2f, provenance-disclosed], boundary: "使用者口播／自錄錄屏整支保留只加工；有剪選歸 recap；AI 自動錄屏歸 screen-demo", note: "split_target video-fx 未建（SkillSplitLaw）"}
+  - {slug: recap, name_zh: 精華剪輯, aliases: [精華, Shorts 剪輯, 切片, 直播切片, vlog, 遊戲實況, 遊戲影片, 實況], status: routed, owner: video-create, executor: video-rough-cut, pipeline: [video-rough-cut, video-subtitle, video-package], op: cut, clock: speech, track: {allowed: [micro, short, long], default: short}, gates: [provenance-disclosed], boundary: "有刪中段／重排／多素材挑段；遊戲是 tag 不是 type", note: "gameplay 併入（i26：題材非形式）"}
+  - {slug: screen-demo, name_zh: 操作教學錄屏, aliases: [demo 影片, 自動錄屏], status: routed, owner: video-create, executor: demo-video-produce, pipeline: [demo-video-produce], op: generate, clock: speech, engine: playwright-record, discriminator: {order: 1, ask: "AI 自動操作網頁錄屏？"}, boundary: "AI 錄；使用者自錄的錄屏歸 speech-fx"}
+  - {slug: clip, name_zh: 生成片段, aliases: [生成影片, 動圖, i2v, 圖生影片], status: routed, owner: video-create, executor: video-clip, pipeline: [video-clip], op: generate, clock: story, track: {allowed: [micro], default: micro}, engine: gen-i2v, discriminator: {order: 1, ask: "只要單一鏡頭、不剪接？"}, boundary: "單鏡無剪接；多鏡敘事歸 cinematic", note: "i28：WAN 引擎由 video-create 改名 video-clip"}

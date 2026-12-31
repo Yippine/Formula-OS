@@ -1,0 +1,15 @@
+# rule-ledger-template 機械規則（templates-contract SkillTemplateLaw）：規則帳＝定義／規則／架構／流程（ledgers-contract KindLaw）
+id: rule-ledger
+title: 規則帳（情境→公式，≤ 12 條）
+audience: 寫規則帳的人格窗與子代理
+applies_to: []
+rules:
+  need_any_re: ['^\s*-?\s*when:', '"when":']
+inputs: [file]
+writer: ledger_store.py type-create --kind rule ＋ ledger_store.py set
+render: script
+post: []
+iteration: converge
+status: active
+enforced_by: ledger_store.py（RULE_FIELDS 只收 id／when／then）＋ledger_audit A11（案例、情境、重疊、上限）
+note: 實例散在各人格目錄、檔名依型別而定，無法以 glob 綁定，故 applies_to 留空，由引擎 fields 與 A11 機械把關

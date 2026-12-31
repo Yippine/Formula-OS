@@ -1,0 +1,241 @@
+@page { size: 108mm 192mm; margin: 7mm 5.5mm 13mm 5.5mm; }
+* { box-sizing: border-box; }
+:root { --fs-body: 11.3pt; --fs-label: 10.5pt; --fs-sup: 8.5pt; }  /* 261009 ReadFloorLaw：正文層＝--fs-body；標籤層 ≥ --fs-label；唯一豁免＝引用上標 --fs-sup */
+body { margin: 0; font-family: "Noto Sans CJK TC", "Noto Color Emoji", sans-serif; font-size: var(--fs-body); line-height: 1.72; color: #262a33; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+p { margin: 0 0 .55em; text-align: left; }
+
+/* 封面 */
+.cover { break-after: page; padding-top: 6mm; }
+.c-sub { color: #0b6e99; font-weight: 700; letter-spacing: .12em; font-size: var(--fs-label); }
+.cover h1 { font-family: "Noto Serif CJK TC", serif; font-size: 25pt; margin: .1em 0 .15em; color: #5b2a86; line-height: 1.25; }
+.c-tags { font-size: var(--fs-body); color: #8a5a00; font-weight: 700; margin-bottom: .6em; }
+.c-note { font-size: var(--fs-body); color: #6b7280; margin-bottom: 1em; }
+.legend { border: 1px solid #e5e7eb; border-radius: 8px; padding: 7px 9px; font-size: var(--fs-body); line-height: 2.05; background: #fafafa; }
+.lg-t, .toc::before { font-weight: 700; color: #374151; display: block; line-height: 1.6; }
+.toc { margin-top: 1em; }
+.toc::before { content: "目錄"; margin-bottom: .3em; }
+.toc a { display: block; text-decoration: none; color: #1f2937; padding: 6px 8px; margin-bottom: 5px; border-radius: 7px; background: #f3f0fa; font-size: var(--fs-body); }
+.toc a b { color: #5b2a86; margin-right: .6em; }
+
+/* 輪次 */
+.round-h { break-before: page; break-after: avoid; font-family: "Noto Serif CJK TC", serif; font-weight: 700; font-size: 13pt; color: #3b1f5c; border-bottom: 2.5px solid #c9b3e6; padding-bottom: 3px; margin-bottom: 8px; }
+.round-h > span:first-child { display: inline-block; background: #5b2a86; color: #fff; font-size: var(--fs-label); padding: 1px 8px; border-radius: 99px; margin-right: 7px; vertical-align: 2px; font-family: "Noto Sans CJK TC"; }
+.turn { margin-bottom: 10px; }
+.who { margin-bottom: 4px; break-after: avoid; }
+.badge { display: inline-block; font-size: var(--fs-label); font-weight: 700; padding: 1px 9px; border-radius: 99px; color: #fff; line-height: 1.7; }
+.ub { background: #d9480f; }
+.ab { background: #0b6e99; }
+
+/* 使用者提問 */
+.user .bubble { background: #fff4e6; border: 1.5px solid #ffc078; border-left: 5px solid #f76707; border-radius: 10px; padding: 8px 10px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }  /* 261012：跨頁切口補邊框／圓角／內距 */
+.user .bubble p { color: #4a2a0a; }
+.quote-q { color: #7c5a2a; background: #ffe8cc; border-radius: 6px; padding: 3px 8px; margin: 2px 0 5px; font-weight: 700; }
+.quote-q::before { content: "↪ 回應 AI 追問："; font-weight: 400; color: #a0703a; }
+.att { margin: 6px 0 6px; }
+.att-t { font-size: var(--fs-label); font-weight: 700; color: #d9480f; margin-bottom: 4px; }
+.gallery { display: grid; gap: 5px; }
+.gallery.c2 { grid-template-columns: 1fr 1fr; }
+.gallery.c1 { grid-template-columns: 1fr; }
+figure { margin: 0; break-inside: avoid; background: #fff; border-radius: 6px; overflow: hidden; border: 1px solid #f1d3b0; }
+figure img { width: 100%; display: block; max-height: 156mm; object-fit: contain; }  /* 261102 FigFitLaw：內容框高 172mm 扣標題與圖說；直式長圖不超高，才能和標題同頁（盤 B p6 全空、p7 超界事故） */
+figcaption { font-size: var(--fs-label); text-align: center; color: #7c5a2a; padding: 1px 0 2px; }
+
+/* 紫微命盤資料 */
+.chart { background: #fbf8ff; border: 1px solid #d8c8ef; border-radius: 8px; padding: 6px 7px; margin: 4px 0 8px; line-height: 1.6; }
+.chart-t { font-weight: 700; color: #5b2a86; margin-bottom: 4px; }
+.palace { background: #fff; border: 1px solid #e4d8f5; border-radius: 6px; padding: 3px 6px; margin-bottom: 4px; break-inside: avoid; }
+.ph { font-weight: 700; color: #5b2a86; }
+.crow { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px dotted #e4d8f5; }
+.crow span:first-child { font-weight: 700; color: #3b1f5c; }
+.cline { margin: 1px 0; }
+
+/* 拍照指南引用 */
+.guide { background: #f4f6f8; border-left: 4px solid #94a3b8; border-radius: 6px; padding: 6px 8px; margin-bottom: 8px; line-height: 1.66; color: #334155; }
+.guide-t { font-weight: 700; color: #64748b; font-size: var(--fs-label); margin-bottom: 3px; }
+.gh { font-weight: 700; color: #0b6e99; margin-top: 5px; }
+.gli { padding-left: .9em; text-indent: -.9em; }
+.gp { margin: 2px 0; }
+
+/* AI 回覆 */
+.ai .card { border-left: 4px solid #0b6e99; padding: 2px 0 2px 9px; }
+h2 { font-size: 12.4pt; color: #fff; background: linear-gradient(90deg, #0b6e99, #3a9fc4); padding: 4px 9px; border-radius: 6px; margin: 12px 0 7px; line-height: 1.45; break-after: avoid; }
+h3 { font-size: 11.8pt; color: #0b4f6c; border-bottom: 2px solid #9fd3e6; margin: 10px 0 5px; padding-bottom: 1px; line-height: 1.5; break-after: avoid; }
+h4 { font-size: 11.3pt; color: #6b3fa0; margin: 9px 0 4px; break-after: avoid; }
+.li { display: flex; gap: 5px; margin: 0 0 .45em; text-align: left; }
+.li .dot { color: #0b6e99; font-weight: 900; }
+.li.num .no { color: #0b6e99; font-weight: 800; min-width: 1.2em; }
+.li.d1 { margin-left: 1.1em; }
+.li.d1 .dot { color: #3a9fc4; }
+.li.d2 { margin-left: 2.2em; }
+.li.d2 .dot { color: #7cc4de; }
+.li > div { flex: 1; }
+.lbl { color: #0b4f6c; }
+.user .lbl { color: #a63d00; }
+.note.warn { background: #fff5f5; border: 1px solid #ffc9c9; border-radius: 7px; padding: 5px 8px; color: #7f1d1d; margin: 8px 0; }
+.bq { border-left: 3px solid #cbd5e1; background: #f8fafc; border-radius: 0 6px 6px 0; padding: 3px 8px; margin: 6px 0; color: #475569; }
+.bq p { margin: 2px 0; }
+.table { margin: 6px 0 9px; }
+.tcard { border: 1px solid #b9dcea; border-radius: 8px; margin-bottom: 6px; overflow: hidden; break-inside: avoid; }
+.tt { background: #e3f2f8; font-weight: 700; color: #0b4f6c; padding: 3px 8px; }
+.tc { padding: 3px 8px; border-top: 1px dashed #d4eaf2; }
+.tk { font-size: var(--fs-label); color: #5b8aa0; font-weight: 700; }
+.tv { }
+
+/* 關鍵字彩色標註 */
+.hl { background: #fff1a8; border-radius: 3px; padding: 0 1px; font-weight: 700; color: #1f2937; }
+/* 261001：build 輸出 k1–k4（spec §2 術語槽）；舊名 kb/kz/kx/kh 自 v1 起未被輸出，致術語無色 */
+.k1, .kb { color: #1c5fd6; font-weight: 700; }
+.k2, .kz { color: #8e24aa; font-weight: 700; }
+.k3, .kx { color: #0a8a5f; font-weight: 700; }
+.k4, .kh { color: #d6336c; font-weight: 700; }
+.round-h .k1, .round-h .k2, .round-h .k3, .round-h .k4 { color: inherit; }  /* 標題內術語跟隨標題色（同 h2 span） */
+.toc a .k1, .toc a .k2, .toc a .k3, .toc a .k4 { color: inherit; font-weight: inherit; }  /* 目錄保持素色 */
+.time { color: #e8590c; font-weight: 700; }
+.money { color: #b8860b; font-weight: 700; background: #fff9db; border-radius: 3px; }
+.imgref { font-size: var(--fs-label); color: #8b95a3; background: #f1f3f5; border-radius: 3px; padding: 0 2px; }
+a.imgref { font-size: var(--fs-label); color: #c2410c; background: #fff1e6; border: 1px solid #fdba8c; padding: 0 4px; margin: 0 1px; text-decoration: none; white-space: nowrap; }
+a.imgref::before { content: "▸"; margin-right: 2px; }
+.hl b { font-weight: 700; }
+.thead { font-size: var(--fs-body); color: #0b4f6c; font-weight: 700; margin-bottom: 5px; padding: 3px 8px; background: #f1f8fb; border-radius: 6px; break-after: avoid; break-inside: avoid; }  /* 261009：摘要列不與首張卡片分頁 */
+h2 span, h2 b { color: #fff !important; background: rgba(255,255,255,.2) !important; border-radius: 3px; }
+.tree { background: #fffaf0; border: 1px dashed #f0b27a; border-radius: 8px; padding: 6px 8px; margin: 2px 0 8px; line-height: 1.6; }
+.tn { position: relative; }
+.tn.t0 { font-weight: 800; color: #b34700; }
+.tn.t1 { margin-left: .9em; font-weight: 700; color: #7a3b00; margin-top: 3px; }
+.tn.t2 { margin-left: 1.9em; }
+.tn.t3 { margin-left: 2.9em; color: #5c4a3a; }
+.tn.t4 { margin-left: 3.9em; color: #5c4a3a; }
+.tn.t2::before, .tn.t3::before, .tn.t4::before { content: "└ "; color: #e0a060; }
+body, p, .li, .tv, .bubble { overflow-wrap: anywhere; word-break: normal; text-spacing-trim: space-all; }  /* 261020 PunctTrimLaw：Chromium 預設 normal 擠壓連續全形標點，行尾「）」」量寬與斷行不一致 ⇒ 溢出內容框 7px（G4）；space-all 全形標點恆全寬 */
+.url { font-size: var(--fs-label); color: #8b95a3; word-break: break-all; font-weight: 400; }
+pre.ascii { font-family: "Noto Sans Mono CJK TC", "Noto Sans CJK TC", monospace; font-size: var(--fs-label); line-height: 1.45; background: #f3f8fb; border: 1px solid #cfe6f0; border-radius: 6px; padding: 5px 6px; margin: 4px 0 8px; white-space: pre; overflow: hidden; color: #0b4f6c; }
+pre.ascii { white-space: pre-wrap; }
+.url { line-height: 1.3; color: #a3acb8; }
+
+/* ===== 共用補充（note-to-pdf v1） ===== */
+.gallery { grid-template-columns: 1fr 1fr; align-items: start; }
+figure.wide { grid-column: 1 / -1; }
+.bd { font-weight: 800; color: #111827; }
+.tbl { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: var(--fs-body); }
+.tbl th { background: #e3f2f8; color: #0b4f6c; text-align: left; padding: 4px 6px; border: 1px solid #b9dcea; }
+.tbl td { padding: 4px 6px; border: 1px solid #d4eaf2; vertical-align: top; }
+.turn.doc .card { border-left: 4px solid #5b2a86; padding: 2px 0 2px 9px; }
+
+/* ===== 連結／引用／分隔線／流程圖／程式碼（260928 Google AI 匯出格式） ===== */
+a { color: inherit; text-decoration: none; }
+a.lnk, a.url { color: #1c64d6; text-decoration: underline; text-decoration-color: #9cc0f5; text-underline-offset: 2px; }
+a.url { color: #5b8fd9; }
+sup.cite { font-size: var(--fs-sup); line-height: 0; margin-left: 1px; }
+sup.cite a { color: #1c64d6; font-weight: 700; padding: 0 1px; }
+hr.rule { border: 0; border-top: 1px solid #d5dbe3; margin: 10px 0 8px; }
+.refs { margin: 8px 0 4px; padding: 6px 8px; background: #f6f9fe; border: 1px solid #dbe6f7; border-radius: 6px; break-inside: avoid; }
+.refs-t { font-size: var(--fs-label); font-weight: 700; color: #1c4f9c; margin-bottom: 3px; }
+.refs ol { list-style: none; margin: 0; padding: 0; }
+.refs li { margin: 2px 0; line-height: 1.35; }
+.refs a { display: block; color: #1c64d6; }
+.refs .rn { display: inline-block; min-width: 1.5em; font-size: var(--fs-label); font-weight: 700; color: #fff; background: #5b8fd9; border-radius: 3px; text-align: center; margin-right: 5px; }
+.refs .rd { font-size: var(--fs-label); font-weight: 600; text-decoration: underline; text-decoration-color: #9cc0f5; text-underline-offset: 2px; }
+.refs .rd::after { content: " ↗"; }
+.refs .rp { display: block; margin-left: calc(1.5em + 5px); font-size: var(--fs-label); color: #8b95a3; word-break: break-all; }
+.flow { margin: 6px 0 10px; display: flex; flex-direction: column; align-items: center; break-inside: avoid; }
+.flow .fs { width: 92%; box-sizing: border-box; background: #fff7ed; border: 1px solid #f5c89a; border-radius: 7px; padding: 4px 8px; text-align: center; font-weight: 600; font-size: var(--fs-body); line-height: 1.5; }
+.flow .fs:last-child { background: #fdecec; border-color: #eea3a3; color: #9b1c1c; }
+.flow .fa { color: #e08a3c; font-size: 11pt; line-height: 1.2; margin: 1px 0; }
+code.ic { font-family: "Noto Sans Mono CJK TC", monospace; font-size: 0.95em; background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 4px; padding: 0 3px; }
+pre.code { font-family: "Noto Sans Mono CJK TC", monospace; font-size: var(--fs-label); line-height: 1.45; background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 6px 8px; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; margin: 4px 0 8px; }
+
+/* 260929：標題本身不跨頁（p40/41 h3 被拆兩頁），並與下一段黏在同頁 */
+.round-h, h2, h3, h4, .who { break-inside: avoid; }
+
+/* 261005 DiagramLaw：Mermaid 流程圖（向量、隨版寬縮放、不跨頁切斷） */
+pre.mermaid { background: #faf8fd; border: 1px solid #e3d8f3; border-radius: 6px; padding: 6px 4px; margin: 6px 0 10px; text-align: center; white-space: pre-wrap; break-inside: avoid; font-family: "Noto Sans CJK TC", sans-serif; }
+pre.mermaid svg { max-width: 100%; max-height: 160mm; height: auto; }
+div.math-d { text-align: center; margin: 6px 0 10px; break-inside: avoid; overflow: hidden; }
+div.math-d svg { max-width: 100%; }
+
+/* 261008 LineWidthLaw（手機版）：正文 11.3pt ⇒ AI 回覆框 ≤23 全形字／提問框 ≤22；巢狀區塊字級一律沿用正文（較窄 ⇒ 字數更少，絕不因縮字而變多） */
+/* 261008 SourceBlockLaw：網頁來源摘錄 ≠ 正文 */
+.src { margin: 8px 0 10px; border: 1px dashed #b8c4d4; background: #f7f9fc; border-radius: 8px; padding: 5px 8px 4px; color: #475569; break-inside: auto; }
+.src-t { font-size: var(--fs-label); font-weight: 700; color: #64748b; margin-bottom: 2px; }
+.src-t::before { content: "🔗 "; }
+.src-c { padding: 4px 0 3px; border-top: 1px dotted #d5dde8; }
+.src-c:nth-child(2) { border-top: 0; }
+.src-site { display: inline-block; font-size: var(--fs-label); font-weight: 700; color: #fff; background: #94a3b8; border-radius: 99px; padding: 0 7px; margin-right: 5px; line-height: 1.7; vertical-align: 1px; text-decoration: none; }
+a.src-site { background: #3b82c4; }
+.src-bar { display: none; }
+.src-title { font-weight: 700; color: #334155; }
+.src-title a.lnk { color: #1d6fa5; }
+.src-s { color: #64748b; margin-top: 1px; }
+/* 261008 AttachMissLaw：Google 分享頁附件已移除說明 ≠ 使用者提問 */
+.att-miss { border: 1px dashed #adb5bd; background: #f1f3f5; color: #6c757d; border-radius: 7px; padding: 3px 8px 4px; margin: 0 0 7px; }
+.att-miss::before { content: "📎 附件未擷取（分享頁不含原檔）"; display: block; font-size: var(--fs-label); font-weight: 700; color: #868e96; }
+
+/* 261009 CheckboxLaw：md 勾選項 `[x]`／`[ ]` → CSS 勾選框（無字元，G1 不受影響；view() 剝除符號） */
+.cb { display: inline-block; flex: none; width: .95em; height: .95em; border: 1.6px solid #0b6e99; border-radius: 3px; background: #fff; position: relative; vertical-align: -.12em; margin-right: .35em; }
+.cb.on { background: #0b6e99; }
+.cb.on::after { content: ""; position: absolute; left: .27em; top: .06em; width: .26em; height: .52em; border: solid #fff; border-width: 0 .15em .15em 0; transform: rotate(45deg); }
+.li .cb { margin: .4em 0 0; }
+.li.task { gap: 7px; }
+.tbl td .cb, .tt .cb { margin-right: .45em; }
+
+/* 261010 CodeWrapLaw：長指令先在空白處折行（overflow-wrap: anywhere 只在單字放不下時才硬切）；續行縮排 1.5em，與下一行指令區分 */
+pre.code .ln { display: block; padding-left: 1.5em; text-indent: -1.5em; break-inside: avoid; }
+pre.code .ln:empty::before { content: "\00a0"; }
+pre.code.fit, pre.ascii.fit { break-inside: avoid; page-break-inside: avoid; }  /* PageBreakLaw（261010）：一頁放得下→整塊移下頁；.long 才允許拆 */
+pre.code.long .ln:nth-child(-n+2) { break-after: avoid; } pre.code.long .ln:nth-last-child(-n+2) { break-before: avoid; }  /* 長框：前 2 行、末 2 行不孤立 */
+
+.tbl th.nw, .tbl td.nw { white-space: nowrap; width: 1%; }  /* 261016 ShortColLaw：年份／編號欄不折行 */
+.tbl.fit { break-inside: avoid; page-break-inside: avoid; }  /* 261016 PageBreakLaw 擴及手機版真表格：一頁放得下→整張移下頁 */
+.tbl.long { break-before: avoid; page-break-before: avoid; }
+.tbl.long thead tr, .tbl.long tbody tr:first-child, .tbl.long tbody tr:nth-last-child(2) { break-after: avoid; page-break-after: avoid; }
+.tbl tr { break-inside: avoid; }
+.tbl.long thead { display: table-header-group; }
+.astro { color: #0f766e; font-weight: 700; }  /* 261016 SenseLaw：曆法／天文時間詞，與紫微星名異色 */
+/* 261016 WideTableStackLaw：兩欄都長的表（n2p_build.stack_wide）逐列堆疊——首欄＝卡片標題、次欄欄名在上內文在下，一次只顯示一欄 */
+.table.stack .tt { line-height: 1.6; padding: 4px 8px; }
+.table.stack .tc { padding: 4px 8px 5px; }
+/* 261016 InlineMathLaw：行內 TeX（span.math-i）＝MathJax SVG，字級隨本文（無文字層，ReadFloorLaw 以本文 em 計）；式內不折行 */
+span.math-i { white-space: nowrap; }
+span.math-i mjx-container { margin: 0 .12em; }
+
+/* 261016 EventCardLaw（fate-analysis i31 增量）：```event-card 事件卡——年月＋歲數膠囊、地點標、標題、經過／當時／盤上 */
+.evcs { margin: 4px 0 8px; }
+.evc { background: #fff; border: 1px solid #e3d6f3; border-left: 4px solid #8a4bb8; border-radius: 8px; padding: 4px 8px 5px; margin: 0 0 6px; break-inside: avoid; }
+.evc-h { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-bottom: 2px; }
+.evc-when { display: inline-block; background: #5b2a86; color: #fff; border-radius: 99px; padding: 0 9px; font-size: var(--fs-label); font-weight: 700; line-height: 1.7; }
+.evc-when * { color: #fff !important; background: none !important; }
+.evc-age { margin-left: 6px; font-weight: 400; }
+.evc-place { display: inline-block; border: 1px solid #c9b3e6; color: #5b2a86; border-radius: 99px; padding: 0 8px; font-size: var(--fs-label); line-height: 1.6; }
+.evc-gap, .evc-gap * { background: #f5f5f4 !important; color: #9a3412 !important; border: 1px dashed #f59e0b !important; }
+.evc-when.evc-gap * , .evc-place.evc-gap * { border: 0 !important; }
+.evc-t { font-weight: 700; color: #1f2937; line-height: 1.5; margin: 1px 0 1px; }
+.evc-r { line-height: 1.55; margin-top: 1px; }
+.evc-k { display: inline-block; font-size: var(--fs-label); color: #fff; background: #6b7280; border-radius: 4px; padding: 0 5px; margin-right: 5px; line-height: 1.55; }
+.evc-k.k-feel { background: #c2410c; }
+.evc-k.k-chart { background: #2b66b0; }
+.evc-link { color: #2b66b0; text-decoration: underline; }
+
+/* ===== 261020 FigCenterLaw：圖一律置中（單張直式圖、奇數張末列不再靠左；示範活動 p9／p12 地圖實案） ===== */
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 5px; }
+.gallery > figure { flex: 0 0 calc(50% - 2.5px); }
+.gallery > figure.wide { flex-basis: 100%; }
+
+/* 261102 CompactTableLaw（meta.compact_tables）：3 欄以上且不擁擠的表用真表格，放不下才回卡片；字級守 ReadFloorLaw 標籤層 */
+.tbl.cmp { width: 100%; table-layout: auto; font-size: 10.5pt; line-height: 1.42; }
+.tbl.cmp th, .tbl.cmp td { padding: 3px 3px; word-break: break-word; vertical-align: top; }
+/* 261104 AsciiFitLaw：二維 ASCII 圖等寬不折行（build 量寬後等比縮字）；TokenArrayLaw 字陣格；MatrixFitLaw 轉置表；殘句不孤頁 */
+pre.ascii.fitw { white-space: pre; overflow: visible; line-height: 1.35; }
+table.tbl.grid { width: auto; margin: 4px auto 8px; border-collapse: collapse; }
+table.tbl.grid td { min-width: 2.2em; text-align: center; padding: 2px 8px; font-family: "Noto Serif CJK TC", serif; font-weight: 700; color: #0b4f6c; border: 1px solid #cfe6f0; }
+table.tbl.tr td:first-child { font-weight: 700; color: #0b4f6c; white-space: nowrap; }
+p, .li > div, .bq p { orphans: 2; widows: 2; }
+.bubble > :last-child { break-before: avoid; page-break-before: avoid; }
+/* 261104 FigCapLaw：單圖附件（md 內嵌圖）整塊不拆，圖說不得被擠到下一頁頂端（flex 子項的 break-inside 不可靠 ⇒ 單圖改 block） */
+.att:has(> .gallery > figure:only-child) { break-inside: avoid; page-break-inside: avoid; }
+.gallery:has(> figure:only-child) { display: block; }
+figure figcaption { break-before: avoid; page-break-before: avoid; }
+/* 261105 RevMarkLaw：note-revise 標記版（色碼＝note-revise md_marks.MD_COLORS，測試守） */
+.rev-new { color: #1E88E5; }
+.rev-prev { color: #388E3C; }
+del.rev-del { color: #D32F2F; text-decoration: line-through; }
+.attn, .attn.rev-new, .attn.rev-prev, del.rev-del.attn { color: #A855F7; }

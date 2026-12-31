@@ -1,0 +1,62 @@
+/* note-to-pdf brief＝簡報手冊版（A4）。261111 BriefLaw：自甲廠產生器原樣抽出；StyleLock——改風格走 skill-update。 */
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+@page :first { margin: 0; }
+:root { --ink:#1f2937; --mute:#6b7280; --brand:#0f766e; --brand2:#115e59; --soft:#ecfdf5; --line:#e5e7eb; --amber:#b45309; --amberbg:#fffbeb; --red:#e11d48; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; font-family: "Noto Sans CJK TC", "Noto Sans TC", sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.7; text-spacing-trim: space-all; }
+code { font-family: "Noto Sans Mono CJK TC", monospace; font-size: .88em; background:#f3f4f6; padding:.05em .35em; border-radius:4px; color:#0f172a; word-break: break-all; }
+a { color: var(--brand2); text-decoration: none; }
+.cover { width:210mm; height:297mm; position:relative; overflow:hidden; page-break-after: always; background:#f8fafc; }
+.cover .band { position:absolute; inset:0 0 auto 0; height:168mm; background: linear-gradient(135deg, #0f766e 0%, #134e4a 55%, #0b3b38 100%); }
+.cover .band:after { content:""; position:absolute; right:-40mm; top:-30mm; width:150mm; height:150mm; border-radius:50%; background: rgba(255,255,255,.06); }
+.cover .brand { position:absolute; left:20mm; top:22mm; color:#99f6e4; font-weight:700; letter-spacing:.25em; font-size:10pt; }
+.cover .brand:empty { display:none; }
+.cover h1 { position:absolute; left:20mm; right:20mm; top:62mm; margin:0; color:#fff; font-size:30pt; line-height:1.3; font-weight:800; }
+.cover .sub { position:absolute; left:20mm; top:112mm; color:#ccfbf1; font-size:14pt; }
+.cover .kpis { position:absolute; left:20mm; right:20mm; top:148mm; display:flex; gap:6mm; }
+.cover .kpi { flex:1; background:#fff; border-radius:4mm; padding:6mm 6mm 5mm; box-shadow:0 2mm 6mm rgba(15,23,42,.12); }
+.cover .kpi b { display:block; font-size:19pt; color:var(--brand2); line-height:1.2; }
+.cover .kpi span { color:var(--mute); font-size:9.5pt; }
+.cover .meta { position:absolute; left:20mm; right:20mm; bottom:24mm; border-top:1px solid var(--line); padding-top:6mm; display:grid; grid-template-columns: 34mm 1fr; row-gap:2mm; font-size:10pt; }
+.cover .meta dt { color:var(--mute); } .cover .meta dd { margin:0; }
+.toc { page-break-after: always; }
+.toc h2 { border:0; }
+.toc ol { list-style:none; padding:0; margin:6mm 0 0; counter-reset: t; }
+.toc li { display:flex; align-items:baseline; padding:3.2mm 0; border-bottom:1px dashed var(--line); font-size:12pt; }
+.toc li .t { flex:1; } .toc li .pg { color:var(--brand2); font-weight:700; min-width:10mm; text-align:right; }
+h2.sec { font-size:17pt; color:var(--brand2); margin:0 0 4mm; padding:0 0 2.5mm; border-bottom:2.5px solid var(--brand); break-after: avoid; }
+h2.sec { margin-top: 8mm; } h2.sec.pb { break-before: page; margin-top:0; }
+h2#sec0 { break-before: auto; }
+h3 { font-size:12.5pt; color:var(--brand2); margin:6mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+.tbl { width:100%; border-collapse:separate; border-spacing:0; margin: 2mm 0 5mm; font-size:9.6pt; border:1px solid var(--line); border-radius:3mm; overflow:hidden; }
+.tbl th { background: #f0fdfa; color:var(--brand2); text-align:left; font-weight:700; padding:2.2mm 2.6mm; border-bottom:1px solid #99f6e4; }
+.tbl td { padding:2mm 2.6mm; border-bottom:1px solid var(--line); vertical-align:top; }
+.tbl tr:last-child td { border-bottom:0; }
+.tbl tr:nth-child(even) td { background:#fafafa; }
+.tbl tr { break-inside: avoid; }
+.tbl.wide { font-size:8.6pt; line-height:1.55; } .tbl.wide code { font-size:8pt; } .tbl.wide th, .tbl.wide td { padding:1.6mm 1.8mm; }
+.ok { color:#059669; font-weight:700; }
+blockquote.note { margin: 3mm 0 4mm; padding: 3mm 4mm; background: var(--amberbg); border-left: 4px solid #f59e0b; border-radius: 0 3mm 3mm 0; color:#78350f; break-inside: avoid; }
+blockquote.note p { margin:0; }
+.step { break-inside: avoid; } .step.multi { break-inside: auto; }
+.step { border:1px solid var(--line); border-radius:4mm; margin: 0 0 6mm; overflow:hidden; background:#fff; box-shadow: 0 .6mm 2mm rgba(15,23,42,.06); }
+.step-head { display:flex; align-items:center; gap:3mm; background: linear-gradient(90deg, #f0fdfa, #fff); padding: 2.6mm 4mm; border-bottom:1px solid var(--line); break-after: avoid; }
+.step-head .num { width:9mm; height:9mm; border-radius:50%; background:var(--brand); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-weight:800; font-size:12pt; flex:none; }
+.step-head .st { font-weight:700; font-size:12.5pt; color:#134e4a; }
+.step-body { padding: 3mm 4mm 2mm; }
+.step-body > p:first-child { margin-top:0; }
+figure { margin: 2mm 0 3mm; break-inside: avoid; text-align:center; }
+figure img { max-width:100%; max-height:92mm; /* 261125 repo-weekly-report：原 74mm 圖小小一塊；92mm＝16:10 截圖約 83% 欄寬，且一頁仍放得下兩段「標題＋圖＋步驟」 */ border:1px solid #d1d5db; border-radius:2mm; box-shadow: 0 1mm 3mm rgba(15,23,42,.10); }
+.step figure img, .shot figure img { max-height:84mm; }  /* 261125：步驟卡片／截圖段不可拆頁，84mm 讓一頁剛好放兩段「標題＋圖＋2–3 步」 */
+.shot { break-inside: avoid; }
+figcaption { color: var(--mute); font-size: 9pt; margin-top: 1.2mm; }
+.expect { background: var(--soft); border:1px solid #a7f3d0; border-radius:3mm; padding: 2.6mm 3.5mm; margin: 2mm 0 3mm; break-inside: avoid; }
+.expect .tag { display:inline-block; background:#059669; color:#fff; font-weight:700; font-size:9pt; padding: .2mm 2.4mm; border-radius: 10mm; margin-right: 2mm; }
+ul.checklist { list-style:none; padding:0; margin: 2mm 0 5mm; border:1px solid var(--line); border-radius:3mm; }
+ul.checklist li.chk { display:flex; gap:3mm; align-items:flex-start; padding: 2.4mm 4mm; border-bottom:1px solid var(--line); break-inside: avoid; }
+ul.checklist li.chk:last-child { border-bottom:0; }
+ul.checklist .box { flex:none; width:4.6mm; height:4.6mm; border:1.6px solid var(--brand); border-radius:1mm; margin-top:1mm; }
+strong { color:#0f172a; }

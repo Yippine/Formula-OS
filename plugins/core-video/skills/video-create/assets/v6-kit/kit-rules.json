@@ -1,0 +1,24 @@
+{
+  "_doc": "KitRuleGate（261124 交辦 1043）：渲染器規則生效時間。成片渲染時間早於 since 者＝未套用該規則 → video-audit Integrity K1 FAIL，須重渲。needs＝sofa：只對有客廳幕的片；since＝null＋gate＝內容閘規則（不以時間判，改由對應 K 閘檢查成品資料）。新增渲染器行為規則時同輪在此加一行（規則無稽核閘必退化）。",
+  "rules": [
+    {"law": "NoOpacityDipLaw", "what": "人物姿勢溶接不再用 prev(1-k)／cur(k) 兩層半透明疊合（合成不透明度 k=0.5 時只剩 75%、同姿勢每拍點起頭都會變淡＝全息閃爍）；同姿勢只畫一次、換姿勢 prev 墊底 cur 疊上（room-engine.js figLayers）", "since": "2026-11-28T17:10:00+08:00", "needs": "sofa"},
+    {"law": "SofaSameRoomLaw", "what": "客廳→客廳的溶接不走人物「中點直接出現／消失」圖層，改整幅 over 溶接（人物不在中點瞬變；v6-engine.js FAL＝-1）", "since": "2026-11-28T17:10:00+08:00", "needs": "sofa"},
+    {"law": "FigureGate", "what": "F1 beats 涵蓋缺口／缺姿勢、F2 成片抽幀人物閃現與透明度凹陷（figure_gate.py）", "since": null, "gate": "F1／F2（audit_all Figure 閘）", "needs": "sofa"},
+    {"law": "FigPopLaw", "what": "客廳幕溶接時背景淡入、人物走獨立圖層在轉場中點直接出現／消失（舊版人物像 3D 投影半透明淡入）", "since": "2026-11-25T23:32:35+08:00", "needs": "sofa"},
+    {"law": "DropFadeLaw", "what": "窗戶水珠週期首尾淡入淡出（舊版回到原位瞬間蹦出，近景模糊時成片閃光斑）", "since": "2026-11-25T23:32:35+08:00", "needs": "sofa"},
+    {"law": "SubStillGate／AvatarPopGate／FigFlashGate", "what": "K5 同 cue 欄位不變、K6 頭貼片段 ≥ 0.8 s、K7 人物顯隱區間 ≥ 1.5 s（flash_gate.py，資料層）", "since": null, "gate": "K5–K7 內容閘（timeline／spec／room.js）", "needs": "sofa"},
+    {"law": "SubStillLaw", "what": "同一句字幕位置整句定格（欄位依該句與客廳幕重疊決定一次，不隨轉場 alpha 中途從置中跳到右欄；舊版 RZ 逐幀判）", "since": "2026-11-25T23:27:29+08:00", "needs": "sofa"},
+    {"law": "AvatarNoPopLaw", "what": "頭貼說話區間扣掉客廳幕（切出客廳時 UU／主持人頭貼不閃現）", "since": "2026-11-25T23:27:29+08:00", "needs": "sofa"},
+    {"law": "SceneXfadeLaw", "what": "硬切進出客廳或轉場點落在句中 → 0.45 s 溶接（舊版瞬移）", "since": "2026-11-25T23:27:29+08:00", "needs": "sofa"},
+    {"law": "LookDwellLaw", "what": "客廳幕姿勢／表情／景別連換間隔 < 1.5 s 者不動（v6_sofa.hold_dwell）", "since": null, "gate": "K4 內容閘（room.js beats）", "needs": "sofa"},
+    {"law": "CueSplitLaw", "what": "cue 橫跨欄位轉場點 → 於最近詞邊界拆兩條（cue_split.py，build_v6 自動套）", "since": null, "gate": "K5 內容閘（split 半句容忍 ≤ 0.5 s）", "needs": "sofa"},
+    {"law": "ListenerReactLaw", "what": "聽者表情延到觸發詞／句 60% 才切（v6_sofa.delay_listener）", "since": null, "gate": "K9 內容閘（room.js beats）", "needs": "sofa"},
+    {"law": "CardMinDwellLaw", "what": "卡片最短停留每字 0.25 s（2–6 s），CardAvoid 讓位須滿 dwell（teach-plan.js minDwell）", "since": null, "gate": "K8 內容閘（spec.js）"},
+    {"law": "SceneBoundaryLaw", "what": "進出客廳的轉場點落句界不落句中（flash_gate.scene_mid_cue）", "since": null, "gate": "K10 內容閘（timeline／spec.js）", "needs": "sofa"},
+    {"law": "UiCardCompleteLaw", "what": "數值卡每個數字帶 unit、卡片不得空白（flash_gate.card_unit_issues）", "since": null, "gate": "K11 內容閘（spec.js）"},
+    {"law": "RoomV6SofaLaw", "what": "客廳幕走 room-kit 新外型與互動", "since": "2026-11-24T12:59:03+08:00", "needs": "sofa"},
+    {"law": "NameCardOnceLaw", "what": "名稱卡只在第一次進客廳亮、片頭頭貼不亮", "since": "2026-11-24T17:29:29+08:00", "needs": "sofa"},
+    {"law": "SofaHoldLaw", "what": "切出客廳的溶接期客廳幕定格在本幕最後一刻（舊版超界退回全片最後一段 → 人物瞬變閃爍）", "since": "2026-11-25T00:57:41+08:00", "needs": "sofa"},
+    {"law": "EdgeHoldLaw", "what": "客廳幕姿勢／位置／鏡頭變動距轉場進入或離開 < 1 s 不動（沿用前一拍），禁一閃即逝；room-kit/v6_sofa.py hold_edges", "since": null, "gate": "K3 內容閘（room.js beats，只抓真違規片，不以渲染時間判）", "needs": "sofa"}
+  ]
+}

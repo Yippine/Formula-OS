@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<!-- room-kit（i158）客廳動態模板：內容全由 data/spec.js（window.ROOM）驅動，本檔跨片共用。fonts: OFL only -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@500;600&family=Noto+Sans+TC:wght@500;700;900&display=block" rel="stylesheet">
+<style>
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden}
+#bg{position:absolute;left:0;top:0}
+/* v4：字幕＝主片 v6 樣式（英上中下、同 42 px、底板 rgba(6,8,18,.62) r12）；位置仍隨鏡頭欄（SubSafeLaw） */
+#sub{position:absolute;left:0;right:0;bottom:66px;text-align:center;transition:none;opacity:0}
+#sub .box{display:inline-block;max-width:min(1300px,100%);box-sizing:border-box;padding:10px 30px 12px;border-radius:12px;background:rgba(6,8,18,.62)}
+#sub1{font:500 42px/54px "IBM Plex Sans","Noto Sans TC",sans-serif;color:#eef1f6}
+#sub2{font:500 42px/54px "Noto Sans TC",sans-serif;color:#dfe4ee;letter-spacing:.05em}
+#sub.pet #sub1,#sub.pet #sub2{color:#ffd98f}
+/* RoomNameCard（i240）：名稱卡＝v6 主片同一 template（v6-kit/v6-engine.css .nc；NameCardLaw）——深底＋青／琥珀描邊＋下尾巴，b＝人聲語言、span＝輔語言 */
+.nc{position:absolute;opacity:0;padding:10px 22px 12px;border-radius:14px;background:rgba(8,12,26,.86);box-shadow:inset 0 0 0 2px rgba(127,230,255,.7),0 10px 30px rgba(0,0,0,.5);text-align:center;white-space:nowrap;transform-origin:50% 100%}
+.nc b{display:block;font-weight:900;font-size:36px;color:#fff}
+.nc span{display:block;font-weight:600;color:#7fe6ff;margin-top:4px}
+.nc .zh{font-family:"Noto Sans TC",sans-serif;letter-spacing:.08em}
+.nc .en{font-family:"IBM Plex Mono",monospace;letter-spacing:.12em}
+.nc b.en{font-size:32px}.nc span.zh{font-size:30px}.nc span.en{font-size:24px}
+.nc.pet{box-shadow:inset 0 0 0 2px rgba(255,195,107,.85),0 10px 30px rgba(0,0,0,.5)}
+.nc.pet span{color:#ffc36b}
+.nc:after{content:'';position:absolute;left:50%;bottom:-12px;margin-left:-10px;border:10px solid transparent;border-top-color:rgba(127,230,255,.8);border-bottom:0}
+.nc.pet:after{border-top-color:rgba(255,195,107,.9)}
+</style></head>
+<body>
+<div id="stage">
+<canvas id="bg" width="1920" height="1080"></canvas>
+<div id="nc-host" class="nc host"></div><div id="nc-pet" class="nc pet"></div>
+<div id="sub"><div class="box"><div id="sub1"></div><div id="sub2"></div></div></div>
+</div>
+<script src="data/spec.js"></script>
+<script src="room-engine.js"></script>
+</body></html>

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+  "hooks": {
+    "SessionStart": [
+      {
+        "command": "python3",
+        "args": [
+          "${PLUGIN_ROOT}/../core-foundation/hooks/agy_bridge.py"
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "command": "python3",
+        "args": [
+          "${PLUGIN_ROOT}/../core-foundation/hooks/agy_bridge.py"
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "command": "python3",
+        "args": [
+          "${PLUGIN_ROOT}/../core-foundation/hooks/agy_bridge.py"
+        ]
+      }
+    ]
+  }
+}

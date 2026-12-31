@@ -1,0 +1,25 @@
+{
+ "L1": {
+  "debug-loop related → code-review": "Claude Code 內建 skill，不在 repo"
+ },
+ "L2": {
+  "ai-core-contract/references/plugin-layout-law.formula.md → references/trigger-map.md": "發布時由 KC .claude/trigger-map.md 複製進包，KC 內本來就沒有",
+  "formula-os-release/SKILL.md → references/trigger-map.md": "發布時由 KC .claude/trigger-map.md 複製進包，KC 內本來就沒有",
+  "note-create/references/frontmatter-schema.formula.md → resources/name.html": "欄位或指令的示範檔名",
+  "note-import/references/note-import-spec.formula.md → references/a.md": "欄位或指令的示範檔名",
+  "note-import/references/note-import-spec.formula.md → references/會議記錄.md": "欄位或指令的示範檔名",
+  "note-import/references/note-import-spec.formula.md → references/須知.md": "欄位或指令的示範檔名",
+  "note-to-notebooklm/SKILL.md → references/期中報告.md": "欄位或指令的示範檔名",
+  "note-to-notebooklm/SKILL.md → references/期中報告/note-to-notebooklm/briefing.prompt.md": "欄位或指令的示範檔名",
+  "resources-mirror/SKILL.md → references/x.yaml": "欄位或指令的示範檔名",
+  "plugin-read/SKILL.md → references/build-manifest.json": "實體目錄（.ai-core/plugins、repos）裡的檔，不進 git",
+  "plugin-update/SKILL.md → references/version-ledger.ndjson": "實體目錄（.ai-core/plugins、repos）裡的檔，不進 git",
+  "repo-create/SKILL.md → references/releases.md": "實體目錄（.ai-core/plugins、repos）裡的檔，不進 git",
+  "repo-read/SKILL.md → references/releases.md": "實體目錄（.ai-core/plugins、repos）裡的檔，不進 git",
+  "repo-update/SKILL.md → references/releases.md": "實體目錄（.ai-core/plugins、repos）裡的檔，不進 git",
+  "repos-contract/SKILL.md → references/releases.md": "實體目錄（.ai-core/plugins、repos）裡的檔，不進 git",
+  "skill-audit/SKILL.md → resources/ledgers/cases.ndjson": "泛指各 skill 自己的案例檔，不是本 skill 的檔",
+  "skill-def-template/SKILL.md → resources/ledgers/cases.ndjson": "泛指各 skill 自己的案例檔，不是本 skill 的檔",
+  "task-archive/SKILL.md → references/miss-log.md": "第一次漏抓時才會建立的紀錄檔"
+ }
+}

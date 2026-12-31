@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "about": "ReadingLaw（261114 i33）預設讀音詞表：字幕顯示原字，只把送 TTS 的文字換成同音、單一讀音的字（engine 無關：edge／kokoro／gsv 都吃）。替換字須與原字同底層聲調，連讀變調（三聲＋三聲、一、不）交給引擎照常處理；pinyin 欄寫期望讀音（數字調號，5＝輕聲），供 reading_check.py 以引擎前端回讀核對；換字會改變鄰字的多音字判斷（實測「還梅」→ huán），所以優先寫整詞規則（word／regex 先於 char 套用），並以鄰字漂移檢查驗收。片內追加：design/reading.json（同格式）或講稿行內 {顯示|讀}。",
+  "rules": [
+    {
+      "id": "dingzhe",
+      "kind": "word",
+      "word": "頂著",
+      "say": "頂者",
+      "pinyin": "ding3 zhe5",
+      "why": "讀音修正"
+    },
+    {
+      "id": "ama-tw",
+      "kind": "word",
+      "word": "阿嬤",
+      "say": "阿罵",
+      "pinyin": "a2 ma4",
+      "why": "讀音修正"
+    },
+    {
+      "id": "num-ling",
+      "kind": "char",
+      "char": "〇",
+      "say": "零",
+      "pinyin": "ling2",
+      "why": "讀音修正"
+    },
+    {
+      "id": "haimei",
+      "kind": "word",
+      "word": "還沒",
+      "say": "孩梅",
+      "pinyin": "hai2 mei2",
+      "why": "讀音修正"
+    },
+    {
+      "id": "mei-not-mo",
+      "kind": "char",
+      "char": "沒",
+      "say": "梅",
+      "pinyin": "mei2",
+      "except": [
+        "沒收",
+        "淹沒",
+        "沉沒",
+        "埋沒",
+        "出沒",
+        "覆沒",
+        "吞沒",
+        "隱沒",
+        "湮沒",
+        "泯沒",
+        "沒落",
+        "沒世",
+        "沒齒",
+        "辱沒",
+        "鬼沒",
+        "陣沒",
+        "沒入"
+      ],
+      "why": "讀音修正"
+    },
+    {
+      "id": "baobao",
+      "kind": "word",
+      "word": "寶寶",
+      "say": "寶包",
+      "pinyin": "bao3 bao1",
+      "why": "讀音修正"
+    },
+    {
+      "id": "ye-final",
+      "kind": "regex",
+      "pattern": "耶(?=\\s*(?:[，。！？!?、…～~」』）)\\.,]|$))",
+      "say": "也",
+      "pinyin": "ye3",
+      "why": "讀音修正"
+    },
+    {
+      "id": "tw-xingqi",
+      "kind": "word",
+      "word": "星期",
+      "say": "星旗",
+      "pinyin": "xing1 qi2",
+      "profile": "tw",
+      "why": "讀音修正"
+    },
+    {
+      "id": "run-yue",
+      "kind": "char",
+      "char": "閏",
+      "say": "潤",
+      "pinyin": "run4",
+      "why": "讀音修正"
+    },
+    {
+      "id": "liang-measure",
+      "kind": "regex",
+      "pattern": "量(?=[^，。！？；、\\s]{0,6}(?:影子|長度|高度|身高|體重|體溫|血壓|尺寸|距離|溫度|角度|大小))",
+      "say": "梁",
+      "pinyin": "liang2",
+      "why": "讀音修正"
+    },
+    {
+      "id": "taiyang",
+      "kind": "word",
+      "word": "太陽",
+      "say": "太洋",
+      "pinyin": "tai4 yang2",
+      "why": "讀音修正"
+    },
+    {
+      "id": "sai-stuff",
+      "kind": "char",
+      "char": "塞",
+      "say": "腮",
+      "pinyin": "sai1",
+      "except": [
+        "塞外",
+        "邊塞",
+        "閉塞",
+        "堵塞",
+        "阻塞",
+        "塞責",
+        "搪塞",
+        "充塞",
+        "茅塞",
+        "梗塞",
+        "栓塞",
+        "語塞",
+        "塞翁"
+      ],
+      "why": "讀音修正"
+    },
+    {
+      "id": "zhe-fold",
+      "kind": "char",
+      "char": "摺",
+      "say": "哲",
+      "pinyin": "zhe2",
+      "why": "讀音修正"
+    },
+    {
+      "id": "kong-de-tw",
+      "kind": "word",
+      "word": "空的",
+      "say": "空 的",
+      "pinyin": "kong1 de5",
+      "profile": "tw",
+      "why": "讀音修正"
+    },
+    {
+      "id": "gui-stem",
+      "kind": "char",
+      "char": "癸",
+      "say": "鬼",
+      "pinyin": "gui3",
+      "why": "讀音修正"
+    },
+    {
+      "id": "shu-count",
+      "kind": "regex",
+      "pattern": "(?<=[來去再先要會在被])數(?![量字學據目值位碼額種])",
+      "say": "鼠",
+      "pinyin": "shu3",
+      "why": "讀音修正"
+    },
+    {
+      "id": "e-filler",
+      "kind": "char",
+      "char": "呃",
+      "say": "額",
+      "pinyin": "e2",
+      "why": "讀音修正"
+    },
+    {
+      "id": "chong-repeat",
+      "kind": "regex",
+      "pattern": "重(?=[複覆新疊])",
+      "say": "崇",
+      "pinyin": "chong2",
+      "why": "讀音修正"
+    },
+    {
+      "id": "wuxing",
+      "kind": "word",
+      "word": "五行",
+      "say": "五型",
+      "pinyin": "wu3 xing2",
+      "why": "讀音修正"
+    },
+    {
+      "id": "huishi-no-erhua",
+      "kind": "word",
+      "word": "回事",
+      "say": "回是",
+      "pinyin": "hui2 shi4",
+      "why": "讀音修正"
+    },
+    {
+      "id": "jiase",
+      "kind": "word",
+      "word": "稼穡",
+      "say": "嫁瑟",
+      "pinyin": "jia4 se4",
+      "why": "讀音修正"
+    },
+    {
+      "id": "meiyou",
+      "kind": "word",
+      "word": "沒有",
+      "say": "眉友",
+      "pinyin": "mei2 you3",
+      "why": "讀音修正"
+    },
+    {
+      "id": "zhang-grow",
+      "kind": "regex",
+      "pattern": "(?<=[上生成增助滋外])長(?![度短久期遠途江城廊條方假篇處官輩])|長(?=[大高出成])",
+      "say": "掌",
+      "pinyin": "zhang3",
+      "why": "讀音修正"
+    },
+    {
+      "id": "long-gather",
+      "kind": "char",
+      "char": "攏",
+      "say": "壟",
+      "pinyin": "long3",
+      "why": "讀音修正"
+    },
+    {
+      "id": "beisong",
+      "kind": "word",
+      "word": "背誦",
+      "say": "被送",
+      "pinyin": "bei4 song4",
+      "why": "讀音修正"
+    },
+    {
+      "id": "beng-tense",
+      "kind": "char",
+      "char": "繃",
+      "say": "崩",
+      "pinyin": "beng1",
+      "except": [
+        "繃著臉",
+        "繃臉",
+        "繃瓷"
+      ],
+      "why": "讀音修正"
+    },
+    {
+      "id": "rushi",
+      "kind": "word",
+      "word": "如實",
+      "say": "儒實",
+      "pinyin": "ru2 shi2",
+      "why": "讀音修正"
+    }
+  ],
+  "watch": {
+    "about": "PreTtsWatch（261119 i100）：講稿裡出現這些字、又沒被任何規則換掉 → tts_segments 印 WARN READING_WATCH 並記入 reading-report.json，寫稿者確認讀音或加行內 {顯示|讀}；不擋流程（硬閘在 TTS 後 asr_check.py）。PolyPinGate（261122 i156 W16）：配音前 zh_reading.py scan 把仍未鎖讀音的 watch 字列 POLY_UNPINNED（exit 1），逐一加規則、行內 {顯示|讀} 或片內 design/reading.json \"pinned\" 詞確認讀音才可配音——ASR 抓不到純聲調錯",
+    "chars": "量長重行調傳處數當樂種應空降參差藏朝曾乘覺假角卷累露率模強省宿似興載轉塞閏難散血著嬤背繃"
+  }
+}

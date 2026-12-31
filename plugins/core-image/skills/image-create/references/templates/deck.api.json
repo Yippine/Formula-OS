@@ -1,0 +1,102 @@
+{
+  "_meta": {
+    "template": "deck",
+    "usage": "簡報配圖（無文字！文字恆由排版層負責）——本機降級 v0=固定 style prompt 模板；v1 升級路徑=IPAdapter Style&Composition + style LoRA（需裝 ComfyUI-IPAdapter-Plus 自訂節點）",
+    "checkpoint": "Illustrious-XL-v1.0.safetensors",
+    "prompt_convention": "tag",
+    "inject_fields": {
+      "style_block": "nodes.2.inputs.text 前段 {STYLE_TAGS}（整副 deck 恆用同一組，勿逐頁改）",
+      "content": "nodes.2.inputs.text 後段 {CONTENT_TAGS}（該頁內容描述）",
+      "size": "nodes.4（16:9 預設 1344x768）",
+      "seed": "nodes.5.inputs.seed"
+    },
+    "gate": "prompt 不得含任何文字渲染需求（text/typography/label 字樣自動剝除）",
+    "validated": "2026-07-07 real run PASS (seed 42)"
+  },
+  "prompt": {
+    "1": {
+      "class_type": "CheckpointLoaderSimple",
+      "inputs": {
+        "ckpt_name": "Illustrious-XL-v1.0.safetensors"
+      }
+    },
+    "2": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "1",
+          1
+        ],
+        "text": "masterpiece, best quality, very aesthetic, {STYLE_TAGS}, {CONTENT_TAGS}, no humans"
+      }
+    },
+    "3": {
+      "class_type": "CLIPTextEncode",
+      "inputs": {
+        "clip": [
+          "1",
+          1
+        ],
+        "text": "worst quality, low quality, lowres, watermark, signature, text, letters, typography, jpeg artifacts"
+      }
+    },
+    "4": {
+      "class_type": "EmptyLatentImage",
+      "inputs": {
+        "width": 1344,
+        "height": 768,
+        "batch_size": 1
+      }
+    },
+    "5": {
+      "class_type": "KSampler",
+      "inputs": {
+        "model": [
+          "1",
+          0
+        ],
+        "positive": [
+          "2",
+          0
+        ],
+        "negative": [
+          "3",
+          0
+        ],
+        "latent_image": [
+          "4",
+          0
+        ],
+        "seed": 0,
+        "steps": 28,
+        "cfg": 6.0,
+        "sampler_name": "euler_ancestral",
+        "scheduler": "normal",
+        "denoise": 1.0
+      }
+    },
+    "6": {
+      "class_type": "VAEDecode",
+      "inputs": {
+        "samples": [
+          "5",
+          0
+        ],
+        "vae": [
+          "1",
+          2
+        ]
+      }
+    },
+    "7": {
+      "class_type": "SaveImage",
+      "inputs": {
+        "images": [
+          "6",
+          0
+        ],
+        "filename_prefix": "image-create_deck"
+      }
+    }
+  }
+}

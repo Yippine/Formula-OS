@@ -1,0 +1,43 @@
+id: decision-events
+title: decision-events
+desc: 棄權帳消費律
+purpose: 永久：稽核軌跡，棄權決策為自我管理的判斷依據；回答棄權決策何時發生，供自我管理消費；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: conscience-contract
+readers:
+- self-management-contract
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: forever
+status: active
+rotate:
+  max_bytes: 4MB
+legacy_path: self/decision-events.jsonl
+legacy_format: jsonl
+legacy_owner: self
+legacy_scope: fos
+iteration: converge
+note: 棄權帳消費律；稀有事件
+legacy_readers:
+- self-management-contract
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: none
+updated: '2026-11-12T16:24:32+08:00'

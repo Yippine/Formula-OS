@@ -1,0 +1,44 @@
+id: model-fit
+title: model-fit
+desc: model_fit_ledger.py 只讀彙整
+purpose: 回答子代理派工何時用了哪個模型，供彙整；流水帳，只追加
+kind: log
+shape: event
+format: ndjson
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: h31_agent_model_gate.py
+readers:
+- ai-core-contract
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: optional
+  day_boundary: 05:00
+fields:
+  type: object
+retention: {keep: 365d, then: rollup}
+status: active
+rotate:
+  max_bytes: 4MB
+  period: monthly
+legacy_path: self/model-fit-ledger/*.ndjson
+legacy_format: ndjson
+legacy_owner: self
+legacy_scope: fos
+iteration: converge
+note: model_fit_ledger.py 只讀彙整
+legacy_readers:
+- ai-core-contract
+legacy_layer: fos
+legacy_extra:
+  ts_key: ts
+  rotate: monthly
+updated: '2026-11-12T16:24:32+08:00'

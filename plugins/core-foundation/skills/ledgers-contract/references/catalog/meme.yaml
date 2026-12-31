@@ -1,0 +1,99 @@
+id: meme
+title: 梗與流行用語
+desc: 拍片可用的梗與流行用語：出處、意思、適用情境、熱度、用過的片
+purpose: 回答拍片可用哪些梗與流行用語及其適用情境；狀態帳，覆寫現值
+kind: state
+shape: state
+format: yaml
+version: 1.0.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: meme-ledger
+readers:
+- meme-ledger
+- video-create
+- video-script-template
+- video-endcard-template
+- ledger-read
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: none
+  validity: optional
+fields:
+  type: object
+  required:
+  - id
+  - section
+  - text
+  properties:
+    id:
+      type: string
+      pattern: ^[^\]\n]+$
+    section:
+      enum:
+      - own
+      - net
+    text:
+      type: string
+      maxLength: 80
+    meaning:
+      type: string
+      maxLength: 120
+    source:
+      type: string
+      maxLength: 200
+    date:
+      type: string
+    use_when:
+      type: string
+      maxLength: 120
+    channels:
+      type: string
+    lang:
+      enum:
+      - zh
+      - en
+      - mix
+    heat:
+      enum:
+      - hot
+      - evergreen
+      - fading
+      - expired
+    used_in:
+      type: string
+    since:
+      type: string
+    until:
+      type: string
+    ref:
+      type: string
+    quote:
+      type: string
+retention: forever
+limits:
+  budget_chars: null
+  max_items: 300
+status: active
+class_scope:
+- user
+layout:
+  sections:
+  - own
+  - net
+  pinned: false
+  id_prefix:
+    own: U
+    net: M
+  edit_map:
+    own: ref
+    net: free
+note: 261120新建；own＝使用者自己說過的梗（ref＋quote 必填，引擎驗原話），net＝網路迷因與流行語（source 寫網址或平台＋日期）；text＝梗本體、used_in＝用過的片 slug 逗號分隔、heat＝熱度（expired 不刪只不推）；實例落 ray（使用者的創作素材，所有窗共同維護）；政策見 meme-ledger skill；KindLaw 判 state 不轉 rule：一條＝一個梗的現值（意思、熱度、用過的片），use_when 是檢索欄而非須遵循的做法，且持續蒐集不受規則帳 12 條上限
+iteration: eternal
+updated: '2026-11-20T12:00:00+08:00'

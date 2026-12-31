@@ -1,0 +1,46 @@
+id: work-mode-observe
+title: work-mode-observe
+desc: FOS 全域觀察帳：observe 實體與 obs:* 鍵的遇見次數，第 3 次升級為迭代式或審核式
+purpose: 回答各觀察項何時被遇見、累計幾次；流水帳，只追加
+tags: [work-mode, observe, recommend]
+kind: log
+shape: event
+format: ndjson
+version: 1.1.0
+instance_of: persona
+naming: '{persona}/ledgers/{id}.{ext}'
+owner: persona:fos
+origin: package
+writer: work_mode.py
+readers:
+- work_mode.py
+- entity-mark-observe
+- task-run
+- session-develop
+- hub-scroll-ledger
+audience: all
+edit: free
+sensitivity: normal
+git: track
+shadow: replace
+time:
+  record_ts: required
+  validity: none
+  day_boundary: 05:00
+fields:
+  type: object
+  required: [key]
+  properties:
+    key: {type: string, maxLength: 200}
+    uid: {type: string, maxLength: 160}
+    n: {type: integer, minimum: 1}
+    then: {enum: [iterate, review]}
+    promoted_to: {enum: [iterate, review]}
+    source: {type: string, maxLength: 300}
+retention: {keep: 365d, then: archive}
+rotate:
+  max_bytes: 4MB
+status: active
+iteration: converge
+note: 261113 ObserveLedgerLaw：升為 FOS 全域觀察帳（實例＝personas/fos/ledgers/work-mode-observe.ndjson，跨 repo 一本、隨 AI Core git 追蹤；卷軸觀察仍歸 hub-scroll）；新增自由鍵 obs:{slug}（work_mode.py note）＝推薦機制入口，每次遇見寫成卷軸 👀 觀察 item、第 3 次轉 🔧 優化／⚖️ 裁決。原 261113 work-mode-observe-marker：WorkModeLaw 第三值 observe 的通用計數（hub-scroll 的 scope=observe 是卷軸專用實例，門檻同為 3，互不寫入）。key＝標 observe 那一層的 repo 相對路徑（含 #item）；op add＝遇見一次（uid＝遇見處，如 {acs}/{turn}、task:T#item@{日期}；同 uid 冪等）；op meta＝標記時記升級目標 then；op checkpoint＝第 3 次已升級（promoted_to），之後重新起算。
+updated: '2026-11-13T20:00:00+08:00'

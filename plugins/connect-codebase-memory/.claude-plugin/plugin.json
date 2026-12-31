@@ -1,0 +1,5 @@
+{
+  "name": "connect-codebase-memory",
+  "description": "codebase-memory-mcp CLI 查詢外部服務接口封裝",
+  "version": "0.1.4"
+}
